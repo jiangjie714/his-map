@@ -1,23 +1,23 @@
 {
   "schemaVersion": "uizze.visual-evidence.v1",
-  "scope": "山河志 map + topic monograph surfaces, 宣纸水墨 (Replace) redesign",
+  "scope": "山河志 map + topic monograph surfaces, 宣纸水墨 (Replace) redesign — 色调微调（朱色更亮 #b8432c、纸色偏冷 #f5f1e8）",
   "platform": "web",
-  "generatedAt": "2026-12-12T05:19:30.426Z",
+  "generatedAt": "2026-12-12T05:28:37.454Z",
   "comparison": "existing-system",
   "target": null,
   "unresolved": [],
   "sources": [
     {
       "path": "../../css/style.css",
-      "sha256": "0cfd6e9af4e1c531cee1e5281024586bb82f658c62af2959454c9868fd47ca62"
+      "sha256": "527405d1903e716d90f90da1b66b32237f70bd8ab6542ac1ade63bcd941dcdb1"
     },
     {
       "path": "../../topics/assets/topics.css",
-      "sha256": "f739274d168d2c51f63f59cb3733f8e0db2290e4b43af76e8bdacddf4d4e0719"
+      "sha256": "49cd1692d01a6f08c26cf4dd5a916d36af4f45af01a176aba2a51301ae63f21c"
     },
     {
       "path": "../../brand.config.js",
-      "sha256": "87f2658e1c1e6a8dcc1c194ebb0c282c55b88a1d59da36b227afae6901155b94"
+      "sha256": "166f17d59699e3a246925068cab4d9926d0b775cea863e4869efe6acf915a0c7"
     }
   ],
   "requiredChecks": [
@@ -51,7 +51,7 @@
       "id": "desktop-map",
       "status": "pass",
       "state": "1440x900, zh-CN, fonts loaded",
-      "observed": "Header square ink buttons + cinnabar seal; chronicle 栏线; square timeline bands; terrain desaturated; no pill/volumetric shadows.",
+      "observed": "Cooler white paper; brighter cinnabar seal/栏线/timeline; terrain desaturated; no pill/volumetric shadows.",
       "environment": {
         "kind": "browser",
         "name": "Chromium headless shell",
@@ -60,14 +60,14 @@
       },
       "artifacts": [
         {
-          "path": "/tmp/hm_shots/before-desk-map.png",
-          "sha256": "ae635241c766ccd5ea6997759bf970df3d3d2f88e1344e14a017e36b88dadc2a",
+          "path": "/tmp/hm_shots/pass1-desk-map.png",
+          "sha256": "21eb250d484fc9d41f7122ce7ed9c7ef222d4abd25dd8f30a8bd722d4bc53ef5",
           "kind": "image",
           "viewport": "1440x900"
         },
         {
-          "path": "/tmp/hm_shots/pass1-desk-map.png",
-          "sha256": "21eb250d484fc9d41f7122ce7ed9c7ef222d4abd25dd8f30a8bd722d4bc53ef5",
+          "path": "/tmp/hm_shots/pass2-desk-map.png",
+          "sha256": "f0cd73c88ccf9826e00822df9a62a0fdb46a808f03afa02e182294f04c708662",
           "kind": "image",
           "viewport": "1440x900"
         }
@@ -77,7 +77,7 @@
       "id": "narrow-map",
       "status": "pass",
       "state": "375x812, zh-CN, fonts loaded",
-      "observed": "Mobile seal + square search + square legend/timeline render without overflow or overlap.",
+      "observed": "Cooler paper + brighter cinnabar on mobile; no overflow or overlap.",
       "environment": {
         "kind": "browser",
         "name": "Chromium headless shell",
@@ -86,14 +86,14 @@
       },
       "artifacts": [
         {
-          "path": "/tmp/hm_shots/before-narrow-map.png",
-          "sha256": "fe1c16bb1c4b686d932aa17d74683d1d7b0a752c2f6b311357287bb7e8a22ebf",
+          "path": "/tmp/hm_shots/pass1-narrow-map.png",
+          "sha256": "9d68ca78dd7a7f2c8b1867aa44cbfcf34466de0a4cec5cfd44ccd3a2d0b01f5c",
           "kind": "image",
           "viewport": "375x812"
         },
         {
-          "path": "/tmp/hm_shots/pass1-narrow-map.png",
-          "sha256": "9d68ca78dd7a7f2c8b1867aa44cbfcf34466de0a4cec5cfd44ccd3a2d0b01f5c",
+          "path": "/tmp/hm_shots/pass2-narrow-map.png",
+          "sha256": "e5bb1b2618d2c0fc3b613ae16c1c80d371f3d66e51aa02e676624c924ced0d47",
           "kind": "image",
           "viewport": "375x812"
         }
@@ -103,7 +103,7 @@
       "id": "topic-monograph",
       "status": "pass",
       "state": "topics/ming.html, 1440x900",
-      "observed": "Topic page reads as print column: cinnabar-bordered TOC, ruled hero, section rules; no rounded cards or drop shadows.",
+      "observed": "Topic page print-column look with cooler paper and brighter cinnabar TOC/hero; no rounded cards or drop shadows.",
       "environment": {
         "kind": "browser",
         "name": "Chromium headless shell",
@@ -112,14 +112,14 @@
       },
       "artifacts": [
         {
-          "path": "/tmp/hm_shots/before-topic-ming.png",
-          "sha256": "317db6b4dc226c61fd657ba23f4de901b1454bcdaabfd5a7cc5bf1bf11bde14b",
+          "path": "/tmp/hm_shots/pass1-topic-ming.png",
+          "sha256": "ac6c8712581da9eed489e85355721cd475aca5d88e021c5809c372b71fd42933",
           "kind": "image",
           "viewport": "1440x900"
         },
         {
-          "path": "/tmp/hm_shots/pass1-topic-ming.png",
-          "sha256": "ac6c8712581da9eed489e85355721cd475aca5d88e021c5809c372b71fd42933",
+          "path": "/tmp/hm_shots/pass2-topic-ming.png",
+          "sha256": "76d04bab3132f0f4eb54431f468c1ed1b02494beb359fe685570abe2044ff969",
           "kind": "image",
           "viewport": "1440x900"
         }
@@ -129,7 +129,7 @@
       "id": "layers-popover",
       "status": "pass",
       "state": "opened via .layers-trigger-btn click",
-      "observed": "Paper-slip popover with ink offset; active trigger cinnabar 栏线; square layer chips with cinnabar checked state.",
+      "observed": "Paper-slip popover with ink offset; cinnabar checked chips and active trigger 栏线 (brighter).",
       "environment": {
         "kind": "browser",
         "name": "Chromium headless shell",

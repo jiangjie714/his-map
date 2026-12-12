@@ -2,18 +2,18 @@
    宣纸水墨：纸是底、墨是字、朱是批注。规则与 css/style.css 同一套 ——
    圆角只 0/2/3/4，投影只有"阴刻线"与"淡墨围"，强调色只有朱。 */
 :root {
-  --bg-paper: #f2ece0;
-  --bg-card: #f7f3ea;
+  --bg-paper: #f5f1e8;
+  --bg-card: #f9f6ee;
   --bg-elevated: #fbf7ee;
-  --paper-deep: #e8dfcd;
+  --paper-deep: #eae4d6;
   --ink-main: #241d17;
   --ink-secondary: #574c40;
   --ink-muted: #8a7d6c;
   --ink-ghost: rgba(36, 29, 23, 0.055);
-  --vermilion: #a8321d;
-  --cinnabar: #a8321d;
-  --vermilion-hover: #8d2a17;
-  --cinnabar-wash: rgba(168, 50, 29, 0.085);
+  --vermilion: #b8432c;
+  --cinnabar: #b8432c;
+  --vermilion-hover: #a63d29;
+  --cinnabar-wash: rgba(184, 67, 44, 0.085);
   --hairline: rgba(36, 29, 23, 0.13);
   --hairline-strong: rgba(36, 29, 23, 0.26);
   --accent-teal: #275d52;
@@ -87,7 +87,7 @@ body {
   border-radius: var(--r-1);
   font-size: 0.88rem;
   letter-spacing: 0.1em;
-  box-shadow: inset 0 0 0 1px rgba(120, 28, 14, 0.5);
+  box-shadow: inset 0 0 0 1px rgba(150, 46, 30, 0.5);
 }
 
 .top-nav {
@@ -115,7 +115,7 @@ body {
 
 .top-nav a.is-current {
   color: var(--cinnabar);
-  border-color: rgba(168, 50, 29, 0.38);
+  border-color: rgba(184, 67, 44, 0.38);
   background: transparent;
 }
 
@@ -136,14 +136,14 @@ body {
 
 .hant-toggle-btn:hover {
   color: var(--cinnabar);
-  border-color: rgba(168, 50, 29, 0.5);
+  border-color: rgba(184, 67, 44, 0.5);
   background: var(--cinnabar-wash);
 }
 
 .hant-toggle-btn[aria-pressed="true"] {
   background: var(--ink-main);
   border-color: var(--ink-main);
-  color: #f7f3ea;
+  color: #f9f6ee;
 }
 
 .top-nav a.lang-switch-link {
@@ -159,7 +159,7 @@ body {
 
 .top-nav a.lang-switch-link:hover {
   color: var(--cinnabar);
-  border-color: rgba(168, 50, 29, 0.5);
+  border-color: rgba(184, 67, 44, 0.5);
   background: var(--cinnabar-wash);
 }
 
@@ -461,7 +461,7 @@ h1 {
 
 .related-chip:hover {
   color: var(--cinnabar);
-  border-color: rgba(168, 50, 29, 0.5);
+  border-color: rgba(184, 67, 44, 0.5);
   background: var(--cinnabar-wash);
 }
 
@@ -548,7 +548,7 @@ blockquote.poem-box cite {
 }
 
 .table-filter-input:focus {
-  border-color: rgba(168, 50, 29, 0.55);
+  border-color: rgba(184, 67, 44, 0.55);
   box-shadow: inset 2px 0 0 var(--cinnabar);
 }
 
@@ -787,7 +787,7 @@ table.data-table a:hover {
 }
 
 .chip-link:hover {
-  border-color: rgba(168, 50, 29, 0.5);
+  border-color: rgba(184, 67, 44, 0.5);
   color: var(--cinnabar);
   background: var(--cinnabar-wash);
 }
@@ -846,10 +846,10 @@ table.data-table a:hover {
   width: 1.5px;
   background: linear-gradient(
     180deg,
-    rgba(181, 69, 47, 0.48),
+    rgba(184, 67, 44, 0.48),
     rgba(90, 74, 58, 0.22) 14%,
     rgba(90, 74, 58, 0.22) 86%,
-    rgba(181, 69, 47, 0.48)
+    rgba(184, 67, 44, 0.48)
   );
 }
 
@@ -888,7 +888,7 @@ table.data-table a:hover {
   line-height: 1;
   background: var(--bg-elevated);
   color: var(--vermilion);
-  border: 1.5px solid rgba(168, 50, 29, 0.55);
+  border: 1.5px solid rgba(184, 67, 44, 0.55);
   box-shadow: none;
 }
 
@@ -965,8 +965,8 @@ table.data-table a:hover {
 
 .stop-timeline .stop-card:hover .stop-map-link,
 .stop-timeline .stop-map-link:hover {
-  background: rgba(181, 69, 47, 0.08);
-  border-color: rgba(181, 69, 47, 0.42);
+  background: rgba(184, 67, 44, 0.08);
+  border-color: rgba(184, 67, 44, 0.42);
   color: var(--vermilion);
   text-decoration: none;
 }
@@ -1045,7 +1045,7 @@ table.data-table a:hover {
 }
 
 .topic-card:hover {
-  border-color: rgba(168, 50, 29, 0.45);
+  border-color: rgba(184, 67, 44, 0.45);
   background: var(--cinnabar-wash);
   box-shadow: inset 3px 0 0 var(--cinnabar);
 }
@@ -1177,8 +1177,8 @@ table.data-table a:hover {
   font-size: 0.78rem;
   font-weight: 600;
   color: var(--vermilion);
-  background: rgba(181, 69, 47, 0.1);
-  border: 1px solid rgba(181, 69, 47, 0.3);
+  background: rgba(184, 67, 44, 0.1);
+  border: 1px solid rgba(184, 67, 44, 0.3);
   border-radius: var(--r-1);
   text-decoration: none;
 }
@@ -1238,14 +1238,14 @@ table.data-table a:hover {
 
 .person-type-badge.is-relic {
   color: var(--vermilion);
-  border-color: rgba(181, 69, 47, 0.35);
-  background: rgba(181, 69, 47, 0.09);
+  border-color: rgba(184, 67, 44, 0.35);
+  background: rgba(184, 67, 44, 0.09);
 }
 
 .person-type-badge.is-monograph {
   color: var(--vermilion);
-  border-color: rgba(181, 69, 47, 0.28);
-  background: rgba(181, 69, 47, 0.07);
+  border-color: rgba(184, 67, 44, 0.28);
+  background: rgba(184, 67, 44, 0.07);
 }
 
 .person-peer-grid {
@@ -1342,14 +1342,14 @@ table.data-table a:hover {
 
 .person-peer-actions a.is-primary {
   color: var(--vermilion);
-  border-color: rgba(181, 69, 47, 0.32);
-  background: rgba(181, 69, 47, 0.05);
+  border-color: rgba(184, 67, 44, 0.32);
+  background: rgba(184, 67, 44, 0.05);
 }
 
 .person-peer-actions a:hover {
   color: var(--vermilion);
   border-color: var(--vermilion);
-  background: rgba(181, 69, 47, 0.1);
+  background: rgba(184, 67, 44, 0.1);
   text-decoration: none;
 }
 
@@ -1635,7 +1635,7 @@ a.embed-open-link:hover {
   padding: 5px 12px;
   border-radius: 0;
   background: var(--bg-card);
-  border: 1px solid rgba(181, 69, 47, 0.35);
+  border: 1px solid rgba(184, 67, 44, 0.35);
   color: var(--ink-main);
   font-size: 0.8rem;
   font-weight: 600;
@@ -1650,7 +1650,7 @@ a.embed-open-link:hover {
 }
 
 .footer-star-pill:hover {
-  background: rgba(181, 69, 47, 0.09);
+  background: rgba(184, 67, 44, 0.09);
   border-color: var(--vermilion);
   color: var(--vermilion);
   text-decoration: none;
@@ -1727,7 +1727,7 @@ footer.page-footer a:hover {
   font-weight: 600;
   color: var(--vermilion);
   background: var(--bg-card);
-  border: 1px solid rgba(181, 69, 47, 0.28);
+  border: 1px solid rgba(184, 67, 44, 0.28);
   border-radius: 0;
   padding: 0.16rem 0.62rem;
   text-decoration: none;
@@ -1735,7 +1735,7 @@ footer.page-footer a:hover {
 }
 
 .about-feature-links a:hover {
-  background: rgba(181, 69, 47, 0.08);
+  background: rgba(184, 67, 44, 0.08);
   border-color: var(--vermilion);
   color: var(--vermilion-hover);
 }
@@ -1895,7 +1895,7 @@ footer.page-footer a:hover {
 .gallery-card-num {
   font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
   font-size: 0.82rem;
-  color: var(--vermilion, #b5452f);
+  color: var(--vermilion, #b8432c);
   font-weight: 700;
   flex: none;
 }
@@ -1913,7 +1913,7 @@ footer.page-footer a:hover {
   border: 1px solid rgba(90, 74, 58, 0.14);
   border-radius: var(--r-1);
   overflow: hidden;
-  background: #f3eee4;
+  background: #f5f1e8;
   margin-bottom: 0.7rem;
 }
 
@@ -1958,7 +1958,7 @@ footer.page-footer a:hover {
   font-size: 0.86rem;
   font-weight: 600;
   color: #fff;
-  background: var(--vermilion, #b5452f);
+  background: var(--vermilion, #b8432c);
   border: 1px solid transparent;
   border-radius: var(--r-1);
   padding: 0.35rem 0.9rem;
@@ -1975,7 +1975,7 @@ footer.page-footer a:hover {
 
 .gallery-open-link {
   font-size: 0.86rem;
-  color: var(--vermilion, #b5452f);
+  color: var(--vermilion, #b8432c);
   text-decoration: none;
 }
 

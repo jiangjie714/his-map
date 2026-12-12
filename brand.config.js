@@ -75,10 +75,10 @@
      * 修改后需同步 css/style.css 的同名变量（见 css/ 顶部 :root）。
      */
     theme: {
-      paper: '#f3eee4', // 宣纸
+      paper: '#f5f1e8', // 宣纸
       ink: '#2b2622', // 浓墨
       inkSoft: '#5d554c', // 淡墨
-      vermilion: '#b5452f', // 朱砂（印章、强调）
+      vermilion: '#b8432c', // 朱砂（印章、强调）
       gold: '#c6952b', // 赭石
     },
 

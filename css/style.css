@@ -7,11 +7,11 @@
    ========================================================================= */
 :root {
   /* 纸 —— 三阶，全部偏黄褐，不用纯白做底 */
-  --bg-parchment: #f2ece0;
-  --paper: #f2ece0;
-  --paper-raise: #f7f3ea;
-  --paper-deep: #e8dfcd;
-  --paper-edge: #d9cdb6;
+  --bg-parchment: #f5f1e8;
+  --paper: #f5f1e8;
+  --paper-raise: #f9f6ee;
+  --paper-deep: #eae4d6;
+  --paper-edge: #dcd4c2;
 
   /* 墨 —— 四阶 */
   --text-main: #241d17;
@@ -20,9 +20,9 @@
   --ink-ghost: rgba(36, 29, 23, 0.055);
 
   /* 朱 —— 全站唯一强调 */
-  --cinnabar: #a8321d;
-  --vermilion: #a8321d;
-  --cinnabar-wash: rgba(168, 50, 29, 0.085);
+  --cinnabar: #b8432c;
+  --vermilion: #b8432c;
+  --cinnabar-wash: rgba(184, 67, 44, 0.085);
 
   /* 金保留为图层色，壳层禁用 */
   --amber-gold: #c6952b;
@@ -46,8 +46,8 @@
   --corner-radius: 3px;
 
   /* 地图底 */
-  --water-fill: #d3ddd8;
-  --province-fill: #e8ddc8;
+  --water-fill: #d5ded9;
+  --province-fill: #eae3d3;
 
   --serif-stack: 'Noto Serif SC', 'Songti SC', 'SimSun', serif;
   --sans-stack: 'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif;
@@ -109,7 +109,7 @@ body {
 }
 
 ::selection {
-  background: rgba(168, 50, 29, 0.18);
+  background: rgba(184, 67, 44, 0.18);
   color: var(--text-main);
 }
 
@@ -197,8 +197,8 @@ h2 {
   text-align: center;
   /* 印泥不是纯色：边缘略深，模拟蘸朱后拓印 */
   box-shadow:
-    inset 0 0 0 1px rgba(120, 28, 14, 0.5),
-    inset 0 0 5px rgba(120, 28, 14, 0.3);
+    inset 0 0 0 1px rgba(150, 46, 30, 0.5),
+    inset 0 0 5px rgba(150, 46, 30, 0.3);
 }
 
 /* 竖排后每个字是一行 —— 让书法字体里本没有换行的三字各自成行 */
@@ -262,7 +262,7 @@ html[lang="en"] .brand-group .seal-mark {
 .layers-trigger-btn.is-active {
   background: var(--cinnabar-wash) !important;
   color: var(--cinnabar) !important;
-  border-color: rgba(168, 50, 29, 0.42) !important;
+  border-color: rgba(184, 67, 44, 0.42) !important;
   font-weight: 600;
   box-shadow: inset 2px 0 0 var(--cinnabar);
 }
@@ -279,7 +279,7 @@ html[lang="en"] .brand-group .seal-mark {
 .annotate-trigger-btn.is-active {
   background: var(--cinnabar-wash) !important;
   color: var(--cinnabar) !important;
-  border-color: rgba(168, 50, 29, 0.42) !important;
+  border-color: rgba(184, 67, 44, 0.42) !important;
   font-weight: 600;
   box-shadow: inset 2px 0 0 var(--cinnabar);
 }
@@ -352,7 +352,7 @@ html[lang="en"] .brand-group .seal-mark {
 /* 选中态不再用"朱色底块"，而是朱色细框 + 朱色字：像在栏格里勾了这一条 */
 .layer-chip:has(input:checked) {
   background: var(--cinnabar-wash);
-  border-color: rgba(168, 50, 29, 0.42);
+  border-color: rgba(184, 67, 44, 0.42);
   color: var(--cinnabar);
   font-weight: 600;
 }
@@ -410,7 +410,7 @@ html[lang="en"] .brand-group .seal-mark {
 /* 激活态：墨底留白字 —— 不是白底黑框的"选中"，而是墨块 */
 .action-btn.subtle.is-active {
   background: var(--text-main);
-  color: #f7f3ea;
+  color: #f9f6ee;
   border-color: var(--text-main);
   box-shadow: none;
 }
@@ -435,7 +435,7 @@ html[lang="en"] .brand-group .seal-mark {
 .locale-menu-btn.is-active {
   background: transparent !important;
   color: var(--cinnabar) !important;
-  border-color: rgba(168, 50, 29, 0.42) !important;
+  border-color: rgba(184, 67, 44, 0.42) !important;
   box-shadow: inset 0 -2px 0 var(--cinnabar) !important;
 }
 
@@ -542,7 +542,7 @@ html[lang="en"] .brand-group .seal-mark {
 .more-menu-btn.is-active {
   background: #fff !important;
   color: var(--vermilion) !important;
-  border-color: rgba(181, 69, 47, 0.35) !important;
+  border-color: rgba(184, 67, 44, 0.35) !important;
 }
 
 .share-view-btn {
@@ -695,8 +695,8 @@ html.is-embed .share-view-btn {
 }
 
 .action-btn.accent:hover {
-  background: #8d2a17;
-  border-color: #8d2a17;
+  background: #a63d29;
+  border-color: #a63d29;
 }
 
 .action-btn.sm {
@@ -716,7 +716,7 @@ html.is-embed .share-view-btn {
   position: relative;
   min-width: 0;
   overflow: hidden;
-  background: #dfe6e0;
+  background: #e1e6e1;
   border-right: 1px solid var(--hairline);
 }
 
@@ -1328,14 +1328,14 @@ html.deeplink-boot #inp-year {
 
 .prefecture-shape:hover,
 .prefecture-shape.is-hovered {
-  fill: rgba(181, 69, 47, 0.18);
+  fill: rgba(184, 67, 44, 0.18);
   stroke: var(--vermilion);
   stroke-width: 1.1;
   stroke-dasharray: none;
 }
 
 .prefecture-shape.is-traced {
-  fill: rgba(181, 69, 47, 0.22);
+  fill: rgba(184, 67, 44, 0.22);
   stroke: var(--vermilion);
   stroke-width: 1.45;
   stroke-dasharray: none;
@@ -1617,7 +1617,7 @@ html.deeplink-boot #inp-year {
   width: 8px;
   height: 8px;
   background: rgba(252, 248, 240, 0.96);
-  border: 0 solid rgba(181, 69, 47, 0.45);
+  border: 0 solid rgba(184, 67, 44, 0.45);
   pointer-events: none;
 }
 
@@ -1681,8 +1681,8 @@ html.deeplink-boot #inp-year {
   font-size: 10.8px;
   padding: 1px 6px;
   border-radius: var(--r-0);
-  border: 1px solid rgba(181, 69, 47, 0.24);
-  background: rgba(181, 69, 47, 0.06);
+  border: 1px solid rgba(184, 67, 44, 0.24);
+  background: rgba(184, 67, 44, 0.06);
   font-family: var(--sans-stack);
   cursor: pointer;
   max-width: 100%;
@@ -1702,9 +1702,9 @@ html.deeplink-boot #inp-year {
 
 @media (hover: hover) {
   #milestone-balloon .ep-place:hover {
-    background: rgba(181, 69, 47, 0.16);
+    background: rgba(184, 67, 44, 0.16);
     color: var(--vermilion);
-    border-color: rgba(181, 69, 47, 0.45);
+    border-color: rgba(184, 67, 44, 0.45);
   }
 }
 
@@ -1754,7 +1754,7 @@ html.deeplink-boot #inp-year {
   padding: 0;
   border: none;
   border-radius: 50%;
-  background: rgba(181, 69, 47, 0.08);
+  background: rgba(184, 67, 44, 0.08);
   color: var(--text-secondary);
   font-family: var(--sans-stack);
   font-size: 13px;
@@ -1784,7 +1784,7 @@ html.deeplink-boot #inp-year {
   padding: 0 1px 0.5px;
   margin: 0 0.5px;
   border: none;
-  border-bottom: 1.25px dashed rgba(181, 69, 47, 0.52);
+  border-bottom: 1.25px dashed rgba(184, 67, 44, 0.52);
   border-radius: 2px 2px 0 0;
   background: transparent;
   color: inherit;
@@ -1797,7 +1797,7 @@ html.deeplink-boot #inp-year {
 
 #milestone-balloon .ep-person:active,
 #mobile-peek-text .ep-person:active {
-  background: rgba(181, 69, 47, 0.14);
+  background: rgba(184, 67, 44, 0.14);
   color: var(--vermilion);
 }
 
@@ -1812,7 +1812,7 @@ html.deeplink-boot #inp-year {
   #milestone-balloon .ep-person:hover,
   #mobile-peek-text .ep-person:hover {
     color: var(--vermilion);
-    background: rgba(181, 69, 47, 0.10);
+    background: rgba(184, 67, 44, 0.10);
     border-bottom-style: solid;
     border-bottom-color: var(--vermilion);
   }
@@ -1909,8 +1909,8 @@ html.deeplink-boot #inp-year {
 }
 
 .gen-filter-pill {
-  border: 1px solid rgba(181, 69, 47, 0.28);
-  background: rgba(181, 69, 47, 0.08);
+  border: 1px solid rgba(184, 67, 44, 0.28);
+  background: rgba(184, 67, 44, 0.08);
   color: var(--vermilion);
   border-radius: var(--r-0);
   padding: 1.5px 8px;
@@ -1923,8 +1923,8 @@ html.deeplink-boot #inp-year {
 }
 
 .gen-filter-pill:hover {
-  background: rgba(181, 69, 47, 0.16);
-  border-color: rgba(181, 69, 47, 0.45);
+  background: rgba(184, 67, 44, 0.16);
+  border-color: rgba(184, 67, 44, 0.45);
 }
 
 .gen-filter-pill.is-active {
@@ -1956,7 +1956,7 @@ html.deeplink-boot #inp-year {
 }
 
 .genealogy-list li:hover {
-  background: rgba(181, 69, 47, 0.09);
+  background: rgba(184, 67, 44, 0.09);
 }
 
 .genealogy-list .t-era {
@@ -1981,8 +1981,8 @@ html.deeplink-boot #inp-year {
   font-size: 10px;
   font-weight: 700;
   color: var(--vermilion);
-  background: rgba(181, 69, 47, 0.11);
-  border: 1px solid rgba(181, 69, 47, 0.25);
+  background: rgba(184, 67, 44, 0.11);
+  border: 1px solid rgba(184, 67, 44, 0.25);
   padding: 0 5px;
   border-radius: 4px;
   margin-left: 5px;
@@ -2024,7 +2024,7 @@ html.deeplink-boot #inp-year {
 
 .settlement-node.is-pass:hover .pass-gate-icon,
 .settlement-node.is-pass.is-pass-highlighted .pass-gate-icon {
-  fill: #b5452f;
+  fill: #b8432c;
   stroke: #fff9f0;
   transform: scale(1.12);
 }
@@ -2049,8 +2049,8 @@ html.deeplink-boot #inp-year {
   padding: 6px 9px;
   margin-bottom: 6px;
   border-radius: var(--r-1);
-  background: linear-gradient(135deg, rgba(181, 69, 47, 0.11), rgba(156, 99, 23, 0.08));
-  border: 1px solid rgba(181, 69, 47, 0.3);
+  background: linear-gradient(135deg, rgba(184, 67, 44, 0.11), rgba(156, 99, 23, 0.08));
+  border: 1px solid rgba(184, 67, 44, 0.3);
   cursor: default;
   flex-shrink: 0;
 }
@@ -2061,7 +2061,7 @@ html.deeplink-boot #inp-year {
 
 #genealogy-lore:hover,
 .genealogy-list li.pass-lore-banner:hover {
-  background: linear-gradient(135deg, rgba(181, 69, 47, 0.13), rgba(156, 99, 23, 0.1));
+  background: linear-gradient(135deg, rgba(184, 67, 44, 0.13), rgba(156, 99, 23, 0.1));
 }
 
 .pass-lore-head {
@@ -2076,7 +2076,7 @@ html.deeplink-boot #inp-year {
   font-size: 10.5px;
   font-weight: 700;
   color: #fffaf2;
-  background: #9e3a22;
+  background: #a63d29;
   padding: 1px 6px;
   border-radius: 4px;
   letter-spacing: 0.05em;
@@ -2098,7 +2098,7 @@ html.deeplink-boot #inp-year {
 .t-events {
   margin-top: 5px;
   padding: 3px 0 2px 8px;
-  border-left: 2px solid rgba(181, 69, 47, 0.34);
+  border-left: 2px solid rgba(184, 67, 44, 0.34);
   display: flex;
   flex-direction: column;
   gap: 3.5px;
@@ -2119,7 +2119,7 @@ html.deeplink-boot #inp-year {
 }
 
 .t-ev-row:hover {
-  background: rgba(181, 69, 47, 0.12);
+  background: rgba(184, 67, 44, 0.12);
 }
 
 .t-ev-yr {
@@ -2329,7 +2329,7 @@ html.deeplink-boot #inp-year {
 }
 
 .phase-dot:hover {
-  background: rgba(168, 50, 29, 0.62);
+  background: rgba(184, 67, 44, 0.62);
   transform: scale(1.3);
 }
 
@@ -2412,25 +2412,25 @@ html.deeplink-boot #inp-year {
 
 #map-search-box:focus-within .search-input-wrap {
   background-color: #fbf7ee;
-  border-color: rgba(168, 50, 29, 0.5);
+  border-color: rgba(184, 67, 44, 0.5);
   box-shadow: 2px 2px 0 rgba(36, 29, 23, 0.05), inset 2px 0 0 var(--cinnabar);
 }
 
 @keyframes compareSearchPulse {
   0% {
-    box-shadow: 2px 2px 0 rgba(36, 29, 23, 0.05), inset 2px 0 0 var(--cinnabar), 0 0 0 0 rgba(168, 50, 29, 0.34);
+    box-shadow: 2px 2px 0 rgba(36, 29, 23, 0.05), inset 2px 0 0 var(--cinnabar), 0 0 0 0 rgba(184, 67, 44, 0.34);
   }
   70% {
-    box-shadow: 2px 2px 0 rgba(36, 29, 23, 0.05), inset 2px 0 0 var(--cinnabar), 0 0 0 7px rgba(168, 50, 29, 0);
+    box-shadow: 2px 2px 0 rgba(36, 29, 23, 0.05), inset 2px 0 0 var(--cinnabar), 0 0 0 7px rgba(184, 67, 44, 0);
   }
   100% {
-    box-shadow: 2px 2px 0 rgba(36, 29, 23, 0.05), inset 2px 0 0 var(--cinnabar), 0 0 0 0 rgba(168, 50, 29, 0);
+    box-shadow: 2px 2px 0 rgba(36, 29, 23, 0.05), inset 2px 0 0 var(--cinnabar), 0 0 0 0 rgba(184, 67, 44, 0);
   }
 }
 
 #map-search-box.is-person-compare .search-input-wrap {
   background-color: #fbf7ee;
-  border-color: rgba(168, 50, 29, 0.5);
+  border-color: rgba(184, 67, 44, 0.5);
   box-shadow: 2px 2px 0 rgba(36, 29, 23, 0.05);
   animation: compareSearchPulse 0.65s ease-out 1;
 }
@@ -2534,7 +2534,7 @@ html.deeplink-boot #inp-year {
 
 .search-results-list li:hover,
 .search-results-list li.is-active {
-  background: rgba(181, 69, 47, 0.11);
+  background: rgba(184, 67, 44, 0.11);
 }
 
 .search-results-list li > div {
@@ -2564,14 +2564,14 @@ html.deeplink-boot #inp-year {
   font-weight: 600;
   padding: 1px 6px;
   border-radius: var(--r-0);
-  background: rgba(181, 69, 47, 0.11);
+  background: rgba(184, 67, 44, 0.11);
   color: var(--vermilion);
   white-space: nowrap;
   flex-shrink: 0;
 }
 
 .sr-tag[data-bucket='regime'] {
-  background: rgba(181, 69, 47, 0.13);
+  background: rgba(184, 67, 44, 0.13);
   color: #a63a25;
 }
 
@@ -2616,7 +2616,7 @@ html.deeplink-boot #inp-year {
 
 .sr-cycle-btn:hover {
   color: var(--vermilion);
-  border-color: rgba(181, 69, 47, 0.45);
+  border-color: rgba(184, 67, 44, 0.45);
   background: rgba(255, 252, 246, 0.98);
   transform: rotate(75deg);
 }
@@ -2689,8 +2689,8 @@ html.deeplink-boot #inp-year {
 
 .sr-chip-btn:hover {
   color: var(--vermilion);
-  border-color: rgba(181, 69, 47, 0.48);
-  background: rgba(181, 69, 47, 0.08);
+  border-color: rgba(184, 67, 44, 0.48);
+  background: rgba(184, 67, 44, 0.08);
 }
 
 /* Gesture Hint & Hover Tooltip */
@@ -2754,7 +2754,7 @@ html[lang="en"] #gesture-guide {
   padding: 3.5px 9px;
   border-radius: var(--r-0);
   border: 1px solid rgba(217, 123, 102, 0.55);
-  background: rgba(181, 69, 47, 0.32);
+  background: rgba(184, 67, 44, 0.32);
   color: #fff6e8;
   font-family: var(--sans-stack);
   font-size: 11px;
@@ -2763,7 +2763,7 @@ html[lang="en"] #gesture-guide {
 }
 
 #hover-tip .tt-trace-btn:active {
-  background: rgba(181, 69, 47, 0.52);
+  background: rgba(184, 67, 44, 0.52);
 }
 
 /* Quiz / Challenge Overlay */
@@ -2817,7 +2817,7 @@ html[lang="en"] #gesture-guide {
 }
 
 .pill-badge {
-  background: rgba(181, 69, 47, 0.12);
+  background: rgba(184, 67, 44, 0.12);
   color: var(--vermilion);
   font-weight: 600;
   padding: 2px 8px;
@@ -2858,7 +2858,7 @@ html[lang="en"] #gesture-guide {
   margin-top: 7px;
   padding: 6px 10px;
   border-radius: var(--r-1);
-  background: rgba(181, 69, 47, 0.06);
+  background: rgba(184, 67, 44, 0.06);
   border-left: 2.5px solid var(--vermilion);
   font-family: var(--serif-stack);
   font-size: 12.6px;
@@ -2873,7 +2873,7 @@ html[lang="en"] #gesture-guide {
   font-size: 10.5px;
   font-weight: 700;
   color: var(--vermilion);
-  background: rgba(181, 69, 47, 0.12);
+  background: rgba(184, 67, 44, 0.12);
   padding: 1px 6px;
   border-radius: 4px;
   flex-shrink: 0;
@@ -2937,7 +2937,7 @@ html[lang="en"] #gesture-guide {
 
 .quiz-chip-bg {
   fill: rgba(250, 246, 237, 0.96);
-  stroke: rgba(181, 69, 47, 0.45);
+  stroke: rgba(184, 67, 44, 0.45);
   stroke-width: 1;
   filter: drop-shadow(0 1px 2px rgba(43, 38, 34, 0.18));
 }
@@ -3094,7 +3094,7 @@ html[lang="en"] #gesture-guide {
 
 .topic-inline-link:hover {
   color: var(--vermilion);
-  background: rgba(181, 69, 47, 0.08);
+  background: rgba(184, 67, 44, 0.08);
   text-decoration: underline;
   text-underline-offset: 2px;
 }
@@ -3244,13 +3244,13 @@ html[lang="en"] .topic-inline-link {
   color: var(--vermilion);
   font-weight: 600;
   text-decoration: none;
-  border-bottom: 1px solid rgba(181, 69, 47, 0.32);
+  border-bottom: 1px solid rgba(184, 67, 44, 0.32);
   cursor: pointer;
 }
 
 .monarch-person-link:hover {
   border-bottom-color: var(--vermilion);
-  background: rgba(181, 69, 47, 0.08);
+  background: rgba(184, 67, 44, 0.08);
   border-radius: 2px;
 }
 
@@ -3463,7 +3463,7 @@ html[lang="en"] .topic-inline-link {
 }
 
 .round-btn:hover {
-  border-color: rgba(168, 50, 29, 0.55);
+  border-color: rgba(184, 67, 44, 0.55);
   color: var(--cinnabar);
   background: var(--cinnabar-wash);
 }
@@ -3472,7 +3472,7 @@ html[lang="en"] .topic-inline-link {
   background: var(--cinnabar);
   border-color: var(--cinnabar);
   color: #fbf6ec;
-  box-shadow: inset 0 0 0 1px rgba(120, 28, 14, 0.45);
+  box-shadow: inset 0 0 0 1px rgba(150, 46, 30, 0.45);
 }
 
 .play-speed-btn {
@@ -3495,13 +3495,13 @@ html[lang="en"] .topic-inline-link {
 }
 
 .play-speed-btn:hover:not(:disabled) {
-  border-color: rgba(168, 50, 29, 0.5);
+  border-color: rgba(184, 67, 44, 0.5);
   color: var(--cinnabar);
   background: var(--cinnabar-wash);
 }
 
 .play-speed-btn.is-custom-speed {
-  border-color: rgba(168, 50, 29, 0.45);
+  border-color: rgba(184, 67, 44, 0.45);
   background: var(--cinnabar-wash);
   color: var(--cinnabar);
 }
@@ -3595,7 +3595,7 @@ html[lang="en"] .topic-inline-link {
   position: relative;
   height: 32px;
   border-radius: var(--r-0);
-  background: #e4dac6;
+  background: #e6e0d1;
   box-shadow: inset 0 1px 0 rgba(36, 29, 23, 0.14), inset 0 -1px 0 rgba(255, 253, 247, 0.45);
   cursor: pointer;
   user-select: none;
@@ -3607,7 +3607,7 @@ html[lang="en"] .topic-inline-link {
 }
 
 #scrubber-track:focus-visible {
-  outline: 2px solid rgba(168, 50, 29, 0.55);
+  outline: 2px solid rgba(184, 67, 44, 0.55);
   outline-offset: 2px;
 }
 
@@ -3763,7 +3763,7 @@ html[lang="en"] .topic-inline-link {
 
 .step-nav-btn:hover {
   background: var(--cinnabar-wash);
-  border-color: rgba(168, 50, 29, 0.35);
+  border-color: rgba(184, 67, 44, 0.35);
   color: var(--cinnabar);
 }
 
@@ -4460,7 +4460,7 @@ html[lang="en"] .genealogy-list li {
     padding: 2px 4px;
     border-radius: var(--r-1);
     background: rgba(251, 248, 241, 0.98);
-    border: 1px solid rgba(181, 69, 47, 0.42);
+    border: 1px solid rgba(184, 67, 44, 0.42);
     box-shadow: 0 2px 10px rgba(43, 38, 34, 0.14);
     z-index: 15;
     box-sizing: border-box;
@@ -4563,7 +4563,7 @@ html[lang="en"] .genealogy-list li {
 }
 
 .key-entry.is-interactive:hover {
-  background: rgba(181, 69, 47, 0.12);
+  background: rgba(184, 67, 44, 0.12);
   color: var(--text-main);
 }
 
@@ -4594,7 +4594,7 @@ html[lang="en"] .genealogy-list li {
 }
 
 .key-entry.is-interactive.is-active {
-  background: rgba(181, 69, 47, 0.14);
+  background: rgba(184, 67, 44, 0.14);
   color: var(--text-main);
   box-shadow: inset 0 0 0 1px var(--vermilion);
 }
@@ -4747,7 +4747,7 @@ html[lang="en"] .genealogy-list li {
   stroke-linecap: round;
   stroke-linejoin: round;
   vector-effect: non-scaling-stroke;
-  filter: drop-shadow(0 0 3px rgba(181, 69, 47, 0.28));
+  filter: drop-shadow(0 0 3px rgba(184, 67, 44, 0.28));
 }
 
 .polity-ghost-path.is-fade {
@@ -4756,24 +4756,24 @@ html[lang="en"] .genealogy-list li {
 
 .polity-ghost-path.is-preview {
   stroke-opacity: 0.85;
-  fill: rgba(181, 69, 47, 0.09);
+  fill: rgba(184, 67, 44, 0.09);
 }
 
 @keyframes ghostFadeOut {
   0%,
   22% {
     stroke-opacity: 0.88;
-    fill: rgba(181, 69, 47, 0.12);
+    fill: rgba(184, 67, 44, 0.12);
   }
   100% {
     stroke-opacity: 0;
-    fill: rgba(181, 69, 47, 0);
+    fill: rgba(184, 67, 44, 0);
   }
 }
 
 /* #4 Genealogy Card Active Dynasty Row Sync */
 .genealogy-list li.is-current {
-  background: rgba(181, 69, 47, 0.13);
+  background: rgba(184, 67, 44, 0.13);
   box-shadow: inset 3px 0 0 var(--vermilion);
 }
 
@@ -4890,7 +4890,7 @@ html[lang="en"] .genealogy-list li {
   width: 22px;
   min-height: 64px;
   padding: 7px 0;
-  border: 1px solid rgba(181, 69, 47, 0.28);
+  border: 1px solid rgba(184, 67, 44, 0.28);
   border-right: none;
   border-radius: 0;
   background: rgba(250, 245, 235, 0.95);
@@ -4930,8 +4930,8 @@ html[lang="en"] #act-toggle-pane .tp-label {
   width: 26px;
   background: #fffdf8;
   color: var(--vermilion);
-  border-color: rgba(181, 69, 47, 0.55);
-  box-shadow: -3px 0 12px rgba(181, 69, 47, 0.16);
+  border-color: rgba(184, 67, 44, 0.55);
+  box-shadow: -3px 0 12px rgba(184, 67, 44, 0.16);
 }
 
 /* #7 Trajectory Hairline Overlay & Custom Route Card */
@@ -4940,8 +4940,8 @@ html[lang="en"] #act-toggle-pane .tp-label {
   margin-left: 6px;
   padding: 1px 6px;
   border-radius: 4px;
-  border: 1px solid rgba(181, 69, 47, 0.42);
-  background: rgba(181, 69, 47, 0.09);
+  border: 1px solid rgba(184, 67, 44, 0.42);
+  background: rgba(184, 67, 44, 0.09);
   color: var(--vermilion);
   font-family: var(--serif-stack);
   font-size: 10.5px;
@@ -5318,8 +5318,8 @@ html[lang="en"] #act-toggle-pane .tp-label {
 }
 
 .jc-nav-btn.is-primary {
-  background: rgba(181, 69, 47, 0.1);
-  border-color: rgba(181, 69, 47, 0.38);
+  background: rgba(184, 67, 44, 0.1);
+  border-color: rgba(184, 67, 44, 0.38);
   color: var(--vermilion);
 }
 
@@ -5502,7 +5502,7 @@ html[lang="en"] #act-toggle-pane .tp-label {
     padding: 5px 12px;
     border-radius: var(--r-0);
     background: rgba(250, 246, 237, 0.94);
-    border: 1px solid rgba(181, 69, 47, 0.25);
+    border: 1px solid rgba(184, 67, 44, 0.25);
     box-shadow: 0 3px 10px rgba(43, 38, 34, 0.12);
     color: var(--text-secondary);
     font-size: 12px;
@@ -5526,7 +5526,7 @@ html[lang="en"] #act-toggle-pane .tp-label {
     font-weight: 700;
     letter-spacing: 0.04em;
     justify-content: center;
-    box-shadow: 0 6px 18px rgba(181, 69, 47, 0.28);
+    box-shadow: 0 6px 18px rgba(184, 67, 44, 0.28);
   }
   .challenge-mobile-finish-actions:not(.is-hidden) {
     pointer-events: auto;
@@ -5543,7 +5543,7 @@ html[lang="en"] #act-toggle-pane .tp-label {
     font-size: 13.5px;
     font-weight: 600;
     background: rgba(250, 246, 237, 0.96);
-    border: 1px solid rgba(181, 69, 47, 0.34);
+    border: 1px solid rgba(184, 67, 44, 0.34);
     color: var(--vermilion);
     box-shadow: 0 4px 14px rgba(43, 38, 34, 0.14);
   }
@@ -5555,7 +5555,7 @@ html[lang="en"] #act-toggle-pane .tp-label {
     font-size: 14px;
     font-weight: 700;
     letter-spacing: 0.03em;
-    box-shadow: 0 6px 18px rgba(181, 69, 47, 0.3);
+    box-shadow: 0 6px 18px rgba(184, 67, 44, 0.3);
   }
   #journey-card,
   #journey-card.is-custom-route {
@@ -5652,8 +5652,8 @@ html[lang="en"] #act-toggle-pane .tp-label {
     flex-shrink: 0;
     padding: 3px 9px;
     border-radius: var(--r-0);
-    border: 1px solid rgba(181, 69, 47, 0.36);
-    background: rgba(181, 69, 47, 0.09);
+    border: 1px solid rgba(184, 67, 44, 0.36);
+    background: rgba(184, 67, 44, 0.09);
     color: var(--vermilion);
     font-family: var(--serif-stack);
     font-size: 11px;
@@ -5743,7 +5743,7 @@ html[lang="en"] #act-toggle-pane .tp-label {
     padding: 6px 10px 7px;
     gap: 4px;
     background: #faf5ea;
-    border-top: 1px solid rgba(181, 69, 47, 0.28);
+    border-top: 1px solid rgba(184, 67, 44, 0.28);
   }
 
   #workspace-body:not(.is-mobile-chronicle-open) #chronicle-pane.has-mobile-peek .dynasty-banner {
@@ -5795,8 +5795,8 @@ html[lang="en"] #act-toggle-pane .tp-label {
     line-height: 17px;
     padding: 0 6px;
     border-radius: var(--r-0);
-    border: 1px solid rgba(181, 69, 47, 0.24);
-    background: rgba(181, 69, 47, 0.06);
+    border: 1px solid rgba(184, 67, 44, 0.24);
+    background: rgba(184, 67, 44, 0.06);
     white-space: nowrap;
     flex-shrink: 0;
     font-family: var(--sans-stack);
@@ -6059,7 +6059,7 @@ html[lang="en"] #act-toggle-pane .tp-label {
    First-Time Visitor Subtle Onboarding Cues (Capital Ink Halo & Journey Menu)
    ========================================================================= */
 .settlement-node .cap-breath-ring {
-  fill: rgba(181, 69, 47, 0.16);
+  fill: rgba(184, 67, 44, 0.16);
   stroke: var(--vermilion);
   stroke-width: 1.15;
   opacity: 0;
@@ -7300,7 +7300,7 @@ html[lang="en"] .mp-lore-lbl {
   flex-direction: column;
   gap: 10px;
   background: rgba(250, 246, 237, 0.98);
-  border: 1px solid rgba(181, 69, 47, 0.28);
+  border: 1px solid rgba(184, 67, 44, 0.28);
   border-radius: var(--r-3);
   padding: 12px 14px 14px;
   box-shadow: 0 22px 54px rgba(24, 18, 12, 0.34);
@@ -7413,7 +7413,7 @@ html[lang="en"] .mp-lore-lbl {
   display: flex;
   flex-direction: column;
   background: rgba(251, 248, 241, 0.99);
-  border: 1px solid rgba(181, 69, 47, 0.28);
+  border: 1px solid rgba(184, 67, 44, 0.28);
   border-radius: var(--r-1);
   box-shadow: 0 22px 54px rgba(24, 18, 12, 0.32);
   overflow: hidden;
@@ -7467,7 +7467,7 @@ html[lang="en"] .mp-lore-lbl {
 
 .fb-close-btn:hover {
   color: var(--vermilion);
-  border-color: rgba(181, 69, 47, 0.35);
+  border-color: rgba(184, 67, 44, 0.35);
   background: #fff;
 }
 
@@ -7549,7 +7549,7 @@ html[lang="en"] .mp-lore-lbl {
 .fb-textarea:focus {
   outline: none;
   border-color: var(--vermilion);
-  box-shadow: 0 0 0 2px rgba(181, 69, 47, 0.12);
+  box-shadow: 0 0 0 2px rgba(184, 67, 44, 0.12);
 }
 
 .fb-hp {
@@ -7620,8 +7620,8 @@ html[lang="en"] .mp-lore-lbl {
 
 .fb-notice.is-error {
   color: #8c2d19;
-  border-color: rgba(181, 69, 47, 0.35);
-  background: rgba(181, 69, 47, 0.08);
+  border-color: rgba(184, 67, 44, 0.35);
+  background: rgba(184, 67, 44, 0.08);
 }
 
 .fb-list-head {
@@ -7742,7 +7742,7 @@ html[lang="en"] .mp-lore-lbl {
 
 .fb-more-btn:hover {
   color: var(--vermilion);
-  border-color: rgba(181, 69, 47, 0.35);
+  border-color: rgba(184, 67, 44, 0.35);
 }
 
 .fb-ctx-strip {
@@ -7967,7 +7967,7 @@ html.has-mirror-banner #atlas-shell {
   gap: 6px 12px;
   padding: 7px 14px;
   background: #fdf2ee;
-  border-bottom: 1px solid rgba(181, 69, 47, 0.28);
+  border-bottom: 1px solid rgba(184, 67, 44, 0.28);
   color: #6b2416;
   font-size: 12.5px;
   line-height: 1.4;
@@ -7988,7 +7988,7 @@ html.has-mirror-banner #atlas-shell {
   display: inline-flex;
   align-items: center;
   padding: 2px 9px;
-  border: 1px solid rgba(181, 69, 47, 0.4);
+  border: 1px solid rgba(184, 67, 44, 0.4);
   border-radius: var(--r-0);
   background: #fffaf5;
   color: var(--vermilion);
@@ -8067,13 +8067,13 @@ html.has-mirror-banner #atlas-shell {
 }
 
 .annot-btn:hover:not(:disabled) {
-  background: rgba(181, 69, 47, 0.08);
+  background: rgba(184, 67, 44, 0.08);
   color: var(--vermilion);
 }
 
 .annot-btn.is-active {
-  background: rgba(181, 69, 47, 0.13);
-  border-color: rgba(181, 69, 47, 0.36);
+  background: rgba(184, 67, 44, 0.13);
+  border-color: rgba(184, 67, 44, 0.36);
   color: var(--vermilion);
   font-weight: 600;
 }
@@ -8126,12 +8126,12 @@ html.has-mirror-banner #atlas-shell {
 }
 
 .annot-marker-opt:hover {
-  background: rgba(181, 69, 47, 0.08);
+  background: rgba(184, 67, 44, 0.08);
   color: var(--vermilion);
 }
 
 .annot-marker-opt.is-selected {
-  background: rgba(181, 69, 47, 0.12);
+  background: rgba(184, 67, 44, 0.12);
   color: var(--vermilion);
 }
 
@@ -8180,7 +8180,7 @@ html.has-mirror-banner #atlas-shell {
   margin: 0 2px;
   border-radius: 50%;
   border: 1.5px solid rgba(250, 246, 237, 0.96);
-  background: var(--ink-color, #b5452f);
+  background: var(--ink-color, #b8432c);
   box-shadow: 0 0 0 1px rgba(43, 38, 34, 0.22);
   cursor: pointer;
   transition: transform 0.14s ease, box-shadow 0.14s ease;
@@ -8191,7 +8191,7 @@ html.has-mirror-banner #atlas-shell {
 }
 
 .annot-swatch.is-active {
-  box-shadow: 0 0 0 2px #faf6ed, 0 0 0 3.4px var(--ink-color, #b5452f);
+  box-shadow: 0 0 0 2px #faf6ed, 0 0 0 3.4px var(--ink-color, #b8432c);
   transform: scale(1.06);
 }
 
@@ -8222,7 +8222,7 @@ html.has-mirror-banner #atlas-shell {
   padding: 8px;
   border-radius: var(--r-2);
   background: rgba(250, 246, 237, 0.97);
-  border: 1px solid rgba(181, 69, 47, 0.34);
+  border: 1px solid rgba(184, 67, 44, 0.34);
   box-shadow: 0 8px 24px rgba(36, 28, 20, 0.18);
   backdrop-filter: blur(8px);
   display: flex;
@@ -8284,8 +8284,8 @@ html.has-mirror-banner #atlas-shell {
 }
 
 .annot-ed-btn.is-danger:hover {
-  background: rgba(181, 69, 47, 0.1);
-  border-color: rgba(181, 69, 47, 0.35);
+  background: rgba(184, 67, 44, 0.1);
+  border-color: rgba(184, 67, 44, 0.35);
 }
 
 #atlas-svg.annot-mode-pen,
