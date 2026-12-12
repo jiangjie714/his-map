@@ -1,193 +1,24 @@
 {
-  "milestone:shang:-1046": [
-    {
-      "w": "shiji",
-      "loc": "卷3 殷本纪 牧野之战、纣登鹿台自焚"
-    },
-    {
-      "w": "shiji",
-      "loc": "卷4 周本纪 武王克商"
-    }
-  ],
-  "milestone:shang:-1050": [
-    {
-      "w": "shiji",
-      "loc": "卷3 殷本纪 纣囚西伯昌于羑里"
-    },
-    {
-      "w": "shiji",
-      "loc": "卷4 周本纪 西伯献洛西之地、请除炮格之刑"
-    }
-  ],
-  "milestone:shang:-1075": [
-    {
-      "w": "shiji",
-      "loc": "卷3 殷本纪 帝辛即位、厚赋税以实鹿台"
-    },
-    {
-      "w": "shangshu",
-      "loc": "周书 牧誓"
-    }
-  ],
-  "milestone:shang:-1090": [
-    {
-      "w": "shiji",
-      "loc": "卷3 殷本纪 帝乙立，殷益衰；周人",
-      "url": "https://zh.wikisource.org/wiki/史記/卷003"
-    }
-  ],
-  "milestone:shang:-1100": [
-    {
-      "w": "shiji",
-      "loc": "卷3 殷本纪 武乙猎于河渭之间"
-    },
-    {
-      "w": "shiji",
-      "loc": "卷4 周本纪 古公亶父、公季历"
-    }
-  ],
-  "milestone:shang:-1200": [
-    {
-      "w": "shiji",
-      "loc": "卷3 殷本纪 帝祖甲淫乱、殷复衰"
-    }
-  ],
-  "milestone:shang:-1205": [
-    {
-      "w": "shiji",
-      "loc": "卷3 殷本纪",
-      "url": "https://zh.wikisource.org/wiki/史記/卷003"
-    },
-    {
-      "w": "shangshu",
-      "loc": "商书 盘庚、说命"
-    }
-  ],
-  "milestone:shang:-1215": [
-    {
-      "w": "shiji",
-      "loc": "卷3 殷本纪 妇好先于武丁而卒，武",
-      "url": "https://zh.wikisource.org/wiki/史記/卷003"
-    }
-  ],
-  "milestone:shang:-1220": [
-    {
-      "w": "shiji",
-      "loc": "卷3 殷本纪 傅说为相，作《说命》",
-      "url": "https://zh.wikisource.org/wiki/史記/卷003"
-    }
-  ],
-  "milestone:shang:-1230": [
-    {
-      "w": "shiji",
-      "loc": "卷3 殷本纪 武丁伐鬼方，三年克之",
-      "url": "https://zh.wikisource.org/wiki/史記/卷003"
-    }
-  ],
-  "milestone:shang:-1240": [
-    {
-      "w": "shiji",
-      "loc": "卷3 殷本纪 武丁妻妇好、卜辞所载征伐"
-    },
-    {
-      "w": "yizhoushu",
-      "loc": "世俘解 武王克商所俘殷属国"
-    }
-  ],
-  "milestone:shang:-1250": [
-    {
-      "w": "shiji",
-      "loc": "卷3 殷本纪 武丁梦得傅说、举以为相"
-    },
-    {
-      "w": "shangshu",
-      "loc": "商书 说命（伪古文）三篇"
-    }
-  ],
-  "milestone:shang:-1260": [
-    {
-      "w": "shiji",
-      "loc": "卷3 殷本纪",
-      "url": "https://zh.wikisource.org/wiki/史記/卷003"
-    },
-    {
-      "w": "shangshu",
-      "loc": "商书 盘庚、说命"
-    }
-  ],
-  "milestone:shang:-1265": [
-    {
-      "w": "shiji",
-      "loc": "卷3 殷本纪 武丁访傅说于傅岩版筑",
-      "url": "https://zh.wikisource.org/wiki/史記/卷003"
-    }
-  ],
-  "milestone:shang:-1320": [
-    {
-      "w": "shiji",
-      "loc": "卷3 殷本纪 小辛、小乙相继，殷复",
-      "url": "https://zh.wikisource.org/wiki/史記/卷003"
-    }
-  ],
-  "milestone:shang:-1345": [
-    {
-      "w": "shiji",
-      "loc": "卷3 殷本纪 盘庚迁殷之后复营亳殷",
-      "url": "https://zh.wikisource.org/wiki/史記/卷003"
-    }
-  ],
-  "milestone:shang:-1370": [
-    {
-      "w": "shiji",
-      "loc": "卷3 殷本纪",
-      "url": "https://zh.wikisource.org/wiki/史記/卷003"
-    },
-    {
-      "w": "shangshu",
-      "loc": "商书 盘庚、说命"
-    }
-  ],
-  "milestone:shang:-1384": [
-    {
-      "w": "shiji",
-      "loc": "卷3 殷本纪 盘庚迁殷、改国号为殷"
-    },
-    {
-      "w": "shangshu",
-      "loc": "商书 盘庚上中下三篇"
-    }
-  ],
-  "milestone:shang:-1450": [
-    {
-      "w": "shiji",
-      "loc": "卷3 殷本纪 河亶甲居相、祖乙迁于邢"
-    },
-    {
-      "w": "zhushujinian",
-      "loc": "商纪 河亶甲、祖乙诸条"
-    }
-  ],
-  "milestone:shang:-1520": [
-    {
-      "w": "shiji",
-      "loc": "卷3 殷本纪 仲丁迁于隞、征蓝夷"
-    }
-  ],
-  "milestone:shang:-1595": [
-    {
-      "w": "shiji",
-      "loc": "卷3 殷本纪 汤既崩，伊尹立外丙、仲壬",
-      "url": "https://zh.wikisource.org/wiki/史記/卷003"
-    }
-  ],
-  "milestone:shang:-1600": [
-    {
-      "w": "shiji",
-      "loc": "卷3 殷本纪 汤既胜夏、改正朔、易服色"
-    },
-    {
-      "w": "shangshu",
-      "loc": "商书 汤誓"
-    }
-  ]
+  "milestone:shang:-1046": [{ "w": "shiji", "loc": "卷3 殷本纪 牧野之战、纣登鹿台自焚" }, { "w": "shiji", "loc": "卷4 周本纪 武王克商" }],
+  "milestone:shang:-1050": [{ "w": "shiji", "loc": "卷3 殷本纪 纣囚西伯昌于羑里" }, { "w": "shiji", "loc": "卷4 周本纪 西伯献洛西之地、请除炮格之刑" }],
+  "milestone:shang:-1075": [{ "w": "shiji", "loc": "卷3 殷本纪 帝辛即位、厚赋税以实鹿台" }, { "w": "shangshu", "loc": "周书 牧誓" }],
+  "milestone:shang:-1090": [{ "w": "shiji", "loc": "卷3 殷本纪 帝乙立，殷益衰；周人", "url": "https://zh.wikisource.org/wiki/史記/卷003" }],
+  "milestone:shang:-1100": [{ "w": "shiji", "loc": "卷3 殷本纪 武乙猎于河渭之间" }, { "w": "shiji", "loc": "卷4 周本纪 古公亶父、公季历" }],
+  "milestone:shang:-1200": [{ "w": "shiji", "loc": "卷3 殷本纪 帝祖甲淫乱、殷复衰" }],
+  "milestone:shang:-1205": [{ "w": "shiji", "loc": "卷3 殷本纪", "url": "https://zh.wikisource.org/wiki/史記/卷003" }, { "w": "shangshu", "loc": "商书 盘庚、说命" }],
+  "milestone:shang:-1215": [{ "w": "shiji", "loc": "卷3 殷本纪 妇好先于武丁而卒，武", "url": "https://zh.wikisource.org/wiki/史記/卷003" }],
+  "milestone:shang:-1220": [{ "w": "shiji", "loc": "卷3 殷本纪 傅说为相，作《说命》", "url": "https://zh.wikisource.org/wiki/史記/卷003" }],
+  "milestone:shang:-1230": [{ "w": "shiji", "loc": "卷3 殷本纪 武丁伐鬼方，三年克之", "url": "https://zh.wikisource.org/wiki/史記/卷003" }],
+  "milestone:shang:-1240": [{ "w": "shiji", "loc": "卷3 殷本纪 武丁妻妇好、卜辞所载征伐" }, { "w": "yizhoushu", "loc": "世俘解 武王克商所俘殷属国" }],
+  "milestone:shang:-1250": [{ "w": "shiji", "loc": "卷3 殷本纪 武丁梦得傅说、举以为相" }, { "w": "shangshu", "loc": "商书 说命（伪古文）三篇" }],
+  "milestone:shang:-1260": [{ "w": "shiji", "loc": "卷3 殷本纪", "url": "https://zh.wikisource.org/wiki/史記/卷003" }, { "w": "shangshu", "loc": "商书 盘庚、说命" }],
+  "milestone:shang:-1265": [{ "w": "shiji", "loc": "卷3 殷本纪 武丁访傅说于傅岩版筑", "url": "https://zh.wikisource.org/wiki/史記/卷003" }],
+  "milestone:shang:-1320": [{ "w": "shiji", "loc": "卷3 殷本纪 小辛、小乙相继，殷复", "url": "https://zh.wikisource.org/wiki/史記/卷003" }],
+  "milestone:shang:-1345": [{ "w": "shiji", "loc": "卷3 殷本纪 盘庚迁殷之后复营亳殷", "url": "https://zh.wikisource.org/wiki/史記/卷003" }],
+  "milestone:shang:-1370": [{ "w": "shiji", "loc": "卷3 殷本纪", "url": "https://zh.wikisource.org/wiki/史記/卷003" }, { "w": "shangshu", "loc": "商书 盘庚、说命" }],
+  "milestone:shang:-1384": [{ "w": "shiji", "loc": "卷3 殷本纪 盘庚迁殷、改国号为殷" }, { "w": "shangshu", "loc": "商书 盘庚上中下三篇" }],
+  "milestone:shang:-1450": [{ "w": "shiji", "loc": "卷3 殷本纪 河亶甲居相、祖乙迁于邢" }, { "w": "zhushujinian", "loc": "商纪 河亶甲、祖乙诸条" }],
+  "milestone:shang:-1520": [{ "w": "shiji", "loc": "卷3 殷本纪 仲丁迁于隞、征蓝夷" }],
+  "milestone:shang:-1595": [{ "w": "shiji", "loc": "卷3 殷本纪 汤既崩，伊尹立外丙、仲壬", "url": "https://zh.wikisource.org/wiki/史記/卷003" }],
+  "milestone:shang:-1600": [{ "w": "shiji", "loc": "卷3 殷本纪 汤既胜夏、改正朔、易服色" }, { "w": "shangshu", "loc": "商书 汤誓" }]
 }
