@@ -3,6 +3,7 @@
 const assert = require('assert');
 const fs = require('fs');
 const path = require('path');
+const BRAND = require('../../brand.config.js');
 
 async function runCartographyUiSuite(ctx) {
   ctx.ensureHydrated();
@@ -101,7 +102,8 @@ async function runCartographyUiSuite(ctx) {
     );
     const subsetChars = new Set(decodeURIComponent(maShanLinkMatch[2]));
     const requiredCalligraphyChars = [
-      '江山时序',
+      BRAND.name.zh,
+      BRAND.seal.zh,
       ...dynasties.map((d) => d.title || ''),
       ...dynasties.map((d) => (enLocale.dynasties[d.key] && enLocale.dynasties[d.key].name) || ''),
     ].join('');

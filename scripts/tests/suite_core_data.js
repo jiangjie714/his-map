@@ -3,6 +3,7 @@
 const assert = require('assert');
 const fs = require('fs');
 const path = require('path');
+const BRAND = require('../../brand.config.js');
 const vm = require('vm');
 const { verifyIndexHtmlAssetHashes } = require('../sync_version');
 const { generateAllOutputs } = require('../build_seo_topics');
@@ -575,18 +576,19 @@ async function runCoreDataSuite(ctx) {
   );
   assert(fs.existsSync(path.join(ROOT, 'sitemap.xml')), 'Missing sitemap.xml at repository root');
   assert(fs.existsSync(path.join(ROOT, 'robots.txt')), 'Missing robots.txt at repository root');
+  const CANON = BRAND.baseUrl;
   assert(
-    indexHtml.includes('href="https://deanchen.me/jiangshan-map/"') &&
+    indexHtml.includes(`href="${CANON}/"`) &&
       indexHtml.includes('"@type": "FAQPage"') &&
-      sitemapXml.includes('<loc>https://deanchen.me/jiangshan-map/</loc>') &&
+      sitemapXml.includes(`<loc>${CANON}/</loc>`) &&
       robotsTxt.includes('User-agent: Baiduspider') &&
       robotsTxt.includes('User-agent: Bytespider') &&
-      robotsTxt.includes('Sitemap: https://deanchen.me/jiangshan-map/sitemap.xml') &&
+      robotsTxt.includes(`Sitemap: ${CANON}/sitemap.xml`) &&
       !indexHtml.toLowerCase().includes('deanchensj.github.io') &&
       !sitemapXml.toLowerCase().includes('deanchensj.github.io') &&
       !robotsTxt.toLowerCase().includes('deanchensj.github.io') &&
       !appCode.toLowerCase().includes('deanchensj.github.io'),
-    'SEO/GEO files (index.html, sitemap.xml, robots.txt, app.js) must canonicalize to https://deanchen.me/jiangshan-map/ and allow Baiduspider/Bytespider'
+    `SEO/GEO files (index.html, sitemap.xml, robots.txt, app.js) must canonicalize to ${CANON}/ and allow Baiduspider/Bytespider`
   );
   const generatedTopicMap = new Map(
     generateAllOutputs().allTopicPages.map((p) => [p.filename, p.html])
@@ -630,7 +632,7 @@ async function runCoreDataSuite(ctx) {
   for (const tf of expectedTopicFiles) {
     const tfHtml = generatedTopicMap.get(tf);
     assert(typeof tfHtml === 'string' && tfHtml.length > 0, `Missing static SEO topic page: topics/${tf}`);
-    const expectedCanon = `https://deanchen.me/jiangshan-map/topics/${tf}`;
+    const expectedCanon = `${BRAND.baseUrl}/topics/${tf}`;
     const isHub = hubTopicFiles.has(tf);
     assert(
       tfHtml.includes(`rel="canonical" href="${expectedCanon}"`) &&
@@ -664,20 +666,20 @@ async function runCoreDataSuite(ctx) {
   );
   verifyIndexNowKeyFile(ROOT);
   assert.strictEqual(
-    buildBaiduEndpoint('https://deanchen.me', 'tok123'),
-    'http://data.zz.baidu.com/urls?site=https://deanchen.me&token=tok123',
+    buildBaiduEndpoint(new URL(BRAND.baseUrl).origin, 'tok123'),
+    `http://data.zz.baidu.com/urls?site=${new URL(BRAND.baseUrl).origin}&token=tok123`,
     'buildBaiduEndpoint() must preserve unencoded site URL for Baidu Ziyuan API'
   );
   const sitemapPushUrls = extractSitemapUrls(sitemapXml);
   assert(
     sitemapPushUrls.length >= expectedTopicFiles.length + 2 &&
-      sitemapPushUrls.includes('https://deanchen.me/jiangshan-map/') &&
-      sitemapPushUrls.includes('https://deanchen.me/jiangshan-map/topics/index.html'),
-    'extractSitemapUrls() must extract all Jiangshan Atlas URLs from sitemap.xml'
+      sitemapPushUrls.includes(`${BRAND.baseUrl}/`) &&
+      sitemapPushUrls.includes(`${BRAND.baseUrl}/topics/index.html`),
+    'extractSitemapUrls() must extract all site URLs from sitemap.xml'
   );
   assert(
-    llmsTxt.includes('https://deanchen.me/jiangshan-map/topics/index.html'),
-    'llms.txt must link to https://deanchen.me/jiangshan-map/topics/index.html'
+    llmsTxt.includes(`${BRAND.baseUrl}/topics/index.html`),
+    `llms.txt must link to ${BRAND.baseUrl}/topics/index.html`
   );
   verifyIndexHtmlAssetHashes(ROOT, indexHtml, appCode);
 

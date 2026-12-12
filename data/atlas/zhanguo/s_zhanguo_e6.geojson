@@ -1,6 +1,6 @@
 {
   "type": "FeatureCollection",
-  "license": "Approximate historical boundaries for illustration, not surveyed borders. When reusing, credit Jiangshan Atlas (https://github.com/DeanChensj/jiangshan-map) and the sources in data/atlas/README.md. Prefecture-level (郡/州/府) boundaries derive from CHGIS V6 and the Hartwell China Historical GIS: academic, non-commercial use only; do not redistribute; not licensed under GPL-3.0.",
+  "license": "Approximate historical boundaries for illustration, not surveyed borders. Derived from Jiangshan Atlas (https://github.com/DeanChensj/jiangshan-map) under GPL-3.0 and the sources in data/atlas/README.md. Prefecture-level (郡/州/府) boundaries derive from CHGIS V6 and the Hartwell China Historical GIS: academic, non-commercial use only; do not redistribute; not licensed under GPL-3.0.",
   "snapshot": {
     "caption": "秦王扫六合 · 灭燕与代，唯余齐国（前222年）",
     "note": "前222年（秦王政二十五年），王贲攻辽东俘燕王喜、旋灭代王嘉，王翦悉定江南置会稽郡，六国唯余东海之滨的齐国孤悬。",

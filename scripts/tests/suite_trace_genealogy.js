@@ -3,6 +3,7 @@
 const assert = require('assert');
 const fs = require('fs');
 const path = require('path');
+const BRAND = require('../../brand.config.js');
 
 async function runTraceGenealogySuite(ctx) {
   ctx.ensureHydrated();
@@ -658,7 +659,7 @@ async function runTraceGenealogySuite(ctx) {
     'index.html, style.css, and app.js must include autoplay aria-pressed state, accessible timeline band buttons, SEO directory locale sync, and quick search cleanup'
   );
   const mockSeoNav = {
-    innerHTML: '<h2>江山时序</h2>',
+    innerHTML: `<h2>${BRAND.name.zh}</h2>`,
     dataset: {},
     setAttribute(k, v) {
       this[k] = v;
@@ -689,7 +690,7 @@ async function runTraceGenealogySuite(ctx) {
   );
   ctrl.locale = 'zh';
   ctrl._syncSeoDirectoryLocale();
-  assert.strictEqual(mockSeoNav.innerHTML, '<h2>江山时序</h2>', '_syncSeoDirectoryLocale() must restore Chinese HTML when switching back to zh');
+  assert.strictEqual(mockSeoNav.innerHTML, `<h2>${BRAND.name.zh}</h2>`, '_syncSeoDirectoryLocale() must restore Chinese HTML when switching back to zh');
 
   // Cold-boot regression (#410): _syncSeoDirectoryLocale before lore_detail.js loads must not emit "undefined",
   // and _ensureLoreDetail() must automatically re-hydrate all 20 pass descriptions once loaded.

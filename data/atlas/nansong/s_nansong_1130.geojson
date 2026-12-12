@@ -1,6 +1,6 @@
 {
   "type": "FeatureCollection",
-  "license": "Approximate historical boundaries for illustration, not surveyed borders. When reusing, credit Jiangshan Atlas (https://github.com/DeanChensj/jiangshan-map) and the sources in data/atlas/README.md. Prefecture-level (郡/州/府) boundaries derive from CHGIS V6 and the Hartwell China Historical GIS: academic, non-commercial use only; do not redistribute; not licensed under GPL-3.0.",
+  "license": "Approximate historical boundaries for illustration, not surveyed borders. Derived from Jiangshan Atlas (https://github.com/DeanChensj/jiangshan-map) under GPL-3.0 and the sources in data/atlas/README.md. Prefecture-level (郡/州/府) boundaries derive from CHGIS V6 and the Hartwell China Historical GIS: academic, non-commercial use only; do not redistribute; not licensed under GPL-3.0.",
   "snapshot": {
     "caption": "1131 — 1134 · 富平失关中与金齐据襄阳六郡：富平之战后宋失关中五路，金与伪齐南据襄阳、随、郢、唐、邓、信阳，吴玠和尚原力保巴蜀",
     "note": "府州政区：南宋东部诸路与金十九路",

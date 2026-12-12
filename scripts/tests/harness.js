@@ -1,6 +1,7 @@
 'use strict';
 
 const assert = require('assert');
+const BRAND = require('../../brand.config.js');
 const fs = require('fs');
 const path = require('path');
 const vm = require('vm');
@@ -116,8 +117,8 @@ function createValidationContext({ fastMode = false } = {}) {
   sandbox.clearTimeout = clearTimeout;
   sandbox.location = {
     search: '',
-    origin: 'https://deanchen.me',
-    pathname: '/jiangshan-map/',
+    origin: new URL(BRAND.baseUrl).origin,
+    pathname: `${new URL(BRAND.baseUrl).pathname.replace(/\/+$/, '')}/`,
   };
   sandbox.window.location = sandbox.location;
   for (const b of controllerBundles) {

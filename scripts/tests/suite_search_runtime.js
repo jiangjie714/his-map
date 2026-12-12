@@ -1,6 +1,10 @@
 'use strict';
 
 const assert = require('assert');
+const BRAND = require('../../brand.config.js');
+const SITE_ORIGIN = new URL(BRAND.baseUrl).origin;
+const SITE_HOST = new URL(BRAND.baseUrl).hostname;
+const STEPA = `${new URL(BRAND.baseUrl).pathname.replace(/\/+$/, '')}/`;
 const fs = require('fs');
 const path = require('path');
 const vm = require('vm');
@@ -682,8 +686,8 @@ async function runSearchRuntimeSuite(ctx) {
 
         // 4d. Anti-wrapper guard (<script id="atlas-wrapper-guard"> in index.html):
         //     hard-blocks unauthorized mini-program <web-view> shells and non-embed cross-origin
-        //     iframes, shows a provenance banner on unofficial mirrors, and allows normal social
-        //     browsers (WeChat chat, etc.), same-origin iframes, and official ?embed=1 embeds.
+        //     iframes, and allows normal social
+        //     browsers (WeChat chat, etc.), same-origin iframes, and ?embed=1 embeds.
         {
           const indexHtmlText = require('fs').readFileSync(path.join(ROOT, 'index.html'), 'utf8');
           const guardMatch = indexHtmlText.match(
@@ -696,7 +700,7 @@ async function runSearchRuntimeSuite(ctx) {
           const guardSandbox = {
             URLSearchParams,
             navigator: { userAgent: 'Mozilla/5.0 (iPhone; CPU iPhone OS 17_0 like Mac OS X) AppleWebKit/605.1.15 Mobile/15E148 MicroMessenger/8.0.42 NetType/WIFI Language/zh_CN' },
-            location: { hostname: 'deanchen.me', protocol: 'https:', origin: 'https://deanchen.me', pathname: '/jiangshan-map/', search: '' },
+            location: { hostname: SITE_HOST, protocol: 'https:', origin: SITE_ORIGIN, pathname: STEPA, search: '' },
             document: {
               referrer: '',
               body: null,
@@ -724,7 +728,7 @@ async function runSearchRuntimeSuite(ctx) {
           const baseEnv = {
             ua: 'Mozilla/5.0 (iPhone; CPU iPhone OS 17_0 like Mac OS X) AppleWebKit/605.1.15 Mobile/15E148 Safari/604.1',
             referrer: '',
-            hostname: 'deanchen.me',
+            hostname: SITE_HOST,
             protocol: 'https:',
             search: '',
             inIframe: false,
@@ -748,18 +752,18 @@ async function runSearchRuntimeSuite(ctx) {
           assert.strictEqual(
             guard.detectWrapperContext({ ...baseEnv, inIframe: true, sameOriginTop: true }),
             null,
-            'Same-origin iframe (e.g. topics/*.html or deanchen.me blog) must be allowed'
+            'Same-origin iframe (e.g. topics/*.html) must be allowed'
           );
           assert.strictEqual(
             guard.detectWrapperContext({ ...baseEnv, inIframe: true, sameOriginTop: false, search: '?embed=1&year=1104' }),
             null,
             'Official cross-origin ?embed=1 iframe must be allowed'
           );
-          for (const okHost of ['deanchen.me', 'www.deanchen.me', 'localhost', '127.0.0.1', '[::1]']) {
+          for (const okHost of ['map.c2b3.cc.cd', 'www.map.c2b3.cc.cd', 'localhost', '127.0.0.1', '[::1]']) {
             assert.strictEqual(
               guard.detectWrapperContext({ ...baseEnv, hostname: okHost }),
               null,
-              `Official/dev host ${okHost} must be allowed`
+              `Own/dev host ${okHost} must be allowed`
             );
           }
           assert.strictEqual(
@@ -814,22 +818,25 @@ async function runSearchRuntimeSuite(ctx) {
             'Cross-origin iframe without ?embed=1 must hard-block'
           );
 
-          // P1: Unofficial mirror hostname provenance banner
-          expectVerdict(
-            { ...baseEnv, hostname: 'copycat-atlas.example.com' },
-            { kind: 'mirror', mode: 'banner' },
-            'Unofficial mirror domain must trigger non-dismissible provenance banner'
-          );
+          // Rebranded deployment: no provenance banner on any hostname (this is the site
+          // of record). Every host must resolve to "allowed" instead of a mirror verdict.
+          for (const anyHost of ['copycat-atlas.example.com', 'map.c2b3.cc.cd', 'whatever.dev']) {
+            assert.strictEqual(
+              guard.detectWrapperContext({ ...baseEnv, hostname: anyHost }),
+              null,
+              `Host ${anyHost} must be allowed without a mirror banner`
+            );
+          }
 
           // Canonical URL builder strips embed params while preserving deep-link state
           assert.strictEqual(
             guard.buildOfficialUrl('?embed=1&year=741&from=618&to=907&lock=1&autoplay=1'),
-            'https://deanchen.me/jiangshan-map/?year=741',
-            'buildOfficialUrl must point to official origin and strip embed params'
+            'https://map.c2b3.cc.cd/?year=741',
+            'buildOfficialUrl must point to the site of record and strip embed params'
           );
           assert.strictEqual(
             guard.buildOfficialUrl(''),
-            'https://deanchen.me/jiangshan-map/',
+            'https://map.c2b3.cc.cd/',
             'buildOfficialUrl with empty search must return canonical root URL'
           );
 
@@ -841,31 +848,6 @@ async function runSearchRuntimeSuite(ctx) {
           assert(guardSandbox.atlasApp && guardSandbox.atlasApp.__guardBlocked === true, 'Hard block must seed window.atlasApp sentinel to prevent controller boot');
           assert(classSet.has('is-wrapper-blocked'), 'Late block must add is-wrapper-blocked to <html>');
 
-          // Mirror hostname must queue a __ATLAS_MIXINS wrapper that canonicalizes _embedOpenUrl
-          const mirrorSandbox = {
-            URLSearchParams,
-            navigator: { userAgent: 'Mozilla/5.0 Safari/604.1' },
-            location: { hostname: 'fake-mirror.example.com', protocol: 'https:', origin: 'https://fake-mirror.example.com', pathname: '/jiangshan-map/', search: '' },
-            document: {
-              referrer: '',
-              body: null,
-              documentElement: { classList: { add() {}, remove() {}, contains() { return false; } } },
-              addEventListener() {},
-            },
-          };
-          mirrorSandbox.window = mirrorSandbox;
-          mirrorSandbox.self = mirrorSandbox;
-          mirrorSandbox.top = mirrorSandbox;
-          vm.runInNewContext(guardMatch[1], mirrorSandbox, { filename: 'atlas-wrapper-guard-mirror' });
-          assert(Array.isArray(mirrorSandbox.__ATLAS_MIXINS) && mirrorSandbox.__ATLAS_MIXINS.length === 1, 'Unofficial mirror must register __ATLAS_MIXINS _embedOpenUrl canonicalizer');
-          function FakeCtrl() {}
-          FakeCtrl.prototype._embedOpenUrl = () => 'https://fake-mirror.example.com/jiangshan-map/?year=1104&trace=101.778,36.617';
-          mirrorSandbox.__ATLAS_MIXINS[0](FakeCtrl);
-          assert.strictEqual(
-            new FakeCtrl()._embedOpenUrl(),
-            'https://deanchen.me/jiangshan-map/?year=1104&trace=101.778,36.617',
-            'Mirror mixin must rewrite embed open-link back to official origin'
-          );
         }
 
         // 5. _effectiveRenderedLocale distinguishes pending English dict from loaded English dict
@@ -1198,7 +1180,7 @@ async function runSearchRuntimeSuite(ctx) {
             11 + mcpPinyinCases.length,
             'mcp_server.js must return a JSON-RPC response for every request'
           );
-          assert.strictEqual(mcpLines[0].result.serverInfo.name, 'jiangshan-atlas-mcp');
+          assert.strictEqual(mcpLines[0].result.serverInfo.name, 'shanhe-atlas-mcp');
           assert.deepStrictEqual(
             mcpLines[1].result.tools.map((t) => t.name),
             ['inspect_place', 'inspect_person', 'search_atlas']
@@ -4930,7 +4912,7 @@ async function runSearchRuntimeSuite(ctx) {
       'atlas_track.js must load with defer so it stays out of the first-paint budget'
     );
 
-    const bootTracker = ({ hostname = 'deanchen.me', search = '', doNotTrack = null } = {}) => {
+    const bootTracker = ({ hostname = SITE_HOST, search = '', doNotTrack = null } = {}) => {
       const listeners = { window: {}, document: {} };
       const on = (bag) => (type, fn) => (bag[type] = bag[type] || []).push(fn);
       const fire = (bag, type, ev) => (bag[type] || []).forEach((fn) => fn(ev));
@@ -5190,7 +5172,7 @@ async function runSearchRuntimeSuite(ctx) {
       'atlas_track.js must count each feature once per open and each named control once per click'
     );
     assert.strictEqual(t.beacons.length, 1, 'One page view sends one beacon per flush');
-    assert.strictEqual(t.beacons[0].url, 'https://stats.deanchen.me/e');
+    assert.strictEqual(t.beacons[0].url, `https://stats.${SITE_HOST}/e`);
     assert.deepStrictEqual(
       { v: t.beacons[0].body.v, l: t.beacons[0].body.l, w: t.beacons[0].body.w },
       { v: 1, l: 'en', w: 'd' }
@@ -5530,7 +5512,7 @@ async function runSearchRuntimeSuite(ctx) {
         URLSearchParams,
         setTimeout,
         clearTimeout,
-        location: { origin: 'https://deanchen.me', pathname: '/jiangshan-map/', search: searchStr, hash: '' },
+        location: { origin: SITE_ORIGIN, pathname: STEPA, search: searchStr, hash: '' },
         navigator: hasModelContext
           ? {
               userAgent,
@@ -5674,7 +5656,7 @@ async function runSearchRuntimeSuite(ctx) {
           querySelectorAll: () => [],
           addEventListener: () => {},
         },
-        location: { origin: 'https://deanchen.me', pathname: '/jiangshan-map/', search: '', hash: '' },
+        location: { origin: SITE_ORIGIN, pathname: STEPA, search: '', hash: '' },
         navigator: hasModelContext
           ? {
               userAgent: 'Mozilla/5.0',

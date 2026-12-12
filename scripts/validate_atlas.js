@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /**
- * Automated Integrity & Topology Validation Suite for Jiangshan Atlas (江山时序)
+ * Automated Integrity & Topology Validation Suite for Chronicles of the Land (山河志)
  * Zero external dependencies — runs in standard Node.js.
  *
  * Modular test suites live in scripts/tests/:
@@ -84,13 +84,13 @@ async function main() {
   const elapsed = (performance.now() - t0).toFixed(1);
   if (!isAllSuites) {
     console.log(
-      `✓ Jiangshan Atlas suite [${selectedSuites.map((s) => s.key).join(', ')}] (${FAST_MODE ? 'fast' : 'full'}) passed in ${elapsed} ms`
+      `✓ Chronicles of the Land suite [${selectedSuites.map((s) => s.key).join(', ')}] (${FAST_MODE ? 'fast' : 'full'}) passed in ${elapsed} ms`
     );
     return;
   }
 
   const { dynasties, snapKeys, provinces, loreData, stats } = ctx;
-  console.log(`✓ Jiangshan Atlas validation (${FAST_MODE ? 'fast' : 'full'}) passed in ${elapsed} ms:`);
+  console.log(`✓ Chronicles of the Land validation (${FAST_MODE ? 'fast' : 'full'}) passed in ${elapsed} ms:`);
   console.log(
     // `neighbors` is the shared surrounding-countries layer, not a territorial snapshot;
     // counting it made release notes overstate the snapshot total by one.

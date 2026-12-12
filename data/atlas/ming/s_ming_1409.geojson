@@ -1,6 +1,6 @@
 {
   "type": "FeatureCollection",
-  "license": "Approximate historical boundaries for illustration, not surveyed borders. When reusing, credit Jiangshan Atlas (https://github.com/DeanChensj/jiangshan-map) and the sources in data/atlas/README.md. Prefecture-level (郡/州/府) boundaries derive from CHGIS V6 and the Hartwell China Historical GIS: academic, non-commercial use only; do not redistribute; not licensed under GPL-3.0.",
+  "license": "Approximate historical boundaries for illustration, not surveyed borders. Derived from Jiangshan Atlas (https://github.com/DeanChensj/jiangshan-map) under GPL-3.0 and the sources in data/atlas/README.md. Prefecture-level (郡/州/府) boundaries derive from CHGIS V6 and the Hartwell China Historical GIS: academic, non-commercial use only; do not redistribute; not licensed under GPL-3.0.",
   "snapshot": {
     "caption": "1409—1427 年 · 设奴儿干都司（永乐极盛疆域）",
     "note": "永乐七年（1409）于黑龙江口特林设奴儿干都指挥使司，亦失哈多次巡视并立永宁寺碑，辖黑龙江流域至库页岛；西设哈密卫，南领交趾布政使司，1421 年正式迁都北京。",

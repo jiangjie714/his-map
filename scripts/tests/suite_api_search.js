@@ -4,10 +4,12 @@ const assert = require('assert');
 const { execFileSync } = require('child_process');
 const fs = require('fs');
 const path = require('path');
+const BRAND = require('../../brand.config.js');
 const vm = require('vm');
 const { buildRegionBoundaryReference } = require('./boundary_worker');
 
 async function runApiSearchSuite(ctx) {
+  const CLI_BASE = BRAND.baseUrl;
   const {
     ROOT,
     FAST_MODE,
@@ -582,7 +584,7 @@ async function runApiSearchSuite(ctx) {
     ).trim();
     const decodedCliOut = decodeURIComponent(cliOut);
     assert(
-      decodedCliOut.includes('URL: https://deanchen.me/jiangshan-map/?year=1079,1080,1094,1097&place=湖州,黄州,惠州,儋州'),
+      decodedCliOut.includes(`URL: ${CLI_BASE}/?year=1079,1080,1094,1097&place=湖州,黄州,惠州,儋州`),
       `Unexpected jiangshan.py CLI output: ${decodedCliOut}`
     );
 
@@ -592,7 +594,7 @@ async function runApiSearchSuite(ctx) {
       { encoding: 'utf8' }
     ).trim();
     assert(
-      chibiCliOut.includes('URL: https://deanchen.me/jiangshan-map/?event=chibi&stop=4'),
+      chibiCliOut.includes(`URL: ${CLI_BASE}/?event=chibi&stop=4`),
       `Expected --event chibi --stop 4 URL, got: ${chibiCliOut}`
     );
     const chibiMatch = chibiCliOut.match(/^Inspect:\s*(.+)$/m);
@@ -665,7 +667,7 @@ async function runApiSearchSuite(ctx) {
       { encoding: 'utf8' }
     ).trim();
     assert(
-      polityCliOut.includes('URL: https://deanchen.me/jiangshan-map/?polity=houtang'),
+      polityCliOut.includes(`URL: ${CLI_BASE}/?polity=houtang`),
       `Expected --polity houtang URL, got: ${polityCliOut}`
     );
   }
