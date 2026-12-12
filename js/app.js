@@ -2470,6 +2470,16 @@
         if (el) el.textContent = this.locale === 'en' ? enTxt : this._zh(zhTxt);
       };
       setMoreCopy('lbl-more-copy-link', 'Copy Share Link', '复制当前链接');
+      const shareBtn = this._id('act-share-view');
+      const shareLabel = this._id('lbl-share-view');
+      if (shareLabel) shareLabel.textContent = this.uiStr('share_view', '分享');
+      if (shareBtn) {
+        const shareTitle = this.uiStr('share_view_title', '分享此刻的江山时序');
+        shareBtn.title = shareTitle;
+        if (typeof shareBtn.setAttribute === 'function') {
+          shareBtn.setAttribute('aria-label', shareTitle);
+        }
+      }
       setMoreCopy('sub-more-copy-link', 'Current year, person, or event', '含当前年份、人物或事件定位');
       setMoreCopy('lbl-more-guide', 'About', '关于本站');
       setMoreCopy('sub-more-guide', 'Guide · Sources & notices', '玩法指南 · 数据来源与声明');
@@ -11197,6 +11207,162 @@
       return true;
     }
 
+    _shareViewTitle() {
+      const d = this.dynasties && this.dynasties[this.dynastyIdx];
+      const year = this.year < 0 ? `前${Math.abs(this.year)}年` : `${this.year}年`;
+      const en = this.locale === 'en';
+      if (this.activePerson && this.activePerson.profile) {
+        const p = this.activePerson.profile;
+        const name = en ? p.en || p.zh : this._zh(p.zh || '');
+        return `${name} · ${year} · ${this.uiStr('brand_seal', '江山时序')}`;
+      }
+      const dyn = d ? this.dynastyBadge(d) : '';
+      return `${dyn ? dyn + ' · ' : ''}${year} · ${this.uiStr('brand_seal', '江山时序')}`;
+    }
+
+    // Share the current camera / year / person / place as a deep link. Uses the Web
+    // Share API on mobile, falls back to clipboard so desktop users still get a link.
+    _bindShareViewButton() {
+      const btn = this._id('act-share-view');
+      const lbl = this._id('lbl-share-view');
+      if (!btn) return;
+      let timer = null;
+      const feedback = (ok) => {
+        if (timer) clearTimeout(timer);
+        if (!ok) return;
+        btn.classList.add('is-shared');
+        if (lbl) lbl.textContent = this.uiStr('share_view_copied', '已复制');
+        timer = setTimeout(() => {
+          btn.classList.remove('is-shared');
+          if (lbl) lbl.textContent = this.uiStr('share_view', '分享');
+        }, 1800);
+      };
+      const legacyCopy = (text) => {
+        if (typeof document === 'undefined' || !document.body || typeof document.execCommand !== 'function') return false;
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        ta.setAttribute('readonly', '');
+        ta.style.cssText = 'position:fixed;left:-9999px;opacity:0';
+        document.body.appendChild(ta);
+        ta.select();
+        try { ta.setSelectionRange(0, text.length); } catch (_) {}
+        let ok = false;
+        try { ok = document.execCommand('copy'); } catch (_) {}
+        ta.remove();
+        return ok;
+      };
+      const copyLinkOnly = (url, title) => {
+        if (typeof navigator !== 'undefined' && typeof navigator.share === 'function') {
+          navigator
+            .share({ title, text: title, url })
+            .then(() => feedback(true))
+            .catch(() => {});
+          return;
+        }
+        if (typeof navigator !== 'undefined' && navigator.clipboard && typeof navigator.clipboard.writeText === 'function') {
+          navigator.clipboard.writeText(url).then(() => feedback(true)).catch(() => feedback(legacyCopy(url)));
+        } else {
+          feedback(legacyCopy(url));
+        }
+      };
+
+      // Generate a share card with the current dynasty/year/person baked in, then
+      // pick the richest channel the browser supports. Every path degrades to a
+      // plain deep link so the button always does something useful.
+      const shareWithCard = (url, title) => {
+        const mod = typeof window !== 'undefined' ? window.JiangshanShareCard : null;
+        if (!mod || typeof mod.render !== 'function') return copyLinkOnly(url, title);
+        let state;
+        try {
+          state = mod.render(this);
+        } catch (_) {
+          return copyLinkOnly(url, title);
+        }
+        if (!state || !state.canvas || typeof File === 'undefined') return copyLinkOnly(url, title);
+
+        const done = (messageKey) => {
+          if (messageKey) {
+            if (timer) clearTimeout(timer);
+            btn.classList.add('is-shared');
+            if (lbl) lbl.textContent = this.uiStr(messageKey, '已复制');
+            timer = setTimeout(() => {
+              btn.classList.remove('is-shared');
+              if (lbl) lbl.textContent = this.uiStr('share_view', '分享');
+            }, 1800);
+          } else {
+            feedback(true);
+          }
+        };
+
+        return mod.canvasToBlob(state.canvas).then((blob) => {
+          if (!blob) return copyLinkOnly(url, title);
+          const nav = typeof navigator !== 'undefined' ? navigator : null;
+          const file = new File([blob], 'jiangshan-moment.png', { type: 'image/png' });
+
+          // Mobile: native share sheet with the generated image attached.
+          if (nav && typeof nav.share === 'function' && typeof nav.canShare === 'function') {
+            let canShareFiles = false;
+            try { canShareFiles = nav.canShare({ files: [file] }); } catch (_) {}
+            if (canShareFiles) {
+              return nav
+                .share({ title, text: title, url, files: [file] })
+                .then(() => done())
+                .catch(() => copyLinkOnly(url, title));
+            }
+          }
+
+          // Desktop Chrome/Safari: copy the PNG to clipboard so it can be pasted
+          // straight into a chat. The deep link stays in the card footer.
+          if (nav && nav.clipboard && typeof nav.clipboard.write === 'function' && typeof window.ClipboardItem === 'function') {
+            let item;
+            try { item = new window.ClipboardItem({ 'image/png': blob }); } catch (_) {}
+            if (item) {
+              return nav.clipboard
+                .write([item])
+                .then(() => done('share_view_img_copied'))
+                .catch(() => copyLinkOnly(url, title));
+            }
+          }
+
+          // Last resort: save the PNG locally and still copy the deep link.
+          if (state.dataUrl && typeof document !== 'undefined' && document.body) {
+            const a = document.createElement('a');
+            a.href = state.dataUrl;
+            a.download = 'jiangshan-moment.png';
+            document.body.appendChild(a);
+            try { a.click(); } catch (_) {}
+            a.remove();
+          }
+          if (nav && nav.clipboard && typeof nav.clipboard.writeText === 'function') {
+            return nav.clipboard
+              .writeText(url)
+              .then(() => done('share_view_img_saved'))
+              .catch(() => feedback(legacyCopy(url)));
+          }
+          feedback(legacyCopy(url));
+        }).catch(() => copyLinkOnly(url, title));
+      };
+
+      btn.addEventListener('click', (e) => {
+        e.preventDefault();
+        e.stopPropagation();
+        if (!this.challenge && typeof this._writeUrlState === 'function') this._writeUrlState();
+        const url = typeof window !== 'undefined' && window.location ? window.location.href : '';
+        if (!url) return;
+        const title = this._shareViewTitle();
+
+        if (typeof window !== 'undefined' && window.JiangshanShareCard) {
+          shareWithCard(url, title);
+          return;
+        }
+        // Lazy-load the card module only when a user actually taps share, so the
+        // first-paint bundle stays unchanged.
+        this._loadScriptOnce(this._lazyAssetUrl('js/atlas_share_card.js', 'vShareCard')).then(() => {
+          shareWithCard(url, title);
+        });
+      });
+    }
+
     _resetMoreCopyUi() {
       if (this._moreCopyTimer) {
         clearTimeout(this._moreCopyTimer);
@@ -11945,6 +12111,7 @@
             }
           });
         }
+        this._bindShareViewButton();
         const contactLink = this._id('lnk-more-contact');
         if (contactLink) {
           contactLink.addEventListener('click', (e) => {
