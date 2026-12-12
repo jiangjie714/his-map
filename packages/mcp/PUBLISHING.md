@@ -1,7 +1,7 @@
-# 发布 `jiangshan-atlas-mcp` 到 npm 与 MCP 目录
+# 发布 `shanhe-atlas-mcp` 到 npm 与 MCP 目录
 
 本目录是一个**自包含的零依赖 npm 包**，把仓库根目录的 `scripts/mcp_server.js` 发布成
-`npx -y jiangshan-atlas-mcp` 一行命令可用。
+`npx -y shanhe-atlas-mcp` 一行命令可用。
 
 > 包内 `dist/` 是**构建产物**，已 gitignore。任何时候都不要手工编辑，改仓库根目录的源文件后重新同步。
 
@@ -11,7 +11,7 @@
 packages/mcp/
 ├── package.json          # bin / files / prepack 配置
 ├── bin/
-│   └── jiangshan-atlas-mcp.js   # 入口：require dist/scripts/mcp_server.js 并调用 serveStdio()
+│   └── shanhe-atlas-mcp.js   # 入口：require dist/scripts/mcp_server.js 并调用 serveStdio()
 ├── scripts/
 │   └── sync_payload.js   # 把仓库源文件复制进 dist/，重建 js/ scripts/ data/ 相对结构
 ├── test/
@@ -36,7 +36,7 @@ cd packages/mcp
 npm run sync              # 生成 dist/
 npm test                  # 冒烟：initialize → tools/list → inspect_place → search_atlas
 npm run sync -- --check   # 校验 dist/ 与源文件一致
-npm pack                  # 产出 jiangshan-atlas-mcp-<version>.tgz
+npm pack                  # 产出 shanhe-atlas-mcp-<version>.tgz
 ```
 
 `prepack` 钩子会自动执行 `sync`，因此 `npm publish` 前无需手动构建。
@@ -49,8 +49,8 @@ npm version patch          # 或 minor/major；会触发 sync + 生成新 tarbal
 npm publish --access public
 ```
 
-> 若 `jiangshan-atlas-mcp` 名称被占用，改 `package.json` 的 `name`（例如加作用域
-> `@yourname/jiangshan-atlas-mcp`）并同步 `README.md`、`README_ZH.md` 里的 `npx` 示例。
+> 若 `shanhe-atlas-mcp` 名称被占用，改 `package.json` 的 `name`（例如加作用域
+> `@yourname/shanhe-atlas-mcp`）并同步 `README.md`、`README_ZH.md` 里的 `npx` 示例。
 
 ## 提交到 MCP 目录（可选，但能持续带来外链与流量）
 
@@ -62,7 +62,7 @@ npm publish --access public
    - Cursor：`~/.cursor/mcp.json` 文档站提 issue/PR 补充示例；
    - Claude Desktop：在 MCP servers 列表提交配置片段；
    - Windsurf / Gemini CLI 同理。
-4. 每个目录都要求**真实可运行**，所以务必先用 `npx -y jiangshan-atlas-mcp` 在干净机器验证。
+4. 每个目录都要求**真实可运行**，所以务必先用 `npx -y shanhe-atlas-mcp` 在干净机器验证。
 
 ## 维护注意
 

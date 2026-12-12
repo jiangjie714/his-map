@@ -1,10 +1,10 @@
-# 贡献指南 · Contributing to Chronicles of the Realm (江山时序)
+# 贡献指南 · Contributing to Chronicles of the Land (山河志)
 
 <p align="left">
   <a href="CONTRIBUTING.md">English</a> · <strong>简体中文</strong>
 </p>
 
-感谢你对 **江山时序 (`jiangshan-map`)** 的关注！本项目致力于构建一个零运行时依赖、兼具东方宣纸设色美学与历史地理严谨性的中国历代疆域与政区交互舆图。
+感谢你对 **山河志 (`jiangshan-map`)** 的关注！本项目致力于构建一个零运行时依赖、兼具东方宣纸设色美学与历史地理严谨性的中国历代疆域与政区交互舆图。
 
 欢迎任何形式的贡献，包括但不限于：
 - **史料校勘与地名订正**：修正古地名经纬度偏差、补充州郡治所沿革说明（`remark`）或调整政权阶段起止年份；
@@ -38,7 +38,7 @@
 │   ├── atlas_snapshots.js   # 由 data/atlas/ 生成：拓扑去重与 VLQ 无损增量编码的历史疆域/州道多边形数据（按需惰性加载与解码）
 │   ├── china_geo_data.js    # VLQ 增量编码的现代省级行政区划轮廓参照层（「现代省界」图层），以及其下的水系、湖泊与古海湾掩膜（HYDRO_DATA）
 │   └── i18n_dict.js         # 中英双语词典与历史专有名词对照表
-├── workers/stats/           # stats.deanchen.me 背后的 Cloudflare Worker：只写入口，把点击计数存入 Workers Analytics Engine
+├── workers/stats/           # 埋点统计端点背后的 Cloudflare Worker：只写入口，把点击计数存入 Workers Analytics Engine
 ├── skills/
 │   └── jiangshan-atlas/     # Agent Skill 技能定义（SKILL.md）与零依赖 CLI 截图/查询脚本（scripts/jiangshan.py）
 └── scripts/
@@ -60,7 +60,7 @@
 1. **克隆仓库并启动本地预览**：
    本项目采用纯原生 ES6 + SVG 构建，无需安装任何 npm 依赖即可直接运行：
    ```bash
-   git clone https://github.com/DeanChensj/jiangshan-map.git
+   git clone https://github.com/jiangjie714/his-map.git
    cd jiangshan-map
    python3 -m http.server 8000
    ```

@@ -1,4 +1,4 @@
-# 江山时序 · Chronicles of the Realm
+# 山河志 · Chronicles of the Land
 
 <p align="left">
   <a href="README.md">English</a> · <strong>简体中文</strong> · <a href="README_ZH_HANT.md">繁體中文</a> · <a href="README_JA.md">日本語</a>
@@ -6,23 +6,23 @@
 
 **一幅可以拖动时间、点城读史、追随古人足迹的中国历史交互舆图（公元前 403 年三家分晋 — 今）**
 
-[**立即在线把玩 → https://deanchen.me/jiangshan-map/**](https://deanchen.me/jiangshan-map/)
+[**立即在线把玩 → https://map.c2b3.cc.cd/**](https://map.c2b3.cc.cd/)
 
-*作者自述：[从历史课本里的插图，到 GitHub 1k star：「江山时序」背后的故事](https://deanchen.me/history/atlas/2026/10/25/jiangshan-map-story.html)*
+*项目沿革：[提交历史与 Issue](https://github.com/jiangjie714/his-map/commits/main)*
 
 <p align="center">
-  <a href="https://www.star-history.com/deanchensj/jiangshan-map">
+  <a href="https://www.star-history.com/jiangjie714/his-map">
     <picture>
-      <source media="(prefers-color-scheme: dark)" srcset="https://api.star-history.com/badge?repo=DeanChensj/jiangshan-map&type=trending&theme=dark" />
-      <source media="(prefers-color-scheme: light)" srcset="https://api.star-history.com/badge?repo=DeanChensj/jiangshan-map&type=trending" />
-      <img alt="GitHub Trending 每日项目第 1 名" src="https://api.star-history.com/badge?repo=DeanChensj/jiangshan-map&type=trending" height="56" />
+      <source media="(prefers-color-scheme: dark)" srcset="https://api.star-history.com/badge?repo=jiangjie714/his-map&type=trending&theme=dark" />
+      <source media="(prefers-color-scheme: light)" srcset="https://api.star-history.com/badge?repo=jiangjie714/his-map&type=trending" />
+      <img alt="GitHub Trending 每日项目第 1 名" src="https://api.star-history.com/badge?repo=jiangjie714/his-map&type=trending" height="56" />
     </picture>
   </a>
 </p>
 
 <p align="center">
-  <a href="https://deanchen.me/jiangshan-map/">
-    <img src="assets/hero_demo_zh.webp" alt="江山时序 15 秒实机演示：秦扫六合、两千年疆域流转、长安十八朝沿革与苏东坡贬谪行迹" width="100%" />
+  <a href="https://map.c2b3.cc.cd/">
+    <img src="assets/hero_demo_zh.webp" alt="山河志 15 秒实机演示：秦扫六合、两千年疆域流转、长安十八朝沿革与苏东坡贬谪行迹" width="100%" />
   </a>
 </p>
 
@@ -35,7 +35,7 @@
 - *「长安在两千年里换过多少个名字？这片土地上先后发生过多少场改写国运的大事？」*
 - *「《资治通鉴》开篇的三家分晋与战国七雄、秦王嬴政十年扫六合、汉武帝打通河西走廊、盛唐安西四镇与王玄策破中天竺、元代设宣政院辖西藏、晚清曾纪泽收复伊犁，再到近现代版图从『秋海棠』变为『雄鸡』，疆域是怎么一步步演变的？」*
 
-**「江山时序」** 把从公元前 403 年（《资治通鉴》开篇 · 三家分晋）至今 **两千四百余年**、**18 个历史时期**、**200+ 幅多阶段疆域与州郡政区快照**、**历代古城**、**天下名关**、**诗词名胜与古战场**、**编年大事**及**帝王年号纪年**装进了一张宣纸设色古舆图里。你不需要翻检厚重的历史地图册，只需拖动滑块、点点城池，就能在时空之间自由穿梭。
+**「山河志」** 把从公元前 403 年（《资治通鉴》开篇 · 三家分晋）至今 **两千四百余年**、**18 个历史时期**、**200+ 幅多阶段疆域与州郡政区快照**、**历代古城**、**天下名关**、**诗词名胜与古战场**、**编年大事**及**帝王年号纪年**装进了一张宣纸设色古舆图里。你不需要翻检厚重的历史地图册，只需拖动滑块、点点城池，就能在时空之间自由穿梭。
 
 ---
 
@@ -50,7 +50,7 @@
 - **大事注明出处**：选中一条编年大事，下方会注明所据史籍卷次，如「据《后汉书》卷88」（仅中文界面）。
 - **语音讲解**：打开播放按钮旁的讲解开关，时间轴自动播放时会用浏览器内置语音朗读纪年、年号与当年大事，人物行迹的自动巡礼同样适用（需要浏览器支持语音合成）。
 
-> [点击直达：大明永乐十三年（1415 年）· 两京十三布政使司与「应天府」府境探查 →](https://deanchen.me/jiangshan-map/?year=1415&zoom=1.75&center=115.8,33.2&hover=%E5%BA%94%E5%A4%A9%E5%BA%9C)
+> [点击直达：大明永乐十三年（1415 年）· 两京十三布政使司与「应天府」府境探查 →](https://map.c2b3.cc.cd/?year=1415&zoom=1.75&center=115.8,33.2&hover=%E5%BA%94%E5%A4%A9%E5%BA%9C)
 
 ![明永乐十三年（1415 年）· 应天府政区悬停预览](assets/preview_1415_ming_yingtian.webp)
 
@@ -63,7 +63,7 @@
 - **看这里发生过什么大事**：每个朝代行下方直接内嵌当年发生在此地的**定点地标大事**（如咸阳的「商鞅变法」「秦王扫六合」、樊城的「关羽水淹七军」、长安的「玄武门之变」、临安的「风波亭岳飞蒙难」）。点一下右上角的 **「史事纪要」** 胶囊，还能一键筛出有大事发生的朝代；点击任意一条事件，时间轴和地图版图立即穿越回那一年！
 - **探访天下名关与诗词名胜**：地图以专属汉阙城楼图标标出函谷关、潼关、剑门关、雁门关、玉门关、阳关、山海关等**天下雄关**（附山脉水系扼守形势详解），并收录赤壁、垓下、五丈原、兰亭、岳阳楼、滕王阁、蓝关、楼兰、蒲昌海（罗布泊）、热海（伊塞克湖）等**诗词名胜与古战场**，支持直接检索落针。
 
-> [点击直达：盛唐开元二十九年（741 年）· 点开长安看千年风云 →](https://deanchen.me/jiangshan-map/?year=741&place=长安)
+> [点击直达：盛唐开元二十九年（741 年）· 点开长安看千年风云 →](https://map.c2b3.cc.cd/?year=741&place=长安)
 
 ![盛唐 741 年 · 长安点地溯源与史事纪要](assets/preview_741_tang_trace.webp)
 
@@ -84,7 +84,7 @@
 
 每切换上一处 / 下一处史事（点击面板里的「上一站 / 下一站」或底部的 **`‹ / ›`**、键盘方向键，或按空格键自动演进），**底下的历史年份、在位君主与年号、王朝版图都会跟着古人的脚步同步流转**，单段朱砂飞白弧线精准高亮当前行程，并附有《史记》《出师表》《传习录》或唐宋千古名篇原句。
 
-> [点击直达：展阅苏东坡宦海贬谪生平与行迹（1037 — 1101 年）→](https://deanchen.me/jiangshan-map/?person=sushi)
+> [点击直达：展阅苏东坡宦海贬谪生平与行迹（1037 — 1101 年）→](https://map.c2b3.cc.cd/?person=sushi)
 
 ![点人溯事 · 苏轼生平与宦海行迹](assets/preview_journey_sushi.webp)
 
@@ -96,7 +96,7 @@
 - **当朝掌故线索 + 舆图盲猜扎针**：地图隐去所有城池标注，十道题按梯度递进，题目形如「请在舆图上标定【西汉】时期的『武威』」，并附上**当朝掌故与史事线索**（不剧透现代城市名），凭你的山河水系直觉在舆图上落针预览、点击图钉旁的 **「`确认 ↵`」** 揭晓同心圆环距离得分！
 - 十道题答完，系统会根据总分授予你 **「太史令 · 舆图大家」「职方郎中」「州郡从事」** 等传统官阶封号。
 
-> [点击直达：西汉武帝元狩二年（前 121 年）· 开启「舆图寻址」挑战模式 →](https://deanchen.me/jiangshan-map/?year=-121&quiz=locate)
+> [点击直达：西汉武帝元狩二年（前 121 年）· 开启「舆图寻址」挑战模式 →](https://map.c2b3.cc.cd/?year=-121&quiz=locate)
 
 ![西汉前 121 年 · 舆图寻址挑战模式预览](assets/preview_quiz_challenge.webp)
 
@@ -104,7 +104,7 @@
 
 ### 延伸阅读：历史专题图志
 
-想安静地读而不是拖地图？[**历史专题图志**](https://deanchen.me/jiangshan-map/topics/) 把地图里的内容整理成可以直接阅读、检索和分享的静态页面：重大事件始末、古诗词路线与著名战役、十八历史时期的疆域与政区变迁、历代人物生平与名城关隘沿革。页面里的年份、地点与人物都能一键跳回舆图对应画面。
+想安静地读而不是拖地图？[**历史专题图志**](https://map.c2b3.cc.cd/topics/) 把地图里的内容整理成可以直接阅读、检索和分享的静态页面：重大事件始末、古诗词路线与著名战役、十八历史时期的疆域与政区变迁、历代人物生平与名城关隘沿革。页面里的年份、地点与人物都能一键跳回舆图对应画面。
 
 ---
 
@@ -124,31 +124,31 @@
 ### 一键直达链接（适合分享给朋友）
 
 你可以直接在网址后面加上参数，把某个特定的历史瞬间分享给朋友：
-- **看某一年或重大疆域变迁**：[`?year=-403`](https://deanchen.me/jiangshan-map/?year=-403)（《资治通鉴》开篇 · 三家分晋） / [`?year=-121`](https://deanchen.me/jiangshan-map/?year=-121)（西汉霍去病开河西） / [`?year=648`](https://deanchen.me/jiangshan-map/?year=648)（唐置安西四镇与王玄策破中天竺） / [`?year=1288`](https://deanchen.me/jiangshan-map/?year=1288)（元改宣政院直辖西藏） / [`?year=1881`](https://deanchen.me/jiangshan-map/?year=1881)（曾纪泽签约收复伊犁） / [`?year=1945`](https://deanchen.me/jiangshan-map/?year=1945)（抗战胜利台湾光复 · “秋海棠”重光）
-- **看某场大战**：[`?year=-260&place=长平`](https://deanchen.me/jiangshan-map/?year=-260&place=长平)（长平之战） / [`?year=208&place=赤壁`](https://deanchen.me/jiangshan-map/?year=208&place=赤壁)（赤壁之战） / [`?year=383&place=淝水`](https://deanchen.me/jiangshan-map/?year=383&place=淝水)（东晋前秦 · 淝水之战）
-- **查某座古城或名胜的千年故事**：[`?year=741&place=长安`](https://deanchen.me/jiangshan-map/?year=741&place=长安)（长安/西安） / [`?year=1415&place=应天府`](https://deanchen.me/jiangshan-map/?year=1415&place=应天府)（建康/应天/南京） / [`?year=819&place=蓝关`](https://deanchen.me/jiangshan-map/?year=819&place=蓝关)（韩愈「雪拥蓝关马不前」）
-- **画一条自定义诗词/行军路线**：[`?year=763&place=剑外,巴峡,巫峡,襄阳,洛阳`](https://deanchen.me/jiangshan-map/?year=763&place=剑外,巴峡,巫峡,襄阳,洛阳)（杜甫《闻官军收河南河北》同年归乡路） / [`?year=1079,1080,1094,1097&place=湖州,黄州,惠州,儋州`](https://deanchen.me/jiangshan-map/?year=1079,1080,1094,1097&place=湖州,黄州,惠州,儋州)（苏轼「黄州惠州儋州」跨年贬谪路）
-- **展阅历史人物生平与行迹**：[`?person=zhangqian`](https://deanchen.me/jiangshan-map/?person=zhangqian)（张骞凿空西域） / [`?person=zhugeliang`](https://deanchen.me/jiangshan-map/?person=zhugeliang)（诸葛亮出山北伐） / [`?person=liuyu`](https://deanchen.me/jiangshan-map/?person=liuyu)（刘裕北伐建宋） / [`?person=xuanzang`](https://deanchen.me/jiangshan-map/?person=xuanzang)（玄奘西行求法） / [`?person=libai`](https://deanchen.me/jiangshan-map/?person=libai)（李白仗剑壮游） / [`?person=sushi`](https://deanchen.me/jiangshan-map/?person=sushi)（苏轼宦海贬谪） / [`?person=wangyangming`](https://deanchen.me/jiangshan-map/?person=wangyangming)（王阳明心学立功）
-- **多人同看与历史事件**：[`?person=libai,dufu`](https://deanchen.me/jiangshan-map/?person=libai,dufu)（李白与杜甫） / [`?person=caocao,liubei,sunquan`](https://deanchen.me/jiangshan-map/?person=caocao,liubei,sunquan)（曹操、刘备、孙权） / [`?event=qintongyi`](https://deanchen.me/jiangshan-map/?event=qintongyi)（秦灭六国） / [`?event=chuhan`](https://deanchen.me/jiangshan-map/?event=chuhan)（楚汉之争） / [`?event=anshi`](https://deanchen.me/jiangshan-map/?event=anshi)（安史之乱） / [`?event=jingkang`](https://deanchen.me/jiangshan-map/?event=jingkang)（靖康之变） / [`?event=changzheng`](https://deanchen.me/jiangshan-map/?event=changzheng)（红军长征）
-- **直接开一局挑战**：[`?year=-121&quiz=locate`](https://deanchen.me/jiangshan-map/?year=-121&quiz=locate)（舆图寻址挑战）
-- **切换繁简与英文界面**：[`?lang=zh-tw`](https://deanchen.me/jiangshan-map/?lang=zh-tw)（繁体中文） / [`?lang=en`](https://deanchen.me/jiangshan-map/?lang=en)（英文版）
+- **看某一年或重大疆域变迁**：[`?year=-403`](https://map.c2b3.cc.cd/?year=-403)（《资治通鉴》开篇 · 三家分晋） / [`?year=-121`](https://map.c2b3.cc.cd/?year=-121)（西汉霍去病开河西） / [`?year=648`](https://map.c2b3.cc.cd/?year=648)（唐置安西四镇与王玄策破中天竺） / [`?year=1288`](https://map.c2b3.cc.cd/?year=1288)（元改宣政院直辖西藏） / [`?year=1881`](https://map.c2b3.cc.cd/?year=1881)（曾纪泽签约收复伊犁） / [`?year=1945`](https://map.c2b3.cc.cd/?year=1945)（抗战胜利台湾光复 · “秋海棠”重光）
+- **看某场大战**：[`?year=-260&place=长平`](https://map.c2b3.cc.cd/?year=-260&place=长平)（长平之战） / [`?year=208&place=赤壁`](https://map.c2b3.cc.cd/?year=208&place=赤壁)（赤壁之战） / [`?year=383&place=淝水`](https://map.c2b3.cc.cd/?year=383&place=淝水)（东晋前秦 · 淝水之战）
+- **查某座古城或名胜的千年故事**：[`?year=741&place=长安`](https://map.c2b3.cc.cd/?year=741&place=长安)（长安/西安） / [`?year=1415&place=应天府`](https://map.c2b3.cc.cd/?year=1415&place=应天府)（建康/应天/南京） / [`?year=819&place=蓝关`](https://map.c2b3.cc.cd/?year=819&place=蓝关)（韩愈「雪拥蓝关马不前」）
+- **画一条自定义诗词/行军路线**：[`?year=763&place=剑外,巴峡,巫峡,襄阳,洛阳`](https://map.c2b3.cc.cd/?year=763&place=剑外,巴峡,巫峡,襄阳,洛阳)（杜甫《闻官军收河南河北》同年归乡路） / [`?year=1079,1080,1094,1097&place=湖州,黄州,惠州,儋州`](https://map.c2b3.cc.cd/?year=1079,1080,1094,1097&place=湖州,黄州,惠州,儋州)（苏轼「黄州惠州儋州」跨年贬谪路）
+- **展阅历史人物生平与行迹**：[`?person=zhangqian`](https://map.c2b3.cc.cd/?person=zhangqian)（张骞凿空西域） / [`?person=zhugeliang`](https://map.c2b3.cc.cd/?person=zhugeliang)（诸葛亮出山北伐） / [`?person=liuyu`](https://map.c2b3.cc.cd/?person=liuyu)（刘裕北伐建宋） / [`?person=xuanzang`](https://map.c2b3.cc.cd/?person=xuanzang)（玄奘西行求法） / [`?person=libai`](https://map.c2b3.cc.cd/?person=libai)（李白仗剑壮游） / [`?person=sushi`](https://map.c2b3.cc.cd/?person=sushi)（苏轼宦海贬谪） / [`?person=wangyangming`](https://map.c2b3.cc.cd/?person=wangyangming)（王阳明心学立功）
+- **多人同看与历史事件**：[`?person=libai,dufu`](https://map.c2b3.cc.cd/?person=libai,dufu)（李白与杜甫） / [`?person=caocao,liubei,sunquan`](https://map.c2b3.cc.cd/?person=caocao,liubei,sunquan)（曹操、刘备、孙权） / [`?event=qintongyi`](https://map.c2b3.cc.cd/?event=qintongyi)（秦灭六国） / [`?event=chuhan`](https://map.c2b3.cc.cd/?event=chuhan)（楚汉之争） / [`?event=anshi`](https://map.c2b3.cc.cd/?event=anshi)（安史之乱） / [`?event=jingkang`](https://map.c2b3.cc.cd/?event=jingkang)（靖康之变） / [`?event=changzheng`](https://map.c2b3.cc.cd/?event=changzheng)（红军长征）
+- **直接开一局挑战**：[`?year=-121&quiz=locate`](https://map.c2b3.cc.cd/?year=-121&quiz=locate)（舆图寻址挑战）
+- **切换繁简与英文界面**：[`?lang=zh-tw`](https://map.c2b3.cc.cd/?lang=zh-tw)（繁体中文） / [`?lang=en`](https://map.c2b3.cc.cd/?lang=en)（英文版）
 
 ### 嵌入到你的网页
 
 把地图的任意画面放进博客文章、Notion 页面或课程网站：
 
-1. 打开江山时序，调到你想展示的画面（某一年、某个政权档案、某个地点卡片或某个人物的轨迹）。地址栏会实时反映当前画面。
+1. 打开山河志，调到你想展示的画面（某一年、某个政权档案、某个地点卡片或某个人物的轨迹）。地址栏会实时反映当前画面。
 2. 复制网址，在后面加上 `&embed=1`。
 3. 放进 `<iframe>`：
 
 ```html
 <iframe
-  src="https://deanchen.me/jiangshan-map/?embed=1&year=1104&trace=101.778,36.617&from=1072&to=1126"
+  src="https://map.c2b3.cc.cd/?embed=1&year=1104&trace=101.778,36.617&from=1072&to=1126"
   width="100%" height="480" loading="lazy" style="border:0"
-  title="江山时序 · 公元1104年 北宋"></iframe>
+  title="山河志 · 公元1104年 北宋"></iframe>
 ```
 
-嵌入后的地图会隐藏网站的导航和侧栏，只保留地图、精简时间轴、左上角的标题牌、右上角的「在江山时序中打开 ↗」链接，以及「历史疆域为示意性近似」的说明。读者需要先点一下地图才能拖动和缩放，滚动文章时不会被地图卡住。
+嵌入后的地图会隐藏网站的导航和侧栏，只保留地图、精简时间轴、左上角的标题牌、右上角的「在山河志中打开 ↗」链接，以及「历史疆域为示意性近似」的说明。读者需要先点一下地图才能拖动和缩放，滚动文章时不会被地图卡住。
 
 | 参数 | 作用 |
 |---|---|
@@ -164,17 +164,17 @@
 
 ## AI Agent、MCP & LLM 接入指南
 
-「江山时序」原生支持作为大语言模型（LLM）、MCP 客户端与 AI Agent 的**历史地理可视化工具**。模型**无需猜测经纬度坐标**，只需从诗词或史料中提取 **`year`（年份）** 与 **`place`（古今地名）** 两个语义参数，地图即可自动完成地名解析、镜头聚焦、疆域政区渲染、轨迹连线与「点地溯源」卡片展开：
+「山河志」原生支持作为大语言模型（LLM）、MCP 客户端与 AI Agent 的**历史地理可视化工具**。模型**无需猜测经纬度坐标**，只需从诗词或史料中提取 **`year`（年份）** 与 **`place`（古今地名）** 两个语义参数，地图即可自动完成地名解析、镜头聚焦、疆域政区渲染、轨迹连线与「点地溯源」卡片展开：
 
 - **机器可读说明文档**：[`llms.txt`](llms.txt)
 - **零依赖 MCP Server（`stdio`）**：可接入 Claude Desktop、Cursor、Windsurf 或 Gemini CLI 的 `mcpServers` 配置（0 第三方依赖，单次查询 `<5ms`）。
-  - **一行命令安装（推荐）**——已发布为 npm 包 [`jiangshan-atlas-mcp`](packages/mcp)：
+  - **一行命令安装（推荐）**——已发布为 npm 包 [`shanhe-atlas-mcp`](packages/mcp)：
     ```json
     {
       "mcpServers": {
         "jiangshan-atlas": {
           "command": "npx",
-          "args": ["-y", "jiangshan-atlas-mcp"]
+          "args": ["-y", "shanhe-atlas-mcp"]
         }
       }
     }
@@ -204,9 +204,9 @@
 
 | 模式 | URL 格式示例 | 自动渲染效果 |
 | :--- | :--- | :--- |
-| **单点寻址 (0D)** | [`?year=819&place=蓝关`](https://deanchen.me/jiangshan-map/?year=819&place=蓝关)<br>*(韩愈「雪拥蓝关马不前」)* | 自动跳转至唐宪宗元和十四年（819 年），精准落针秦岭蓝田关，展开两千四百年政区沿革卡片 |
-| **同年多站路线 (1D)** | [`?year=763&place=剑外,巴峡,巫峡,襄阳,洛阳`](https://deanchen.me/jiangshan-map/?year=763&place=剑外,巴峡,巫峡,襄阳,洛阳)<br>*(杜甫「即从巴峡穿巫峡，便下襄阳向洛阳」)* | 自动在 763 年唐代版图上绘制 `1` → `5` 朱砂弧线轨迹并自适应缩放视野，点击任意站点即可查看历代沿革 |
-| **跨年多站路线 (4D)** | [`?year=1079,1080,1094,1097&place=湖州,黄州,惠州,儋州`](https://deanchen.me/jiangshan-map/?year=1079,1080,1094,1097&place=湖州,黄州,惠州,儋州)<br>*(苏轼「问汝平生功业，黄州惠州儋州」)* | `year[i]` 与 `place[i]` 一一对应，地图路标自动标注 **`湖州 (1079)` → `黄州 (1080)` → `惠州 (1094)` → `儋州 (1097)`**，点击任意站点即可同步切换至该年份版图 |
+| **单点寻址 (0D)** | [`?year=819&place=蓝关`](https://map.c2b3.cc.cd/?year=819&place=蓝关)<br>*(韩愈「雪拥蓝关马不前」)* | 自动跳转至唐宪宗元和十四年（819 年），精准落针秦岭蓝田关，展开两千四百年政区沿革卡片 |
+| **同年多站路线 (1D)** | [`?year=763&place=剑外,巴峡,巫峡,襄阳,洛阳`](https://map.c2b3.cc.cd/?year=763&place=剑外,巴峡,巫峡,襄阳,洛阳)<br>*(杜甫「即从巴峡穿巫峡，便下襄阳向洛阳」)* | 自动在 763 年唐代版图上绘制 `1` → `5` 朱砂弧线轨迹并自适应缩放视野，点击任意站点即可查看历代沿革 |
+| **跨年多站路线 (4D)** | [`?year=1079,1080,1094,1097&place=湖州,黄州,惠州,儋州`](https://map.c2b3.cc.cd/?year=1079,1080,1094,1097&place=湖州,黄州,惠州,儋州)<br>*(苏轼「问汝平生功业，黄州惠州儋州」)* | `year[i]` 与 `place[i]` 一一对应，地图路标自动标注 **`湖州 (1079)` → `黄州 (1080)` → `惠州 (1094)` → `儋州 (1097)`**，点击任意站点即可同步切换至该年份版图 |
 
 ### 2. CLI 一键出图（供 Agent 工具调用）
 
@@ -236,7 +236,7 @@ python3 skills/jiangshan-atlas/scripts/jiangshan.py --year 1079,1080,1094,1097 -
 项目为纯静态网页，无需安装任何依赖或构建工具，克隆后用任意静态服务器打开即可：
 
 ```bash
-git clone https://github.com/DeanChensj/jiangshan-map.git
+git clone https://github.com/jiangjie714/his-map.git
 cd jiangshan-map
 python3 -m http.server 8000
 ```
@@ -314,19 +314,20 @@ hit.prefecture;                  // 默认为 null；加 --with-prefectures 导�
 
 **近似边界**：地图中的历史疆域与政区边界为示意性近似，用于直观呈现各时期大致的管辖范围，并非测绘成果，请勿作为精确或权威的边界依据引用。
 
-**转载与复用**：复用 GPL-3.0 图层时，请注明「江山时序 Jiangshan Atlas」并附 https://github.com/DeanChensj/jiangshan-map ，同时注明上文所列原始来源。含郡州府图层的截图同样受 CHGIS 条款约束。
+**转载与复用**：复用 GPL-3.0 图层时，请注明「山河志 Chronicles of the Land」（衍生自「江山时序 Jiangshan Atlas」）并附 https://github.com/jiangjie714/his-map ，同时注明上文所列原始来源。含郡州府图层的截图同样受 CHGIS 条款约束。
 
 **Fork、镜像与二次开发**：欢迎基于本项目二次开发或自行部署。请：
 - 用 GitHub 的 **Fork** 按钮创建仓库，不要把代码复制到一个新仓库里，这样访问者能找到上游项目，你以后同步更新也更方便；
-- 在你的网站上保留指向 https://github.com/DeanChensj/jiangshan-map 的可见链接（页面里自带的 GitHub 链接即可，请勿删除）；
+- 在你的网站上保留指向 https://github.com/jiangjie714/his-map 的可见链接（页面里自带的 GitHub 链接即可，请勿删除）；
 - 在网站和 README 里写明这是第三方部署或衍生项目，不是官方站点。
 
-**项目名称**：官方网站为 https://deanchen.me/jiangshan-map/ 。第三方部署和衍生项目请勿以「江山时序」官方站点的身份出现，可以写「基于江山时序」或「江山时序非官方镜像」。
+**项目名称**：官方网站为 https://map.c2b3.cc.cd/ 。第三方部署和衍生项目请勿以「山河志」官方站点的身份出现，可以写「基于山河志」或「山河志非官方镜像」。
 
-**权利人联系**：如果您是本仓库中某项内容的权利人，认为使用不当，请[提交 issue](https://github.com/DeanChensj/jiangshan-map/issues)，我们会及时回复，必要时删除。
+**权利人联系**：如果您是本仓库中某项内容的权利人，认为使用不当，请[提交 issue](https://github.com/jiangjie714/his-map/issues)，我们会及时回复，必要时删除。
 
 **参与贡献**：参见 [中文贡献指南 (`CONTRIBUTING_ZH.md`)](CONTRIBUTING_ZH.md)（[English Contributing Guide](CONTRIBUTING.md)）了解项目结构、史料校勘规范与自动化校验流程。
 
-**数据纠错**：发现年份、地点或描述有误，请[提交纠错 issue](https://github.com/DeanChensj/jiangshan-map/issues/new?template=data-error.yml)，最好附上出处。
+**数据纠错**：发现年份、地点或描述有误，请[提交纠错 issue](https://github.com/jiangjie714/his-map/issues/new?template=data-error.yml)，最好附上出处。
 
-Copyright © 2026 DeanChensj。除上文注明的例外，采用 GPL-3.0（见 [LICENSE](LICENSE)）。
+本站品牌与新增内容：Copyright © 2026 jiangjie714；上游项目：Copyright © 2026 DeanChensj。
+除上文注明的例外，采用 GPL-3.0（见 [LICENSE](LICENSE)）。本站为开源项目「江山时序 Jiangshan Atlas」（https://github.com/DeanChensj/jiangshan-map）的衍生作品。

@@ -6,16 +6,21 @@
 (function () {
   'use strict';
 
-  const DEFAULT_API = 'https://feedback.deanchen.me';
-  const CONTACT_EMAIL = 'deancsj@gmail.com';
-  const GITHUB_ISSUES_URL = 'https://github.com/DeanChensj/jiangshan-map/issues';
+  // 反馈端点与联系方式统一由 brand.config.js 提供；端点留空时只保留 GitHub Issue 通道。
+  const BRAND = (typeof window !== 'undefined' && window.BRAND) || {};
+  const DEFAULT_API = BRAND.feedbackEndpoint || '';
+  const GITHUB_ISSUES_URL = `${BRAND.repoUrl || ''}/issues`;
   const PAGE_SIZE = 20;
 
   function apiBase() {
     if (typeof window !== 'undefined' && typeof window.__ATLAS_FEEDBACK_API__ === 'string' && window.__ATLAS_FEEDBACK_API__) {
       return window.__ATLAS_FEEDBACK_API__.replace(/\/+$/, '');
     }
-    return DEFAULT_API;
+    return String(DEFAULT_API || '').replace(/\/+$/, '');
+  }
+
+  function feedbackEnabled() {
+    return Boolean(apiBase());
   }
 
   function formatShortDate(isoStr) {
@@ -262,10 +267,6 @@
 
       // Footer
       const foot = el('div', 'fb-foot');
-      const copyEmailBtn = el('button', 'fb-foot-link');
-      copyEmailBtn.type = 'button';
-      copyEmailBtn.id = 'act-feedback-copy-email';
-
       const ghLink = el('a', 'fb-foot-link');
       ghLink.id = 'lnk-feedback-github';
       ghLink.href = GITHUB_ISSUES_URL;
@@ -273,7 +274,6 @@
       ghLink.rel = 'noopener noreferrer';
       ghLink.textContent = 'GitHub Issues';
 
-      foot.appendChild(copyEmailBtn);
       foot.appendChild(ghLink);
       dialog.appendChild(foot);
 
@@ -319,32 +319,6 @@
         if (!this._feedbackState.items.length || this._feedbackState.loading) return;
         const last = this._feedbackState.items[this._feedbackState.items.length - 1];
         if (last && last.id) this._fetchPublicComments(last.id);
-      });
-
-      copyEmailBtn.addEventListener('click', () => {
-        const copyFallback = () => {
-          const ta = document.createElement('textarea');
-          ta.value = CONTACT_EMAIL;
-          ta.style.position = 'fixed';
-          ta.style.opacity = '0';
-          document.body.appendChild(ta);
-          ta.select();
-          try {
-            document.execCommand('copy');
-          } catch (_) {}
-          document.body.removeChild(ta);
-        };
-        if (typeof navigator !== 'undefined' && navigator.clipboard && navigator.clipboard.writeText) {
-          navigator.clipboard.writeText(CONTACT_EMAIL).catch(copyFallback);
-        } else {
-          copyFallback();
-        }
-        copyEmailBtn.textContent = this._fbText(`Copied: ${CONTACT_EMAIL}`, `已复制：${CONTACT_EMAIL}`);
-        clearTimeout(this._fbCopyTimer);
-        this._fbCopyTimer = setTimeout(() => {
-          this._fbCopyTimer = null;
-          copyEmailBtn.textContent = `${CONTACT_EMAIL}`;
-        }, 2200);
       });
 
       return modal;
@@ -440,10 +414,7 @@
       setText('fb-errata-submit', 'Send to Author', '发送给作者');
 
       const copyBtn = this._id('act-feedback-copy-email');
-      if (copyBtn) {
-        if (!this._fbCopyTimer) copyBtn.textContent = CONTACT_EMAIL;
-        copyBtn.title = this._fbText('Click to copy email', '点击复制邮箱');
-      }
+      if (copyBtn) copyBtn.classList.add('is-hidden');
 
       this._renderFeedbackList();
     }
@@ -508,6 +479,15 @@
     async _fetchPublicComments(beforeId) {
       const st = this._feedbackState;
       if (!st || st.loading) return;
+      // 未配置 feedbackEndpoint 时没有公共留言板，直接空列表而不是打到本站 404。
+      if (!feedbackEnabled()) {
+        st.items = [];
+        st.hasMore = false;
+        st.loadedOnce = true;
+        st.error = '';
+        this._renderFeedbackList();
+        return;
+      }
       st.loading = true;
       st.error = '';
       this._renderFeedbackList();
@@ -558,6 +538,18 @@
       if (content.length < 2) {
         showNotice(
           this._fbText('Please enter at least 2 characters.', '请至少输入 2 个字。'),
+          true
+        );
+        return;
+      }
+
+      // 未配置 feedbackEndpoint 时没有在线提交通道，引导到 GitHub Issue。
+      if (!feedbackEnabled()) {
+        showNotice(
+          this._fbText(
+            `Online submission is not enabled on this deployment. Please file it at ${GITHUB_ISSUES_URL}`,
+            `本站暂未开通在线提交，请改在 ${GITHUB_ISSUES_URL} 提交。`
+          ),
           true
         );
         return;

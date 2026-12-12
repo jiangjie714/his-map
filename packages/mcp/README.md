@@ -1,4 +1,4 @@
-# jiangshan-atlas-mcp
+# shanhe-atlas-mcp
 
 Zero-dependency [Model Context Protocol](https://modelcontextprotocol.io) server for
 **[江山时序 / Jiangshan Historical Atlas](https://deanchen.me/jiangshan-map/)** — a 2,400-year
@@ -10,7 +10,7 @@ with structured data and a shareable deep link, so LLM agents never have to gues
 ## Quick start
 
 ```bash
-npx -y jiangshan-atlas-mcp
+npx -y shanhe-atlas-mcp
 ```
 
 Add it to your MCP client config (Claude Desktop, Cursor, Windsurf, Gemini CLI, …):
@@ -20,7 +20,7 @@ Add it to your MCP client config (Claude Desktop, Cursor, Windsurf, Gemini CLI, 
   "mcpServers": {
     "jiangshan-atlas": {
       "command": "npx",
-      "args": ["-y", "jiangshan-atlas-mcp"]
+      "args": ["-y", "shanhe-atlas-mcp"]
     }
   }
 }

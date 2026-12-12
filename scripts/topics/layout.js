@@ -2,6 +2,18 @@
 
 const { BASE_URL } = require('./config');
 const { escHtml, fmtDynSpanZh, buildMapHref } = require('./runtime');
+const BRAND = require('../../brand.config.js');
+
+// 品牌取值：专题页 300+ 个，全部经由这里生成，改品牌只动 brand.config.js。
+const B = {
+  nameZh: BRAND.name.zh,
+  nameEn: BRAND.name.en,
+  sealZh: BRAND.seal.zh,
+  sealEn: BRAND.seal.en,
+  taglineZh: BRAND.subtitle.zh,
+  displayHost: BRAND.displayHost,
+  repoUrl: BRAND.repoUrl,
+};
 
 const META_DESCRIPTION_MAX = 200;
 
@@ -54,7 +66,7 @@ function renderSharedHead({
   <title>${escHtml(title)}</title>
   <meta name="description" content="${escHtml(description)}" />
   <meta name="keywords" content="${escHtml(keywords.join(', '))}" />
-  <meta name="author" content="Jiangshan Atlas (江山时序)" />
+  <meta name="author" content="${escHtml(`${B.nameZh} ${B.nameEn}`)}" />
   <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1" />
   <meta name="applicable-device" content="pc,mobile" />
   <meta name="mobile-agent" content="format=html5;url=${escHtml(canonicalUrl)}" />
@@ -63,7 +75,7 @@ function renderSharedHead({
   <meta name="theme-color" content="#f3eee4" />
   <link rel="canonical" href="${escHtml(canonicalUrl)}" />${altLinksHtml}
   <meta property="og:type" content="article" />
-  <meta property="og:site_name" content="江山时序 · Jiangshan Historical Atlas" />
+  <meta property="og:site_name" content="${escHtml(`${B.nameZh} · ${B.nameEn}`)}" />
   <meta property="og:locale" content="${ogLocale}" />
   <meta property="og:locale:alternate" content="${ogLocaleAlt}" />
   <meta property="og:title" content="${escHtml(title)}" />
@@ -95,14 +107,14 @@ function renderTopHeader({ activeNav = '', lang = 'zh', mapBase = '../', langSwi
     return `  <header class="top-bar">
     <div class="top-bar-inner">
       <a class="brand-link" href="${mapHref}">
-        <span class="seal-badge">江山时序</span>
-        <span>Jiangshan Atlas</span>
+        <span class="seal-badge">${escHtml(B.sealEn)}</span>
+        <span>${escHtml(B.nameEn)}</span>
       </a>
       <nav class="top-nav" aria-label="Site navigation">
         <a href="${mapHref}">Interactive Map</a>
         <a href="index.html">Monographs</a>
         <a href="about-en.html"${activeNav === 'about' ? ' class="is-current"' : ''}>About</a>
-        <a href="https://github.com/DeanChensj/jiangshan-map" target="_blank" rel="noopener noreferrer">GitHub</a>
+        <a href="${escHtml(B.repoUrl)}" target="_blank" rel="noopener noreferrer">GitHub</a>
         <a class="lang-switch-link" href="${zhHref}" lang="zh-CN" title="阅读中文版">中文</a>
       </nav>
     </div>
@@ -114,8 +126,8 @@ function renderTopHeader({ activeNav = '', lang = 'zh', mapBase = '../', langSwi
   return `  <header class="top-bar">
     <div class="top-bar-inner">
       <a class="brand-link" href="${mapHref}">
-        <span class="seal-badge">江山时序</span>
-        <span>历史舆图图志</span>
+        <span class="seal-badge">${escHtml(B.sealZh)}</span>
+        <span>${escHtml(B.taglineZh)}</span>
       </a>
       <nav class="top-nav" aria-label="专题图志导航">
         <a href="${mapHref}">交互舆图</a>
@@ -123,7 +135,7 @@ function renderTopHeader({ activeNav = '', lang = 'zh', mapBase = '../', langSwi
         <a href="persons.html"${activeNav === 'persons' ? ' class="is-current"' : ''}>人物志</a>
         <a href="places.html"${activeNav === 'places' ? ' class="is-current"' : ''}>地区志</a>
         <a href="about.html"${activeNav === 'about' ? ' class="is-current"' : ''}>关于</a>
-        <a href="https://github.com/DeanChensj/jiangshan-map" target="_blank" rel="noopener noreferrer">GitHub</a>${enSwitchHtml}
+        <a href="${escHtml(B.repoUrl)}" target="_blank" rel="noopener noreferrer">GitHub</a>${enSwitchHtml}
         <button id="act-topic-hant" class="hant-toggle-btn no-hant" type="button" aria-pressed="false" title="切換為繁體中文">繁</button>
       </nav>
     </div>
@@ -291,16 +303,16 @@ function renderFooter(allDynasties, { showDynastyChips = false, lang = 'zh', map
   const homeHref = escHtml(buildMapHref('', { lang, base: mapBase }));
   if (lang === 'en') {
     return `      <div class="footer-oss-bar">
-        <div class="footer-oss-text"><strong>Jiangshan Atlas is open source (GPL-3.0)</strong> · View source or report an error</div>
-        <a class="footer-star-pill" href="https://github.com/DeanChensj/jiangshan-map" target="_blank" rel="noopener noreferrer">
+        <div class="footer-oss-text"><strong>${escHtml(B.nameEn)} is open source (GPL-3.0)</strong> · View source or report an error</div>
+        <a class="footer-star-pill" href="${escHtml(B.repoUrl)}" target="_blank" rel="noopener noreferrer">
           <svg viewBox="0 0 16 16" width="13" height="13" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg>
           <span class="star-mark" aria-hidden="true">★</span>
           <span>Star on GitHub</span>
         </a>
       </div>
       <footer class="page-footer">
-        <div>© Jiangshan Atlas · <a href="${homeHref}">deanchen.me/jiangshan-map</a> · Historical boundaries are schematic approximations</div>
-        <div><a href="index.html">Monographs</a> · <a href="about-en.html#sec-disclaimer">About &amp; Notices</a> · <a href="mailto:deancsj@gmail.com">Feedback</a></div>
+        <div>© ${escHtml(B.nameEn)} · <a href="${homeHref}">${escHtml(B.displayHost)}</a> · Derivative of <a href="${escHtml(BRAND.legal.upstreamRepo)}" target="_blank" rel="noopener noreferrer">${escHtml(BRAND.legal.upstreamName)}</a> under ${escHtml(BRAND.legal.license)} · Boundaries are schematic approximations</div>
+        <div><a href="index.html">Monographs</a> · <a href="about-en.html#sec-disclaimer">About &amp; Notices</a> · <a href="${escHtml(B.repoUrl)}/issues">Feedback</a></div>
       </footer>`;
   }
   const dynNavHtml = showDynastyChips
@@ -317,16 +329,16 @@ function renderFooter(allDynasties, { showDynastyChips = false, lang = 'zh', map
       </section>\n`
     : '';
   return `${dynNavHtml}      <div class="footer-oss-bar">
-        <div class="footer-oss-text"><strong>江山时序完全开源（GPL-3.0）</strong> · 欢迎查看源码或参与勘误</div>
-        <a class="footer-star-pill" href="https://github.com/DeanChensj/jiangshan-map" target="_blank" rel="noopener noreferrer">
+        <div class="footer-oss-text"><strong>${escHtml(B.nameZh)}完全开源（GPL-3.0）</strong> · 欢迎查看源码或参与勘误</div>
+        <a class="footer-star-pill" href="${escHtml(B.repoUrl)}" target="_blank" rel="noopener noreferrer">
           <svg viewBox="0 0 16 16" width="13" height="13" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg>
           <span class="star-mark" aria-hidden="true">★</span>
           <span>在 GitHub 上点 Star →</span>
         </a>
       </div>
       <footer class="page-footer">
-        <div>© 江山时序 · <a href="${homeHref}">deanchen.me/jiangshan-map</a> · 历史疆域与政区为示意性近似</div>
-        <div><a href="index.html">图志总览</a> · <a href="about.html">关于与声明</a> · <a href="mailto:deancsj@gmail.com">勘误反馈</a></div>
+        <div>© ${escHtml(B.nameZh)} · <a href="${homeHref}">${escHtml(B.displayHost)}</a> · 衍生自开源项目 <a href="${escHtml(BRAND.legal.upstreamRepo)}" target="_blank" rel="noopener noreferrer">${escHtml(BRAND.legal.upstreamName)}</a>（${escHtml(BRAND.legal.license)}）· 疆域为示意性近似</div>
+        <div><a href="index.html">图志总览</a> · <a href="about.html">关于与声明</a> · <a href="${escHtml(B.repoUrl)}/issues">勘误反馈</a></div>
       </footer>`;
 }
 

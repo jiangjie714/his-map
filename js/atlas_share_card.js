@@ -1,5 +1,5 @@
 /**
- * View share-card renderer for Jiangshan Atlas (江山时序).
+ * View share-card renderer for the atlas (brand name from brand.config.js).
  *
  * Lazy-loaded on demand by the toolbar "share this moment" button. Produces a
  * 750x1000 vertical card from the CURRENT view (dynasty, year, person/place
@@ -16,7 +16,26 @@
 
   const W = 750;
   const H = 1000;
-  const SHARE_HOST = 'deanchen.me/jiangshan-map/';
+
+  // Brand strings come from brand.config.js (window.BRAND); fall back to literals so the
+  // module still renders if the config failed to load.
+  function brand() {
+    return (typeof window !== 'undefined' && window.BRAND) || null;
+  }
+  function brandName(en) {
+    const b = brand();
+    if (b) return en ? b.name.en : b.name.zh;
+    return en ? 'Chronicles of the Land' : '山河志';
+  }
+  function brandSeal(en) {
+    const b = brand();
+    if (b) return en ? b.seal.en : b.seal.zh;
+    return en ? '山河' : '山河志';
+  }
+  function brandHost() {
+    const b = brand();
+    return b ? `${b.displayHost.replace(/\/$/, '')}/` : 'map.c2b3.cc.cd/';
+  }
 
   const SERIF =
     '"Noto Serif SC", "Songti SC", "STSong", "SimSun", "NSimSun", "Noto Serif CJK SC", Georgia, serif';
@@ -153,10 +172,10 @@
     ctx.textBaseline = 'alphabetic';
     ctx.fillStyle = '#b52e2e';
     ctx.font = `700 15px ${SANS}`;
-    ctx.fillText(data.en ? 'JIANGSHAN ATLAS · SHARE THE MOMENT' : '江山时序 · 分享此刻', 48, 70);
+    ctx.fillText(data.en ? `${brandName(true).toUpperCase()} · SHARE THE MOMENT` : `${brandName(false)} · 分享此刻`, 48, 70);
     ctx.fillStyle = '#2b2622';
     ctx.font = `700 30px ${SERIF}`;
-    ctx.fillText(data.en ? 'A Moment in History' : '此刻的江山', 48, 116);
+    ctx.fillText(data.en ? 'A Moment in History' : '此刻山河', 48, 116);
     ctx.strokeStyle = 'rgba(43,38,34,0.16)';
     ctx.lineWidth = 1;
     ctx.beginPath();
@@ -290,11 +309,11 @@
     ctx.textBaseline = 'alphabetic';
     ctx.fillStyle = '#2b2622';
     ctx.font = `700 22px ${SERIF}`;
-    ctx.fillText(data.en ? 'Jiangshan Atlas' : '江山时序', 48, divY + 42);
+    ctx.fillText(brandName(!!data.en), 48, divY + 42);
     ctx.fillStyle = '#8d847a';
     ctx.font = `500 14px ${MONO}`;
-    ctx.fillText(SHARE_HOST, 48, divY + 68);
-    drawSeal(ctx, W - 96, divY + 44, 68, data.en ? '时序' : '江山时序');
+    ctx.fillText(brandHost(), 48, divY + 68);
+    drawSeal(ctx, W - 96, divY + 44, 68, brandSeal(!!data.en));
   }
 
   function render(ctrl) {

@@ -1,6 +1,6 @@
 'use strict';
 
-const { BASE_URL, LASTMOD } = require('../config');
+const { BASE_URL, LASTMOD, BRAND_STR } = require('../config');
 const {
   escHtml,
   fmtYearShortZh,
@@ -58,7 +58,7 @@ function buildFeaturedTopicPage({
     (geoOverrides && geoOverrides.placeDynastyAdminOverrides && geoOverrides.placeDynastyAdminOverrides[topic.slug]) || {};
   const nearestCfg = (geoOverrides && geoOverrides.nearestCity) || {};
 
-  const pageTitle = `${topic.titleZh} · 古今地名政区沿革 | 江山时序`;
+  const pageTitle = `${topic.titleZh} · 古今地名政区沿革 | ${BRAND_STR.zh}`;
   const pageDesc = `${topic.titleZh}：${topic.summaryZh.slice(0, 140)}… 交互式历史地图定位、帝王年号与当时政区。`;
 
   let detailSectionHtml = '';
@@ -216,14 +216,14 @@ ${genRows}
         inLanguage: ['zh-CN', 'en'],
         author: {
           '@type': 'Organization',
-          name: '江山时序 (Jiangshan Historical Atlas)',
+          name: BRAND_STR.pair,
           url: `${BASE_URL}/`,
         },
       },
       {
         '@type': 'BreadcrumbList',
         itemListElement: [
-          { '@type': 'ListItem', position: 1, name: '江山时序首页', item: `${BASE_URL}/` },
+          { '@type': 'ListItem', position: 1, name: `${BRAND_STR.zh}首页`, item: `${BASE_URL}/` },
           { '@type': 'ListItem', position: 2, name: '专题图志总览', item: `${BASE_URL}/topics/index.html` },
           { '@type': 'ListItem', position: 3, name: topic.shortZh, item: canonicalUrl },
         ],
@@ -246,7 +246,7 @@ ${renderTopHeader({ lang, mapBase })}
 ${renderTocSidebar(tocItems)}
     <main class="main-col">
       <nav class="breadcrumb" aria-label="面包屑导航">
-        <a href="${escHtml(buildMapHref('', { lang, base: mapBase }))}">江山时序首页</a> &rsaquo;
+        <a href="${escHtml(buildMapHref('', { lang, base: mapBase }))}">${BRAND_STR.zh}首页</a> &rsaquo;
         <a href="index.html">专题图志总览</a> &rsaquo;
         <span>${escHtml(topic.shortZh)}</span>
       </nav>

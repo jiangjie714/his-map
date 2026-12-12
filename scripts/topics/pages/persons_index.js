@@ -1,6 +1,6 @@
 'use strict';
 
-const { BASE_URL } = require('../config');
+const { BASE_URL, BRAND_STR } = require('../config');
 const { escHtml, fmtPersonSpanZh, dedupeConsecutive, buildMapHref } = require('../runtime');
 const {
   renderSharedHead,
@@ -132,8 +132,8 @@ function buildPersonsIndexPage({
     { label: '民国/现代', value: 'roc,prc' },
   ];
 
-  const pageTitle = `历代人物志与国器流转总录（收录 ${totalDirectoryCount} 位历史人物） | 江山时序`;
-  const pageDesc = `江山时序点人溯事历史人物志总录：汇总 ${curatedItems.length} 篇精修行迹与国器流转、${standardMonographs.length} 篇核心历史人物独立时空图志，以及其余 ${directoryOnlyPersons.length} 位编年历史人物轨迹直达索引（共 ${totalDirectoryCount} 位）。`;
+  const pageTitle = `历代人物志与国器流转总录（收录 ${totalDirectoryCount} 位历史人物） | ${BRAND_STR.zh}`;
+  const pageDesc = `${BRAND_STR.zh}点人溯事历史人物志总录：汇总 ${curatedItems.length} 篇精修行迹与国器流转、${standardMonographs.length} 篇核心历史人物独立时空图志，以及其余 ${directoryOnlyPersons.length} 位编年历史人物轨迹直达索引（共 ${totalDirectoryCount} 位）。`;
 
   const jsonLd = {
     '@context': 'https://schema.org',
@@ -144,7 +144,7 @@ function buildPersonsIndexPage({
     inLanguage: ['zh-CN', 'en'],
     isPartOf: {
       '@type': 'WebSite',
-      name: '江山时序 · 中国历史地图',
+      name: `${BRAND_STR.zh} · 中国历史地图`,
       url: `${BASE_URL}/`,
     },
   };
@@ -159,7 +159,7 @@ function buildPersonsIndexPage({
       '历史人物生平轨迹',
       '双人同看',
       '传国玉玺流转',
-      '江山时序',
+      BRAND_STR.zh,
     ],
     canonicalUrl,
     jsonLdObj: jsonLd,

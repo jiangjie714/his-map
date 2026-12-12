@@ -1,6 +1,6 @@
 'use strict';
 
-const { BASE_URL, LASTMOD } = require('../config');
+const { BASE_URL, LASTMOD, BRAND_STR } = require('../config');
 const {
   escHtml,
   fmtYearShortZh,
@@ -44,7 +44,7 @@ function buildStorylinePage({
 
   const stopsChainZh = stops.map((st) => `${st.ancientZh}（今${st.modernZh}）`).join(' → ');
 
-  const pageTitle = `${s.zh}历史地图（${spanZh}）· 双阵营沙盘 | 江山时序`;
+  const pageTitle = `${s.zh}历史地图（${spanZh}）· 双阵营沙盘 | ${BRAND_STR.zh}`;
   const pageDesc = `${s.zh}（${s.en}，${s.courtesyZh}）：${s.descZh} 全程共 ${stops.length} 个关键时空节点（${stopsChainZh}），提供双阵营对抗沙盘、古今地名对照与一手史籍出处。`;
 
   const campMap = new Map(camps.map((c) => [c.key, c]));
@@ -176,14 +176,14 @@ function buildStorylinePage({
         inLanguage: ['zh-CN', 'en'],
         author: {
           '@type': 'Organization',
-          name: '江山时序 (Jiangshan Historical Atlas)',
+          name: BRAND_STR.pair,
           url: `${BASE_URL}/`,
         },
       },
       {
         '@type': 'BreadcrumbList',
         itemListElement: [
-          { '@type': 'ListItem', position: 1, name: '江山时序首页', item: `${BASE_URL}/` },
+          { '@type': 'ListItem', position: 1, name: `${BRAND_STR.zh}首页`, item: `${BASE_URL}/` },
           { '@type': 'ListItem', position: 2, name: '专题图志总览', item: `${BASE_URL}/topics/index.html` },
           { '@type': 'ListItem', position: 3, name: `${s.zh}历史地图`, item: canonicalUrl },
         ],
@@ -198,7 +198,7 @@ function buildStorylinePage({
     ...(s.aliases || []),
     ...stops.map((st) => st.ancientZh),
     '事件始末沙盘',
-    '江山时序',
+    BRAND_STR.zh,
   ];
 
   const html = `${renderSharedHead({
@@ -216,7 +216,7 @@ ${renderTopHeader({ lang, mapBase })}
 ${renderTocSidebar(tocItems)}
     <main class="main-col">
       <nav class="breadcrumb" aria-label="面包屑导航">
-        <a href="${escHtml(buildMapHref('', { lang, base: mapBase }))}">江山时序首页</a> &rsaquo;
+        <a href="${escHtml(buildMapHref('', { lang, base: mapBase }))}">${BRAND_STR.zh}首页</a> &rsaquo;
         <a href="index.html">专题图志总览</a> &rsaquo;
         <span>${escHtml(s.zh)}（${escHtml(spanZh)}）</span>
       </nav>

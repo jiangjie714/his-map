@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /**
- * Real-Browser Responsive UI Geometry & Non-Overlap Audit for Jiangshan Atlas (江山时序)
+ * Real-Browser Responsive UI Geometry & Non-Overlap Audit for Chronicles of the Land (山河志)
  * Zero external npm dependencies — uses headless Chrome/Chromium (--dump-dom) across
  * Desktop (1280×800), Tablet (768×1024), and Mobile (375×812) viewports to verify:
  *   1. The visible timeline track stays inset >=14px from mobile screen edges

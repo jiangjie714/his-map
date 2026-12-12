@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /**
- * First-Paint Synchronous Script Performance Budget for Jiangshan Atlas (江山时序)
+ * First-Paint Synchronous Script Performance Budget for Chronicles of the Land (山河志)
  * Zero external dependencies. Parses index.html for synchronous <script src="..."> tags,
  * computes their gzip sizes (zlib level 9), and enforces a ratchet ceiling against
  * data/atlas/perf_baseline.json so large data payloads stay lazy-loaded.

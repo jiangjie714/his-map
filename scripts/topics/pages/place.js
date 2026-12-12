@@ -1,6 +1,6 @@
 'use strict';
 
-const { BASE_URL, LASTMOD } = require('../config');
+const { BASE_URL, LASTMOD, BRAND_STR } = require('../config');
 const {
   escHtml,
   fmtYearShortZh,
@@ -208,7 +208,7 @@ ${linkedPersons
     tocItems.push({ id: 'sec-persons', label: `${pNumZh}、关联人物` });
   }
 
-  const pageTitle = `${place.displayTitleZh}历史地图与两千四百年历代政区沿革 | 江山时序`;
+  const pageTitle = `${place.displayTitleZh}历史地图与两千四百年历代政区沿革 | ${BRAND_STR.zh}`;
   const pageDesc = `${place.displayTitleZh}（${place.en} · ${cityLore.tagZh}）：${cityLore.descZh.slice(0, 125)}… 覆盖18朝州郡行省沿革、${rawEvents.length}项历史大事与交互舆图溯源。`;
 
   const jsonLd = {
@@ -224,14 +224,14 @@ ${linkedPersons
         inLanguage: ['zh-CN', 'en'],
         author: {
           '@type': 'Organization',
-          name: '江山时序 (Jiangshan Historical Atlas)',
+          name: BRAND_STR.pair,
           url: `${BASE_URL}/`,
         },
       },
       {
         '@type': 'BreadcrumbList',
         itemListElement: [
-          { '@type': 'ListItem', position: 1, name: '江山时序首页', item: `${BASE_URL}/` },
+          { '@type': 'ListItem', position: 1, name: `${BRAND_STR.zh}首页`, item: `${BASE_URL}/` },
           { '@type': 'ListItem', position: 2, name: '专题图志总览', item: `${BASE_URL}/topics/index.html` },
           { '@type': 'ListItem', position: 3, name: '历代地区志', item: `${BASE_URL}/topics/places.html` },
           { '@type': 'ListItem', position: 4, name: place.displayTitleZh, item: canonicalUrl },
@@ -248,7 +248,7 @@ ${linkedPersons
     `${place.en} historical map`,
     place.regionGroup,
     '点地溯源',
-    '江山时序',
+    BRAND_STR.zh,
   ];
 
   const html = `${renderSharedHead({
@@ -266,7 +266,7 @@ ${renderTopHeader({ activeNav: 'places', lang, mapBase })}
 ${renderTocSidebar(tocItems)}
     <main class="main-col">
       <nav class="breadcrumb" aria-label="面包屑导航">
-        <a href="${escHtml(buildMapHref('', { lang, base: mapBase }))}">江山时序首页</a> &rsaquo;
+        <a href="${escHtml(buildMapHref('', { lang, base: mapBase }))}">${BRAND_STR.zh}首页</a> &rsaquo;
         <a href="index.html">专题图志总览</a> &rsaquo;
         <a href="places.html">历代地区志</a> &rsaquo;
         <span>${escHtml(place.displayTitleZh)}</span>
@@ -328,7 +328,7 @@ ${renderFooter(allDynasties, { showDynastyChips: false, lang, mapBase })}
       capDynCount,
       eventCount: rawEvents.length,
       url: canonicalUrl,
-      titleZh: `${place.displayTitleZh}`,
+      titleZh: place.displayTitleZh,
       titleEn: `${place.en} (${cityLore.tagEn})`,
       descZh: `${cityLore.tagZh} · ${capDynCount > 0 ? `图中${capDynCount}朝建都 · ` : ''}收录${rawEvents.length}项历史大事与18朝政区沿革`,
       descEn: `${cityLore.tagEn} · ${rawEvents.length} historical events & 18-era administrative genealogy`,

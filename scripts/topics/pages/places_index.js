@@ -1,6 +1,6 @@
 'use strict';
 
-const { BASE_URL } = require('../config');
+const { BASE_URL, BRAND_STR } = require('../config');
 const { escHtml, buildMapHref } = require('../runtime');
 const {
   renderSharedHead,
@@ -108,8 +108,8 @@ function buildPlacesIndexPage({
   const totalCitiesCount = (cityLoreList || []).length;
   const totalPassesCount = (strategicPasses || []).length;
 
-  const pageTitle = `历代地区志与天下雄关总录（${placeMonographItems.length}座核心名城独立志 · ${totalCitiesCount}名城 · ${totalPassesCount}雄关） | 江山时序`;
-  const pageDesc = `江山时序点地溯源地区志总录：收录 ${placeMonographItems.length} 座历代古都与区域中心独立沿革图志、全库 ${totalCitiesCount} 座名城形胜简介与 ${totalPassesCount} 座天下名关雄隘地理考据。`;
+  const pageTitle = `历代地区志与天下雄关总录（${placeMonographItems.length}座核心名城独立志 · ${totalCitiesCount}名城 · ${totalPassesCount}雄关） | ${BRAND_STR.zh}`;
+  const pageDesc = `${BRAND_STR.zh}点地溯源地区志总录：收录 ${placeMonographItems.length} 座历代古都与区域中心独立沿革图志、全库 ${totalCitiesCount} 座名城形胜简介与 ${totalPassesCount} 座天下名关雄隘地理考据。`;
 
   const jsonLd = {
     '@context': 'https://schema.org',
@@ -120,7 +120,7 @@ function buildPlacesIndexPage({
     inLanguage: ['zh-CN', 'en'],
     isPartOf: {
       '@type': 'WebSite',
-      name: '江山时序 · 中国历史地图',
+      name: `${BRAND_STR.zh} · 中国历史地图`,
       url: `${BASE_URL}/`,
     },
   };
@@ -135,7 +135,7 @@ function buildPlacesIndexPage({
       '点地溯源',
       '二十座天下雄关',
       '中国古都地图',
-      '江山时序',
+      BRAND_STR.zh,
     ],
     canonicalUrl,
     jsonLdObj: jsonLd,

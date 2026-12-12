@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /**
- * Static Topic Monograph Integrity & Historical Invariant Auditor (Jiangshan Atlas)
+ * Static Topic Monograph Integrity & Historical Invariant Auditor (Chronicles of the Land)
  *
  * Verifies:
  *   1. Structured topic data JSON schemas (`data/topics/*.json`).

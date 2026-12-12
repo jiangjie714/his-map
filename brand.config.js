@@ -1,0 +1,115 @@
+/**
+ * 山河志 · 品牌配置中心（Single Source of Truth）
+ * ---------------------------------------------------------------
+ * 站名、域名、印章、法务声明等品牌字符串只在这里定义一次。
+ *
+ * 两个消费方：
+ *   1. 浏览器运行期 —— <script src="brand.config.js"> 后读取 window.BRAND
+ *   2. Node 构建期   —— require('./brand.config.js')（含 UMD 包装）
+ *
+ * 换名只需改这一个文件，然后重跑：
+ *   node scripts/sync_version.js && node scripts/build_seo_topics.js
+ *   python3 scripts/build_og_images.py
+ *
+ * 注意：legal.* 字段承载 GPL-3.0 的署名与来源声明义务，属于合规必需项，
+ * 请勿删除或改写为「原创」字样。详见 README_ZH.md「数据来源与授权」。
+ */
+(function (root, factory) {
+  'use strict';
+  const BRAND = factory();
+  if (typeof module === 'object' && module.exports) {
+    module.exports = BRAND;
+  } else {
+    root.BRAND = BRAND;
+  }
+})(typeof globalThis !== 'undefined' ? globalThis : this, function () {
+  'use strict';
+
+  const BRAND = {
+    /* ---------- 品牌标识 ---------- */
+    name: {
+      zh: '山河志',
+      en: 'Chronicles of the Land',
+      // 站名缩写（手机主屏图标、狭窄容器）
+      short: { zh: '山河志', en: 'Shanhe' },
+    },
+
+    // 印章文字：建议 2–4 字，印章为竖排方形，超过 4 字会显得拥挤
+    seal: { zh: '山河志', en: '山河' },
+
+    // 副标题（印章右侧的小字）
+    subtitle: {
+      zh: '中国历史地图 · 公元前403年 → 今',
+      en: 'Atlas of China · 403 BCE → Present',
+    },
+
+    // 分享卡 / 海报上的英文眉题
+    kicker: { zh: '山河志 · 分享此刻', en: 'CHRONICLES OF THE LAND · SHARE THE MOMENT' },
+
+    /* ---------- 域名与链接 ---------- */
+    // 修改为你的正式域名后，所有 canonical / OG / sitemap 会随构建更新。
+    // 构建期也可用环境变量覆盖：JIANGSHAN_BASE_URL=https://example.com
+    // 注意：站点资源使用相对路径，应部署在域名根路径（如 https://map.c2b3.cc.cd/），
+    //       若要放到子路径，需同时改 baseUrl 与 _headers。
+    baseUrl: 'https://map.c2b3.cc.cd',
+    // 无协议的主机 + 路径，用于卡片上的短链展示
+    displayHost: 'map.c2b3.cc.cd',
+    // 你的仓库地址（页面 Star 按钮、「关于」页指向这里）
+    repoUrl: 'https://github.com/jiangjie714/his-map',
+
+    // 埋点与反馈 Worker 的地址。留空则自动派生为 stats.<域名> / feedback.<域名>。
+    // 若你还没部署自己的 Worker，可先设为空字符串以外的值以复用现有服务，
+    // 或直接设为 '' 让埋点在域名不匹配时自动静默。
+    statsEndpoint: '',
+    feedbackEndpoint: '',
+
+    /* ---------- SEO 模板（占位符 {name} {subtitle}） ---------- */
+    titleTemplate: '{name} · 中国历史地图时间轴（战国至现代历代疆域、州郡政区与古今地名沿革）',
+    shortTitle: '{name} · 中国历史地图时间轴',
+    ogTitle: '{name} · 中国历史地图时间轴（战国 → 现代）',
+    description:
+      '{name}是一幅开源免费的中国历史交互地图时间轴，覆盖公元前403年至现代共18个历史时期，支持历代疆域、州郡政区、古今地名沿革与历史人物行踪可视化。',
+
+    /* ---------- 视觉主题 ----------
+     * 宣纸水墨：底色为宣纸，正文为墨色，点景为朱砂。
+     * 修改后需同步 css/style.css 的同名变量（见 css/ 顶部 :root）。
+     */
+    theme: {
+      paper: '#f3eee4', // 宣纸
+      ink: '#2b2622', // 浓墨
+      inkSoft: '#5d554c', // 淡墨
+      vermilion: '#b5452f', // 朱砂（印章、强调）
+      gold: '#c6952b', // 赭石
+    },
+
+    /* ---------- 法务（GPL-3.0 必需项，勿删） ---------- */
+    legal: {
+      license: 'GPL-3.0',
+      upstreamName: '江山时序 Jiangshan Atlas',
+      upstreamRepo: 'https://github.com/DeanChensj/jiangshan-map',
+      upstreamSite: 'https://deanchen.me/jiangshan-map/',
+      copyright: 'Copyright © 2026 DeanChensj',
+      // 页脚/关于页的衍生项目声明（GPL 允许改品牌，但须标明来源）
+      derivativeNotice: '本站基于开源项目《江山时序》二次开发，遵循 GPL-3.0 协议。',
+    },
+  };
+
+  /* ---------- 便捷取值 ---------- */
+
+  /** 用品牌名填充模板中的 {name} / {subtitle} */
+  BRAND.fill = function (tpl, locale) {
+    const lang = locale === 'en' ? 'en' : 'zh';
+    return String(tpl == null ? '' : tpl)
+      .replace(/\{name\}/g, BRAND.name[lang])
+      .replace(/\{subtitle\}/g, BRAND.subtitle[lang]);
+  };
+
+  /** 按语言取一个双语字段 */
+  BRAND.pick = function (pair, locale) {
+    if (!pair) return '';
+    if (typeof pair === 'string') return pair;
+    return locale === 'en' ? pair.en : pair.zh;
+  };
+
+  return BRAND;
+});

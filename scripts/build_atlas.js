@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /**
- * Polygon Bundle Builder for Jiangshan Atlas (江山时序)
+ * Polygon Bundle Builder for Chronicles of the Land (山河志)
  * Zero external dependencies. Builds the VLQ delta-encoded polygon bundles js/atlas_snapshots.js
  * (full, lazy-loaded) and js/atlas_boot.js (first-paint seed) from the sources in data/atlas/.
  *
@@ -38,8 +38,9 @@ const CHUNKS_DIR = 'js/snapshots';
 const FEATURE_LISTS = new Set(['polities', 'prefectures', 'regions']);
 // Stamped into every snapshot file so the terms travel with files copied out of the repo.
 const LICENSE_NOTICE =
-  'Approximate historical boundaries for illustration, not surveyed borders. When reusing, credit Jiangshan Atlas ' +
-  '(https://github.com/DeanChensj/jiangshan-map) and the sources in data/atlas/README.md. Prefecture-level ' +
+  'Approximate historical boundaries for illustration, not surveyed borders. Derived from ' +
+  'Jiangshan Atlas (https://github.com/DeanChensj/jiangshan-map) under GPL-3.0 and the sources in ' +
+  'data/atlas/README.md. Prefecture-level ' +
   '(郡/州/府) boundaries derive from CHGIS V6 and the Hartwell China Historical GIS: academic, non-commercial use ' +
   'only; do not redistribute; not licensed under GPL-3.0.';
 const SCALE = 100;

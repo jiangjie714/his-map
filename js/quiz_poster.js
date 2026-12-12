@@ -1,5 +1,5 @@
 /**
- * Route A Locate Quiz Result Poster Renderer & Share Modal for Jiangshan Atlas (江山时序).
+ * Route A Locate Quiz Result Poster Renderer & Share Modal (brand name from brand.config.js).
  * Lazy-loaded on demand when clicking "分享战绩图" on the quiz completion card so
  * first-paint bundle size stays unchanged and geometry stays single-source-of-truth.
  */
@@ -8,7 +8,7 @@
 
   const POSTER_W = 750;
   const POSTER_H = 1000;
-  const SHARE_URL_DISPLAY = 'deanchen.me/jiangshan-map/?quiz=locate';
+  const SHARE_URL_DISPLAY = 'map.c2b3.cc.cd/?quiz=locate';
   const TERRAIN_ASSET_PATH = 'assets/terrain_relief_mobile.webp';
   const POSTER_RIVER_NAMES = new Set([
     'Jinsha',
@@ -18,37 +18,38 @@
     'Huang',
   ]);
 
-  // ISO-18004 Version 3-L (29x29) encoding https://deanchen.me/jiangshan-map/?quiz=locate
+  // ISO-18004 Version 3-L (29x29) encoding https://map.c2b3.cc.cd/?quiz=locate
+  // Regenerate with: node scripts/gen_qr_matrix.js (verifies by decoding)
   const QR_MATRIX = [
-    '11111110010010010011001111111',
-    '10000010001111111101101000001',
-    '10111010111010001000101011101',
-    '10111010011100111010001011101',
-    '10111010001001110111001011101',
-    '10000010010001011011001000001',
+    '11111110010000011111001111111',
+    '10000010110110000100001000001',
+    '10111010011100101000101011101',
+    '10111010110100000110001011101',
+    '10111010001011110101101011101',
+    '10000010101001111100101000001',
     '11111110101010101010101111111',
-    '00000000111011101100000000000',
-    '11101111101101010101111000100',
-    '11101100101100100100111001001',
-    '11011010110001100100001000111',
-    '00011000000101001110101010010',
-    '00001110000011111101111001011',
-    '10110100100110100110011001001',
-    '01101010010110001110000111011',
-    '01101001011011110111110101010',
-    '11001011010111000100111001011',
-    '01001101000100001000111001101',
-    '10011111001000000010011110011',
-    '01111000011111010101100001010',
-    '10111011000011001101111110000',
-    '00000000011010001101100010111',
-    '11111110100011000011101011011',
-    '10000010101111111110100011011',
-    '10111010101001011100111110010',
-    '10111010000011001001100110111',
-    '10111010101001100101000111001',
-    '10000010100101111101101100010',
-    '11111110110011011110100110011',
+    '00000000000011011001000000000',
+    '11111011111010110100001010101',
+    '01001100010000001001111110001',
+    '01110011110110010010010000000',
+    '00001001111100111001101101010',
+    '10100111110100011101010001100',
+    '11011101101011101001001010001',
+    '01100111001001111000110011100',
+    '11001000010011010001011010010',
+    '10011110000010110100000101100',
+    '11000100000000001111111110101',
+    '10110010101110011010110110100',
+    '10000101010100100001011010010',
+    '10000110001100010100111110111',
+    '00000000100011101100100011111',
+    '11111110111001111111101011100',
+    '10000010101011001011100010001',
+    '10111010110010100110111110110',
+    '10111010110000001100110001111',
+    '10111010001110010001101111110',
+    '10000010110100111000110111010',
+    '11111110010100000100001100100',
   ];
 
   // 46-point RDP-simplified outer ring of 蒙古人民共和国 from s_roc_d so the poster
@@ -324,8 +325,10 @@
     ctx.textAlign = 'left';
     ctx.fillStyle = '#b5452f';
     ctx.font = en ? `700 24px ${SERIF}` : `400 30px ${calliFont}`;
-    const brand = en ? uiLabel(ctrl, 'brand_seal', 'Jiangshan Atlas') : zhText(ctrl, '江山时序');
-    const brandTitle = en && brand === '江山时序' ? 'Jiangshan Atlas' : brand;
+    const cfg = (typeof window !== 'undefined' && window.BRAND) || null;
+    const cfgBrand = cfg ? (en ? cfg.name.en : cfg.name.zh) : '';
+    const brand = en ? (cfgBrand || uiLabel(ctrl, 'brand_seal', 'Chronicles of the Land')) : (cfgBrand || zhText(ctrl, '山河志'));
+    const brandTitle = brand;
     ctx.fillText(brandTitle, 48, 70);
     const bw = ctx.measureText(brandTitle).width;
 

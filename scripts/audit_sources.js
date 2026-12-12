@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /**
- * Source (reference) audit for Jiangshan Atlas.
+ * Source (reference) audit for Chronicles of the Land.
  *
  * Historical facts can carry references in data/sources/*.json, keyed by a stable record key.
  * Settlements are out of scope: their key facts are location and seat rank, which a citation

@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /**
- * Programmatic Static Topic Monograph Generator for Jiangshan Historical Atlas (江山时序)
+ * Programmatic Static Topic Monograph Generator for Chronicles of the Land (山河志)
  *
  * Modular architecture under `scripts/topics/` + `data/topics/` + `topics/assets/`.
  * Generates all static HTML pages (`topics/*.html`, including dynasty, story, journey,

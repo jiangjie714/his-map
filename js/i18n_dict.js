@@ -1,7 +1,7 @@
 window.EN_LOCALE = {
   "strings": {
     "title": "Chronicles of the Realm · Historical Atlas of China",
-    "brand_seal": "江山时序",
+    "brand_seal": "山河志",
     "brand_sub": "Atlas of China · 403 BCE → Present",
     "btn_layers": "Layers",
     "layer_grp_hist": "Historical Atlas Layers",
@@ -50,7 +50,7 @@ window.EN_LOCALE = {
     "quiz_again": "Play Again",
     "quiz_share_btn": "Scorecard Poster",
     "share_view": "Share",
-    "share_view_title": "Share this moment on Jiangshan Atlas",
+    "share_view_title": "Share this moment on Chronicles of the Land",
     "share_view_copied": "Link Copied",
     "share_view_img_copied": "Image Copied",
     "share_view_img_saved": "Image Saved",

@@ -1,4 +1,4 @@
-# Chronicles of the Realm · 江山时序
+# Chronicles of the Land · 山河志
 
 <p align="left">
   <strong>English</strong> · <a href="README_ZH.md">简体中文 (Chinese)</a> · <a href="README_ZH_HANT.md">繁體中文 (Traditional Chinese)</a> · <a href="README_JA.md">日本語 (Japanese)</a>
@@ -6,23 +6,23 @@
 
 **An Interactive Historical Atlas of China from the Warring States (403 BCE) to the Present — Scrub Through Time, Trace Ancient Cities, and Walk in the Footsteps of History**
 
-[**Play Live Demo (English UI) → https://deanchen.me/jiangshan-map/?lang=en**](https://deanchen.me/jiangshan-map/?lang=en)
+[**Play Live Demo (English UI) → https://map.c2b3.cc.cd/?lang=en**](https://map.c2b3.cc.cd/?lang=en)
 
-*The story behind it (in Chinese): [From textbook maps to 1k GitHub stars](https://deanchen.me/history/atlas/2026/10/25/jiangshan-map-story.html)*
+*Project history: [commits and issues](https://github.com/jiangjie714/his-map/commits/main)*
 
 <p align="center">
-  <a href="https://www.star-history.com/deanchensj/jiangshan-map">
+  <a href="https://www.star-history.com/jiangjie714/his-map">
     <picture>
-      <source media="(prefers-color-scheme: dark)" srcset="https://api.star-history.com/badge?repo=DeanChensj/jiangshan-map&type=trending&theme=dark" />
-      <source media="(prefers-color-scheme: light)" srcset="https://api.star-history.com/badge?repo=DeanChensj/jiangshan-map&type=trending" />
-      <img alt="GitHub Trending · Repository of the Day #1" src="https://api.star-history.com/badge?repo=DeanChensj/jiangshan-map&type=trending" height="56" />
+      <source media="(prefers-color-scheme: dark)" srcset="https://api.star-history.com/badge?repo=jiangjie714/his-map&type=trending&theme=dark" />
+      <source media="(prefers-color-scheme: light)" srcset="https://api.star-history.com/badge?repo=jiangjie714/his-map&type=trending" />
+      <img alt="GitHub Trending · Repository of the Day #1" src="https://api.star-history.com/badge?repo=jiangjie714/his-map&type=trending" height="56" />
     </picture>
   </a>
 </p>
 
 <p align="center">
-  <a href="https://deanchen.me/jiangshan-map/?lang=en">
-    <img src="assets/hero_demo_en.webp" alt="Chronicles of the Realm — 15s Interactive Overview (Warring States Unification, 2,400-Year Dynastic Scrubbing, Chang'an Place Genealogy & Su Shi's Exile Route)" width="100%" />
+  <a href="https://map.c2b3.cc.cd/?lang=en">
+    <img src="assets/hero_demo_en.webp" alt="Chronicles of the Land — 15s Interactive Overview (Warring States Unification, 2,400-Year Dynastic Scrubbing, Chang'an Place Genealogy & Su Shi's Exile Route)" width="100%" />
   </a>
 </p>
 
@@ -35,7 +35,7 @@ Have you ever wondered while reading Chinese history or classical poetry:
 - *"How many names did Chang'an hold across two millennia, and what pivotal events unfolded on that soil?"*
 - *"How did the realm evolve step by step—from the Partition of Jin and the Seven Warring States at the opening of Sima Guang's Zizhi Tongjian (403 BCE), Qin's unification campaigns, Emperor Wu of Han opening the Hexi Corridor, High Tang's Four Garrisons of Anxi, and Yuan's Xuanzhengyuan jurisdiction over Tibet, to Zeng Jize's recovery of Ili (1881 CE) and the 20th-century shift from the 'Begonia Leaf' (秋海棠) map to the 'Rooster' (雄鸡) map?"*
 
-**Chronicles of the Realm (`jiangshan-map`)** brings together **2,400+ years** of Chinese history across **18 historical periods** into a single interactive parchment atlas—featuring **200+ multi-stage territorial and prefecture snapshots**, **ancient cities**, **strategic mountain passes**, **poetic and battlefield landmarks**, **chronological milestones**, and **reigning monarchs & imperial eras**. No heavy print atlases required—just drag the timeline and click any city to travel through space and time.
+**Chronicles of the Land (`jiangshan-map`)** brings together **2,400+ years** of Chinese history across **18 historical periods** into a single interactive parchment atlas—featuring **200+ multi-stage territorial and prefecture snapshots**, **ancient cities**, **strategic mountain passes**, **poetic and battlefield landmarks**, **chronological milestones**, and **reigning monarchs & imperial eras**. No heavy print atlases required—just drag the timeline and click any city to travel through space and time.
 
 ---
 
@@ -50,7 +50,7 @@ Have you ever wondered while reading Chinese history or classical poetry:
 - **Sources on Milestones**: Select a chronicle milestone and the classical works it rests on appear below it, e.g. 据《后汉书》卷88 (Chinese interface only).
 - **Voice Narration**: Turn on the narration toggle next to the play button and autoplay reads out each year and its events in the browser's built-in voice; it also follows a person's chronicle on autoplay (requires a browser with speech synthesis).
 
-> [Try It Live: Ming Dynasty Yongle 13 (1415 CE) · Two Capitals, Thirteen Provinces & "Yingtian Fu" Inspection →](https://deanchen.me/jiangshan-map/?year=1415&zoom=1.75&center=115.8,33.2&hover=Yingtian%20Fu&lang=en)
+> [Try It Live: Ming Dynasty Yongle 13 (1415 CE) · Two Capitals, Thirteen Provinces & "Yingtian Fu" Inspection →](https://map.c2b3.cc.cd/?year=1415&zoom=1.75&center=115.8,33.2&hover=Yingtian%20Fu&lang=en)
 
 ![Ming Dynasty 1415 CE · Yingtian Fu Hover Preview](assets/preview_1415_ming_yingtian_en.webp)
 
@@ -63,7 +63,7 @@ Have you ever wondered while reading Chinese history or classical poetry:
 - **Site-Specific Landmark Events**: Beneath each dynasty row, inspect major historical events that took place right on that spot (e.g., *Shang Yang's Reforms* and *Qin's Unification* at Xianyang, *Guan Yu Flooding the Seven Armies* at Fancheng, the *Xuanwu Gate Incident* at Chang'an, or *Yue Fei's Martyrdom* at Lin'an). Click the **`Chronicles`** pill in the top-right of the card to filter for dynasties with major events, and click any event to time-travel straight to that year!
 - **Strategic Mountain Passes & Poetic / Battlefield Landmarks**: Explore famous mountain passes—including *Hangu Pass*, *Tongguan*, *Jianmen Pass*, *Yanmen Pass*, *Yumen Pass*, *Yangguan*, and *Shanhai Pass*—rendered with traditional *Hanque* gatehouse icons and strategic terrain notes, alongside famous battlefields and literary landmarks such as *Red Cliffs (Chibi)*, *Gaixia*, *Wuzhang Plains*, *Orchid Pavilion (Lanting)*, *Yueyang Tower*, *Pavilion of Prince Teng*, *Languan Pass*, *Loulan*, *Lop Nur*, and *Issyk-Kul*.
 
-> [Try It Live: High Tang Kaiyuan 29 (741 CE) · Open Chang'an's 2,400-Year Genealogy Card →](https://deanchen.me/jiangshan-map/?year=741&place=Chang'an&lang=en)
+> [Try It Live: High Tang Kaiyuan 29 (741 CE) · Open Chang'an's 2,400-Year Genealogy Card →](https://map.c2b3.cc.cd/?year=741&place=Chang'an&lang=en)
 
 ![High Tang 741 CE · Chang'an Trace Place & Key Events](assets/preview_741_tang_trace_en.webp)
 
@@ -84,7 +84,7 @@ Click the top-left **Universal Search Box** (with a rotatable `e.g.` figure prev
 
 Each time you step to the next event (`‹ / ›`, `← / →`, or `Space` to auto-play), **the timeline year, reigning monarch, imperial era, and dynastic territories evolve in sync with their footsteps**, highlighting the active transition arc alongside bilingual primary-source excerpts and poems written at that exact site.
 
-> [Try It Live: Su Dongpo's Life & Exile Across Song China (1037–1101 CE) →](https://deanchen.me/jiangshan-map/?person=sushi&lang=en)
+> [Try It Live: Su Dongpo's Life & Exile Across Song China (1037–1101 CE) →](https://map.c2b3.cc.cd/?person=sushi&lang=en)
 
 ![Person Chronicle · Su Shi's Life & Exile Route](assets/preview_journey_sushi_en.webp)
 
@@ -96,7 +96,7 @@ Think you know Chinese historical geography? Click **`Quiz`** in the top toolbar
 - **Dynastic Historical Clues + Blind Map Pinpointing**: City labels are hidden while the prompt asks you to locate an ancient city across a 10-round progressive difficulty deck—accompanied by **dynastic historical clues** (without spoiling the modern city name). Drop your pin to preview and adjust, click the **`Confirm ↵`** chip next to the pin to lock in your answer with concentric distance score rings, and earn points based on great-circle distance to the true coordinates!
 - Complete 10 rounds to receive a traditional imperial cartographic title such as **Grand Historian & Master Cartographer (太史令 · 舆图大家)**, **Director of the Bureau of Operations (职方郎中)**, or **Prefectural Retainer (州郡从事)**.
 
-> [Try It Live: Western Han Emperor Wu, Yuanshou 2 (121 BCE) · Start the Map Pinpoint Challenge →](https://deanchen.me/jiangshan-map/?year=-121&quiz=locate&lang=en)
+> [Try It Live: Western Han Emperor Wu, Yuanshou 2 (121 BCE) · Start the Map Pinpoint Challenge →](https://map.c2b3.cc.cd/?year=-121&quiz=locate&lang=en)
 
 ![Western Han 121 BCE · Map Pinpoint Challenge Preview](assets/preview_quiz_challenge_en.webp)
 
@@ -104,7 +104,7 @@ Think you know Chinese historical geography? Click **`Quiz`** in the top toolbar
 
 ### Further Reading: Topic Guides
 
-Prefer reading to dragging the map? The [**Topic Guides**](https://deanchen.me/jiangshan-map/topics/) (in Chinese) turn the atlas into static pages you can read, search and share: major event storylines, poetic routes and famous battles, territory and administrative changes across the 18 eras, and chronicles of historical figures, cities and passes. Years, places and people on each page jump straight back to the matching view of the map.
+Prefer reading to dragging the map? The [**Topic Guides**](https://map.c2b3.cc.cd/topics/) (in Chinese) turn the atlas into static pages you can read, search and share: major event storylines, poetic routes and famous battles, territory and administrative changes across the 18 eras, and chronicles of historical figures, cities and passes. Years, places and people on each page jump straight back to the matching view of the map.
 
 ---
 
@@ -124,14 +124,14 @@ Prefer reading to dragging the map? The [**Topic Guides**](https://deanchen.me/j
 ### Shareable Deep Links
 
 Append query parameters to share any historical moment, battle, city genealogy, or multi-stop route:
-- **Jump to a specific year or territorial shift**: [`?year=-403&lang=en`](https://deanchen.me/jiangshan-map/?year=-403&lang=en) (403 BCE · Partition of Jin) / [`?year=-121&lang=en`](https://deanchen.me/jiangshan-map/?year=-121&lang=en) (121 BCE · Huo Qubing opens the Hexi Corridor) / [`?year=648&lang=en`](https://deanchen.me/jiangshan-map/?year=648&lang=en) (648 CE · Four Garrisons of Anxi & Wang Xuance in India) / [`?year=1288&lang=en`](https://deanchen.me/jiangshan-map/?year=1288&lang=en) (1288 CE · Yuan Xuanzhengyuan over Tibet) / [`?year=1881&lang=en`](https://deanchen.me/jiangshan-map/?year=1881&lang=en) (1881 CE · Zeng Jize recovers Ili) / [`?year=1945&lang=en`](https://deanchen.me/jiangshan-map/?year=1945&lang=en) (1945 CE · Retrocession of Taiwan)
-- **Pinpoint a famous battle**: [`?year=-260&place=长平&lang=en`](https://deanchen.me/jiangshan-map/?year=-260&place=长平&lang=en) (Battle of Changping) / [`?year=208&place=赤壁&lang=en`](https://deanchen.me/jiangshan-map/?year=208&place=赤壁&lang=en) (Battle of Red Cliffs) / [`?year=383&place=淝水&lang=en`](https://deanchen.me/jiangshan-map/?year=383&place=淝水&lang=en) (Battle of Fei River)
-- **Inspect a city's 2,400-year genealogy**: [`?year=741&place=长安&lang=en`](https://deanchen.me/jiangshan-map/?year=741&place=长安&lang=en) (Chang'an / Xi'an) / [`?year=1415&place=应天府&lang=en`](https://deanchen.me/jiangshan-map/?year=1415&place=应天府&lang=en) (Jiankang / Yingtian / Nanjing) / [`?year=819&place=蓝关&lang=en`](https://deanchen.me/jiangshan-map/?year=819&place=蓝关&lang=en) (Han Yu at Languan Pass)
-- **Plot a custom poetic or campaign route**: [`?year=763&place=剑外,巴峡,巫峡,襄阳,洛阳&lang=en`](https://deanchen.me/jiangshan-map/?year=763&place=剑外,巴峡,巫峡,襄阳,洛阳&lang=en) (Du Fu's 763 CE homeward route) / [`?year=1079,1080,1094,1097&place=湖州,黄州,惠州,儋州&lang=en`](https://deanchen.me/jiangshan-map/?year=1079,1080,1094,1097&place=湖州,黄州,惠州,儋州&lang=en) (Su Shi's multi-year exile route across Huzhou, Huangzhou, Huizhou, and Danzhou)
-- **Open a person's spatio-temporal chronicle**: [`?person=zhangqian&lang=en`](https://deanchen.me/jiangshan-map/?person=zhangqian&lang=en) (Zhang Qian) / [`?person=zhugeliang&lang=en`](https://deanchen.me/jiangshan-map/?person=zhugeliang&lang=en) (Zhuge Liang) / [`?person=liuyu&lang=en`](https://deanchen.me/jiangshan-map/?person=liuyu&lang=en) (Liu Yu) / [`?person=xuanzang&lang=en`](https://deanchen.me/jiangshan-map/?person=xuanzang&lang=en) (Xuanzang) / [`?person=libai&lang=en`](https://deanchen.me/jiangshan-map/?person=libai&lang=en) (Li Bai) / [`?person=sushi&lang=en`](https://deanchen.me/jiangshan-map/?person=sushi&lang=en) (Su Shi) / [`?person=wangyangming&lang=en`](https://deanchen.me/jiangshan-map/?person=wangyangming&lang=en) (Wang Yangming)
-- **Compare several people or follow an event**: [`?person=libai,dufu&lang=en`](https://deanchen.me/jiangshan-map/?person=libai,dufu&lang=en) (Li Bai & Du Fu) / [`?person=caocao,liubei,sunquan&lang=en`](https://deanchen.me/jiangshan-map/?person=caocao,liubei,sunquan&lang=en) (Cao Cao, Liu Bei & Sun Quan) / [`?event=qintongyi&lang=en`](https://deanchen.me/jiangshan-map/?event=qintongyi&lang=en) (Qin's Conquest of the Six States) / [`?event=chuhan&lang=en`](https://deanchen.me/jiangshan-map/?event=chuhan&lang=en) (Chu–Han Contention) / [`?event=anshi&lang=en`](https://deanchen.me/jiangshan-map/?event=anshi&lang=en) (An Lushan Rebellion) / [`?event=jingkang&lang=en`](https://deanchen.me/jiangshan-map/?event=jingkang&lang=en) (Jingkang Catastrophe) / [`?event=changzheng&lang=en`](https://deanchen.me/jiangshan-map/?event=changzheng&lang=en) (The Long March)
-- **Start a quiz round**: [`?year=-121&quiz=locate&lang=en`](https://deanchen.me/jiangshan-map/?year=-121&quiz=locate&lang=en) (Map Pinpoint Challenge)
-- **Switch UI language**: [`?lang=en`](https://deanchen.me/jiangshan-map/?lang=en) (English) / [`?lang=zh-tw`](https://deanchen.me/jiangshan-map/?lang=zh-tw) (Traditional Chinese) / [`/`](https://deanchen.me/jiangshan-map/) (Simplified Chinese)
+- **Jump to a specific year or territorial shift**: [`?year=-403&lang=en`](https://map.c2b3.cc.cd/?year=-403&lang=en) (403 BCE · Partition of Jin) / [`?year=-121&lang=en`](https://map.c2b3.cc.cd/?year=-121&lang=en) (121 BCE · Huo Qubing opens the Hexi Corridor) / [`?year=648&lang=en`](https://map.c2b3.cc.cd/?year=648&lang=en) (648 CE · Four Garrisons of Anxi & Wang Xuance in India) / [`?year=1288&lang=en`](https://map.c2b3.cc.cd/?year=1288&lang=en) (1288 CE · Yuan Xuanzhengyuan over Tibet) / [`?year=1881&lang=en`](https://map.c2b3.cc.cd/?year=1881&lang=en) (1881 CE · Zeng Jize recovers Ili) / [`?year=1945&lang=en`](https://map.c2b3.cc.cd/?year=1945&lang=en) (1945 CE · Retrocession of Taiwan)
+- **Pinpoint a famous battle**: [`?year=-260&place=长平&lang=en`](https://map.c2b3.cc.cd/?year=-260&place=长平&lang=en) (Battle of Changping) / [`?year=208&place=赤壁&lang=en`](https://map.c2b3.cc.cd/?year=208&place=赤壁&lang=en) (Battle of Red Cliffs) / [`?year=383&place=淝水&lang=en`](https://map.c2b3.cc.cd/?year=383&place=淝水&lang=en) (Battle of Fei River)
+- **Inspect a city's 2,400-year genealogy**: [`?year=741&place=长安&lang=en`](https://map.c2b3.cc.cd/?year=741&place=长安&lang=en) (Chang'an / Xi'an) / [`?year=1415&place=应天府&lang=en`](https://map.c2b3.cc.cd/?year=1415&place=应天府&lang=en) (Jiankang / Yingtian / Nanjing) / [`?year=819&place=蓝关&lang=en`](https://map.c2b3.cc.cd/?year=819&place=蓝关&lang=en) (Han Yu at Languan Pass)
+- **Plot a custom poetic or campaign route**: [`?year=763&place=剑外,巴峡,巫峡,襄阳,洛阳&lang=en`](https://map.c2b3.cc.cd/?year=763&place=剑外,巴峡,巫峡,襄阳,洛阳&lang=en) (Du Fu's 763 CE homeward route) / [`?year=1079,1080,1094,1097&place=湖州,黄州,惠州,儋州&lang=en`](https://map.c2b3.cc.cd/?year=1079,1080,1094,1097&place=湖州,黄州,惠州,儋州&lang=en) (Su Shi's multi-year exile route across Huzhou, Huangzhou, Huizhou, and Danzhou)
+- **Open a person's spatio-temporal chronicle**: [`?person=zhangqian&lang=en`](https://map.c2b3.cc.cd/?person=zhangqian&lang=en) (Zhang Qian) / [`?person=zhugeliang&lang=en`](https://map.c2b3.cc.cd/?person=zhugeliang&lang=en) (Zhuge Liang) / [`?person=liuyu&lang=en`](https://map.c2b3.cc.cd/?person=liuyu&lang=en) (Liu Yu) / [`?person=xuanzang&lang=en`](https://map.c2b3.cc.cd/?person=xuanzang&lang=en) (Xuanzang) / [`?person=libai&lang=en`](https://map.c2b3.cc.cd/?person=libai&lang=en) (Li Bai) / [`?person=sushi&lang=en`](https://map.c2b3.cc.cd/?person=sushi&lang=en) (Su Shi) / [`?person=wangyangming&lang=en`](https://map.c2b3.cc.cd/?person=wangyangming&lang=en) (Wang Yangming)
+- **Compare several people or follow an event**: [`?person=libai,dufu&lang=en`](https://map.c2b3.cc.cd/?person=libai,dufu&lang=en) (Li Bai & Du Fu) / [`?person=caocao,liubei,sunquan&lang=en`](https://map.c2b3.cc.cd/?person=caocao,liubei,sunquan&lang=en) (Cao Cao, Liu Bei & Sun Quan) / [`?event=qintongyi&lang=en`](https://map.c2b3.cc.cd/?event=qintongyi&lang=en) (Qin's Conquest of the Six States) / [`?event=chuhan&lang=en`](https://map.c2b3.cc.cd/?event=chuhan&lang=en) (Chu–Han Contention) / [`?event=anshi&lang=en`](https://map.c2b3.cc.cd/?event=anshi&lang=en) (An Lushan Rebellion) / [`?event=jingkang&lang=en`](https://map.c2b3.cc.cd/?event=jingkang&lang=en) (Jingkang Catastrophe) / [`?event=changzheng&lang=en`](https://map.c2b3.cc.cd/?event=changzheng&lang=en) (The Long March)
+- **Start a quiz round**: [`?year=-121&quiz=locate&lang=en`](https://map.c2b3.cc.cd/?year=-121&quiz=locate&lang=en) (Map Pinpoint Challenge)
+- **Switch UI language**: [`?lang=en`](https://map.c2b3.cc.cd/?lang=en) (English) / [`?lang=zh-tw`](https://map.c2b3.cc.cd/?lang=zh-tw) (Traditional Chinese) / [`/`](https://map.c2b3.cc.cd/) (Simplified Chinese)
 
 ### Embed in Your Page
 
@@ -143,12 +143,12 @@ Put any view of the atlas into a blog post, Notion page, or course site:
 
 ```html
 <iframe
-  src="https://deanchen.me/jiangshan-map/?embed=1&year=1104&trace=101.778,36.617&from=1072&to=1126&lang=en"
+  src="https://map.c2b3.cc.cd/?embed=1&year=1104&trace=101.778,36.617&from=1072&to=1126&lang=en"
   width="100%" height="480" loading="lazy" style="border:0"
-  title="Chronicles of the Realm · 1104 CE, Northern Song"></iframe>
+  title="Chronicles of the Land · 1104 CE, Northern Song"></iframe>
 ```
 
-The embedded map hides the site chrome and keeps only the map, a compact timeline, a title chip, an "Open in Jiangshan Atlas ↗" link, and a note that historical borders are approximate. Readers click once to start panning and zooming, so scrolling your page never gets stuck on the map.
+The embedded map hides the site chrome and keeps only the map, a compact timeline, a title chip, an "Open in Chronicles of the Land ↗" link, and a note that historical borders are approximate. Readers click once to start panning and zooming, so scrolling your page never gets stuck on the map.
 
 | Parameter | Effect |
 |---|---|
@@ -164,17 +164,17 @@ WeChat Official Accounts, Zhihu, and Xiaohongshu do not allow iframes; share the
 
 ## AI Agent, MCP & LLM Integration
 
-**Chronicles of the Realm** works out of the box as a **historical-geography visualization engine for LLMs, MCP Clients, and AI Agents**. Models **never need to guess latitude/longitude coordinates**—simply extract two semantic parameters from a poem or historical text, **`year`** and **`place`**, and the atlas automatically resolves ancient/modern place names, centers the camera, renders dynastic borders and multi-stop trajectories, and opens the **Trace Place** genealogy card:
+**Chronicles of the Land** works out of the box as a **historical-geography visualization engine for LLMs, MCP Clients, and AI Agents**. Models **never need to guess latitude/longitude coordinates**—simply extract two semantic parameters from a poem or historical text, **`year`** and **`place`**, and the atlas automatically resolves ancient/modern place names, centers the camera, renders dynastic borders and multi-stop trajectories, and opens the **Trace Place** genealogy card:
 
 - **Machine-Readable Specification**: [`llms.txt`](llms.txt)
 - **Zero-Dependency MCP Server (`stdio`)**: add to Claude Desktop, Cursor, Windsurf, or Gemini CLI `mcpServers`.
-  - **One-line install (recommended)** — published on npm as [`jiangshan-atlas-mcp`](packages/mcp):
+  - **One-line install (recommended)** — published on npm as [`shanhe-atlas-mcp`](packages/mcp):
     ```json
     {
       "mcpServers": {
         "jiangshan-atlas": {
           "command": "npx",
-          "args": ["-y", "jiangshan-atlas-mcp"]
+          "args": ["-y", "shanhe-atlas-mcp"]
         }
       }
     }
@@ -204,9 +204,9 @@ WeChat Official Accounts, Zhihu, and Xiaohongshu do not allow iframes; share the
 
 | Mode | Example URL | Automatic Rendering Behavior |
 | :--- | :--- | :--- |
-| **Single-Point Pinpoint (0D)** | [`?year=819&place=蓝关&lang=en`](https://deanchen.me/jiangshan-map/?year=819&place=蓝关&lang=en)<br>*(Han Yu's 819 CE exile poem at Languan Pass)* | Jumps to Tang Yuanhe 14 (819 CE), drops a pin on Languan Pass in the Qinling Mountains, and opens its 2,400-year administrative genealogy card |
-| **Same-Year Multi-Stop Route (1D)** | [`?year=763&place=剑外,巴峡,巫峡,襄阳,洛阳&lang=en`](https://deanchen.me/jiangshan-map/?year=763&place=剑外,巴峡,巫峡,襄阳,洛阳&lang=en)<br>*(Du Fu's 763 CE poem on recapturing Henan & Hebei)* | Plots numbered vermilion arcs `1` → `5` across the 763 CE Tang map and auto-fits the viewport; click any stop to inspect its genealogy |
-| **Multi-Year Space-Time Route (4D)** | [`?year=1079,1080,1094,1097&place=湖州,黄州,惠州,儋州&lang=en`](https://deanchen.me/jiangshan-map/?year=1079,1080,1094,1097&place=湖州,黄州,惠州,儋州&lang=en)<br>*(Su Shi's career across Huzhou, Huangzhou, Huizhou & Danzhou)* | Pairs `year[i]` with `place[i]`, labeling stops with their historical years and switching the underlying dynastic map whenever you click a stop |
+| **Single-Point Pinpoint (0D)** | [`?year=819&place=蓝关&lang=en`](https://map.c2b3.cc.cd/?year=819&place=蓝关&lang=en)<br>*(Han Yu's 819 CE exile poem at Languan Pass)* | Jumps to Tang Yuanhe 14 (819 CE), drops a pin on Languan Pass in the Qinling Mountains, and opens its 2,400-year administrative genealogy card |
+| **Same-Year Multi-Stop Route (1D)** | [`?year=763&place=剑外,巴峡,巫峡,襄阳,洛阳&lang=en`](https://map.c2b3.cc.cd/?year=763&place=剑外,巴峡,巫峡,襄阳,洛阳&lang=en)<br>*(Du Fu's 763 CE poem on recapturing Henan & Hebei)* | Plots numbered vermilion arcs `1` → `5` across the 763 CE Tang map and auto-fits the viewport; click any stop to inspect its genealogy |
+| **Multi-Year Space-Time Route (4D)** | [`?year=1079,1080,1094,1097&place=湖州,黄州,惠州,儋州&lang=en`](https://map.c2b3.cc.cd/?year=1079,1080,1094,1097&place=湖州,黄州,惠州,儋州&lang=en)<br>*(Su Shi's career across Huzhou, Huangzhou, Huizhou & Danzhou)* | Pairs `year[i]` with `place[i]`, labeling stops with their historical years and switching the underlying dynastic map whenever you click a stop |
 
 ### 2. CLI One-Command Screenshot & JSON Lookup (for Agent Tool Calls)
 
@@ -236,7 +236,7 @@ In browser automation environments (Playwright) or WebMCP-enabled AI browsers (`
 No dependencies or build steps required. Clone and serve with any static HTTP server:
 
 ```bash
-git clone https://github.com/DeanChensj/jiangshan-map.git
+git clone https://github.com/jiangjie714/his-map.git
 cd jiangshan-map
 python3 -m http.server 8000
 ```
@@ -314,19 +314,20 @@ Code and the data created by this project are released under **GPL-3.0**. One la
 
 **Approximate boundaries.** Historical territories and administrative boundaries are schematic approximations of broad jurisdictions, not surveyed borders. Do not cite them as precise or authoritative.
 
-**Reusing this project.** For the GPL-3.0 layers, credit **江山时序 Jiangshan Atlas** with a link to https://github.com/DeanChensj/jiangshan-map and cite the upstream sources above. Screenshots that show the prefecture layer carry the CHGIS terms as well.
+**Reusing this project.** For the GPL-3.0 layers, credit **山河志 Chronicles of the Land** — a derivative of **江山时序 Jiangshan Atlas** — with a link to https://github.com/jiangjie714/his-map and cite the upstream sources above. Screenshots that show the prefecture layer carry the CHGIS terms as well.
 
 **Forks, mirrors and derivative projects.** You are welcome to build on this project or deploy your own copy. Please:
 - create your repository with GitHub's **Fork** button rather than copying the code into a new repository, so visitors can find the upstream project and you can pull in later updates more easily;
-- keep a visible link to https://github.com/DeanChensj/jiangshan-map on your site (the GitHub links in the page already do this; please don't remove them);
+- keep a visible link to https://github.com/jiangjie714/his-map on your site (the GitHub links in the page already do this; please don't remove them);
 - state on your site and in your README that it is a third-party deployment or a derivative project, not the official site.
 
-**Project name.** The official site is https://deanchen.me/jiangshan-map/. Third-party deployments and derivative projects should not present themselves as the official 江山时序 / Chronicles of the Realm site. Wording such as "based on 江山时序" or "unofficial mirror of 江山时序" is fine.
+**Project name.** The canonical site is https://map.c2b3.cc.cd/. Third-party deployments and derivative projects should not present themselves as the official 山河志 / Chronicles of the Land site. Wording such as "based on 山河志 (a derivative of 江山时序)" is fine.
 
-**Rights holders.** If you hold rights in any material here and believe it is used improperly, please [open an issue](https://github.com/DeanChensj/jiangshan-map/issues); we will respond and remove it if needed.
+**Rights holders.** If you hold rights in any material here and believe it is used improperly, please [open an issue](https://github.com/jiangjie714/his-map/issues); we will respond and remove it if needed.
 
 **Contributing**: see [CONTRIBUTING.md](CONTRIBUTING.md) ([中文贡献指南](CONTRIBUTING_ZH.md)) for repository structure, data conventions, and validation checks.
 
-**Report a data error**: found a wrong year, place or description? [Open a data correction issue](https://github.com/DeanChensj/jiangshan-map/issues/new?template=data-error.yml) and cite a source if you can.
+**Report a data error**: found a wrong year, place or description? [Open a data correction issue](https://github.com/jiangjie714/his-map/issues/new?template=data-error.yml) and cite a source if you can.
 
-Copyright © 2026 DeanChensj. Licensed under GPL-3.0 (see [LICENSE](LICENSE)), except as noted above.
+Site branding and original additions: Copyright © 2026 jiangjie714. Upstream project: Copyright © 2026 DeanChensj.
+Licensed under GPL-3.0 (see [LICENSE](LICENSE)), except as noted above. This site is a derivative work of **江山时序 Jiangshan Atlas** (https://github.com/DeanChensj/jiangshan-map).

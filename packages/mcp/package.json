@@ -1,7 +1,7 @@
 {
-  "name": "jiangshan-atlas-mcp",
+  "name": "shanhe-atlas-mcp",
   "version": "1.6.0",
-  "description": "Zero-dependency MCP server for Jiangshan Historical Atlas (江山时序) — query reigns, polities, prefectures and 2,400-year place lore for any year and Chinese place name.",
+  "description": "Zero-dependency MCP server for Chronicles of the Land (山河志) — query reigns, polities, prefectures and 2,400-year place lore for any year and Chinese place name.",
   "keywords": [
     "mcp",
     "model-context-protocol",
@@ -12,21 +12,21 @@
     "historical-geography",
     "gis",
     "atlas",
-    "jiangshan"
+    "shanhe"
   ],
   "license": "MIT",
-  "author": "DeanChensj",
-  "homepage": "https://deanchen.me/jiangshan-map/",
+  "author": "jiangjie714",
+  "homepage": "https://map.c2b3.cc.cd/",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/DeanChensj/jiangshan-map.git",
+    "url": "git+https://github.com/jiangjie714/his-map.git",
     "directory": "packages/mcp"
   },
   "bugs": {
-    "url": "https://github.com/DeanChensj/jiangshan-map/issues"
+    "url": "https://github.com/jiangjie714/his-map/issues"
   },
   "bin": {
-    "jiangshan-atlas-mcp": "bin/jiangshan-atlas-mcp.js"
+    "shanhe-atlas-mcp": "bin/shanhe-atlas-mcp.js"
   },
   "files": [
     "bin/",

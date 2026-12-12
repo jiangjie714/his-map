@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /**
- * Polity Border Repair for Jiangshan Atlas (江山时序)
+ * Polity Border Repair for Chronicles of the Land (山河志)
  * Zero external dependencies. Closes sliver gaps and shallow overlaps between core polities
  * (role main, rival or protectorate) in the given snapshots by rewriting data/atlas sources.
  *

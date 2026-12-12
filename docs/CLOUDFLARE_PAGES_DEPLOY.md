@@ -1,6 +1,6 @@
 # Migrating to Cloudflare Pages
 
-本文件说明如何把江山时序部署到 Cloudflare Pages 并获得比 GitHub Pages 更好的缓存与压缩表现。**这是可选迁移指南**——仓库默认仍面向 GitHub Pages / `deanchen.me/jiangshan-map`，不改任何东西也能正常发布。
+本文件说明如何把山河志部署到 Cloudflare Pages 并获得比 GitHub Pages 更好的缓存与压缩表现。**这是可选迁移指南**——本站默认面向 `https://map.c2b3.cc.cd/`，不改任何东西也能在任意静态托管上正常发布。
 
 ## 为什么要迁
 
@@ -13,12 +13,26 @@
 
 ## 前置条件与授权提醒（务必先读）
 
-本项目上游是 `DeanChensj/jiangshan-map`。README 要求第三方部署：
+本站是基于开源项目 `dean‑chensj/jiangshan-map`（江山时序）的 GPL-3.0 衍生作品。无论部署到哪个域名，都需要：
 
-- 在网站和 README 写明这是第三方部署 / 非官方镜像，不是官方站点；
-- 不得自称「江山时序」官方站，也不要借它收费。
+- 保留 `LICENSE` 与页脚/关于页的上游署名（`brand.config.js` 的 `legal.*` 字段驱动）；
+- 页面角标与嵌入 iframe 不得移除或遮挡；
+- 不把 CHGIS 郡州府边界图层再分发（该图层不适用 GPL-3.0）。
 
-`index.html` 里的 `atlas-wrapper-guard` 会检测 `OFFICIAL_ORIGIN`，第三方域名会自动弹出镜像提示。**这套合规机制请不要删除或绕过**。如果你打算做的是官方站的迁移（持有 `deanchen.me`），则由你自行决定是否调整该常量。
+`index.html` 里的 `atlas-wrapper-guard` 现在只做**内容保护**：拦截非授权小程序搬运与跨域 iframe 封装，不再对「非官方域名」弹镜像横幅。因此换域名部署无需改动它。
+
+### 换域名怎么改
+
+只需要改一个地方：`brand.config.js` 的 `baseUrl` 与 `displayHost`，然后重跑
+
+```bash
+node scripts/sync_brand.js          # canonical / og / sitemap / manifest / llms.txt
+node scripts/build_seo_topics.js    # 317 个专题页的 canonical 与 JSON-LD
+python3 scripts/build_og_images.py  # 分享卡上的短链
+node scripts/sync_version.js        # 内容哈希
+```
+
+`scripts/sync_brand.js --check` 与 `scripts/build_seo_topics.js --check` 会告诉你还有哪些文件没同步。
 
 ## 部署方式
 
@@ -39,7 +53,7 @@
 
 ### 方式 B：保留 GitHub Pages，只把 Cloudflare 放在前面做 CDN
 
-Cloudflare DNS 里把 `deanchen.me` 接入并开启代理（橙云）即可。`_headers` 可改由 **Page Rule / Transform Rule / Worker** 实现（见文末「等价规则」）。这种方式不动现有工作流，风险最低。
+Cloudflare DNS 里把 `map.c2b3.cc.cd` 接入并开启代理（橙云）即可。`_headers` 可改由 **Page Rule / Transform Rule / Worker** 实现（见文末「等价规则」）。这种方式不动现有工作流，风险最低。
 
 ### 方式 C：本地 staging 验证
 
@@ -71,7 +85,7 @@ python3 scripts/build_og_images.py         # 重生成卡片上的网址文字
 node scripts/sync_version.js
 ```
 
-⚠️ `index.html` 里的静态域名出现在约 20 处（canonical、hreflang、og:url、JSON-LD 的 `@id`/`url`/`target`、镜像提示文案）。如果这是你的正式站而非镜像，请用编辑器全局替换 `https://deanchen.me/jiangshan-map` → 新域名，并核对 `atlas-wrapper-guard` 的 `OFFICIAL_ORIGIN`。
+⚠️ 域名不再需要手工全局替换：`brand.config.js` 是唯一事实来源，`scripts/sync_brand.js` 会自动重写 `index.html`（canonical、hreflang、og:url、JSON-LD、`OFFICIAL_ORIGIN` 派生的跳转地址）、`sitemap.xml`、`manifest.webmanifest`、`llms.txt` 与 `robots.txt`。改完请跑一次 `--check` 确认无遗漏。
 
 ## `_headers` 规则说明
 

@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /**
- * Prefecture Layer Audit for Jiangshan Atlas (江山时序)
+ * Prefecture Layer Audit for Chronicles of the Land (山河志)
  * Zero external dependencies. For every snapshot with a prefecture layer (郡 / 州 / 府, its own
  * or inherited through prefRef), rasterizes the layer on a 0.05° grid (one cell is ~25 km²) and
  * counts:

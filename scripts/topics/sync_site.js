@@ -4,6 +4,11 @@ const fs = require('fs');
 const path = require('path');
 const { ROOT, BASE_URL, LASTMOD } = require('./config');
 const { escHtml, fmtYearShortZh, fmtDynSpanZh } = require('./runtime');
+const BRAND = require('../../brand.config.js');
+
+// 旧域名残留清理：迁移前生成的 sitemap 里可能还有上游站点的 URL，
+// 构建时按 BASE_URL 推导出的正则可一并抹掉，保证 sitemap 只含本站地址。
+const LEGACY_ORIGINS = [BRAND.legal.upstreamSite.replace(/\/+$/, '')];
 
 function computeSitemapXml(
   dynMeta,
@@ -18,16 +23,21 @@ function computeSitemapXml(
   const existingXml = sourceXml !== null ? sourceXml : fs.readFileSync(sitemapPath, 'utf8');
   const eol = existingXml.includes('\r\n') ? '\r\n' : '\n';
 
-  // Remove SPA query-param duplicates (?year=, ?person=, ?journey=) and previously injected /topics/ URLs so this helper is idempotent
-  const cleanedXml = existingXml
-    .replace(
-      /\s*<url>\s*<loc>https:\/\/deanchen\.me\/jiangshan-map\/\?(?:year|person|journey)=[^<]*<\/loc>[\s\S]*?<\/url>/g,
-      ''
-    )
-    .replace(
-      /\s*<url>\s*<loc>https:\/\/deanchen\.me\/jiangshan-map\/topics\/[^<]*<\/loc>[\s\S]*?<\/url>/g,
-      ''
-    );
+  // Remove SPA query-param duplicates (?year=, ?person=, ?journey=) and previously injected /topics/ URLs so this helper is idempotent.
+  // 同时对“本站 + 迁移遗留的上游域名”各跑一遍，避免旧域名条目被重复保留。
+  const stripOrigin = (xml, origin) => {
+    const esc = origin.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+    return xml
+      .replace(
+        new RegExp(`\\s*<url>\\s*<loc>${esc}/\\?(?:year|person|journey)=[^<]*</loc>[\\s\\S]*?</url>`, 'g'),
+        ''
+      )
+      .replace(
+        new RegExp(`\\s*<url>\\s*<loc>${esc}/topics/[^<]*</loc>[\\s\\S]*?</url>`, 'g'),
+        ''
+      );
+  };
+  const cleanedXml = [BASE_URL, ...LEGACY_ORIGINS].reduce(stripOrigin, existingXml);
 
   const topicUrls = [
     { loc: `${BASE_URL}/topics/index.html`, priority: '0.95' },
@@ -66,7 +76,9 @@ function computeSitemapXml(
 
 function computeCalligraphySubsetText(dynasties, enLocale) {
   const sources = [
-    '江山时序',
+    BRAND.seal.zh,
+    BRAND.name.zh,
+    BRAND.name.en,
     ...dynasties.map((d) => d.title || ''),
     ...dynasties.map((d) => (enLocale.dynasties[d.key] && enLocale.dynasties[d.key].name) || ''),
   ];
@@ -212,11 +224,11 @@ function computeIndexHtml(
     personMeta.length +
     placeMeta.length;
   const allItems = [
-    `          <li><a href="${BASE_URL}/topics/index.html"><strong>江山时序专题图志总览（${totalCount}篇静态历史地理百科目录）</strong></a></li>`,
-    `          <li><a href="${BASE_URL}/topics/persons.html"><strong>江山时序历代人物志与国器流转总录（${personMeta.length}篇独立人物图志）</strong></a></li>`,
-    `          <li><a href="${BASE_URL}/topics/places.html"><strong>江山时序历代地区志与雄关总录（${placeMeta.length}篇核心名城沿革图志）</strong></a></li>`,
-    `          <li><a href="${BASE_URL}/topics/about.html"><strong>关于江山时序 · 交互玩法指南、快捷操作、数据来源与授权声明</strong></a></li>`,
-    `          <li><a href="${BASE_URL}/topics/about-en.html"><strong>About Jiangshan Atlas · Interactive Guide, Controls &amp; Data Notices</strong></a></li>`,
+    `          <li><a href="${BASE_URL}/topics/index.html"><strong>${escHtml(BRAND.name.zh)}专题图志总览（${totalCount}篇静态历史地理百科目录）</strong></a></li>`,
+    `          <li><a href="${BASE_URL}/topics/persons.html"><strong>${escHtml(BRAND.name.zh)}历代人物志与国器流转总录（${personMeta.length}篇独立人物图志）</strong></a></li>`,
+    `          <li><a href="${BASE_URL}/topics/places.html"><strong>${escHtml(BRAND.name.zh)}历代地区志与雄关总录（${placeMeta.length}篇核心名城沿革图志）</strong></a></li>`,
+    `          <li><a href="${BASE_URL}/topics/about.html"><strong>关于${escHtml(BRAND.name.zh)} · 交互玩法指南、快捷操作、数据来源与授权声明</strong></a></li>`,
+    `          <li><a href="${BASE_URL}/topics/about-en.html"><strong>About ${escHtml(BRAND.name.en)} · Interactive Guide, Controls &amp; Data Notices</strong></a></li>`,
   ].join('\n');
 
   const sectionFive = `      <section id="seo-static-topics-section">

@@ -1,6 +1,6 @@
 'use strict';
 
-const { BASE_URL, LASTMOD, isStandalonePersonMonograph } = require('../config');
+const { BASE_URL, LASTMOD, isStandalonePersonMonograph, BRAND_STR } = require('../config');
 const {
   escHtml,
   fmtYearShortZh,
@@ -104,8 +104,8 @@ function buildPersonPage({
   const sampleSitesZh = uniqueSites.slice(0, 6).join('、') || primaryDyn.seat;
 
   const pageTitle = isRelic
-    ? `${profile.zh}流传图志（${spanZh}）· ${events.length}站时空流转与史料考据 | 江山时序`
-    : `${profile.zh}历史人物地图（${spanZh}）· ${events.length}处生平节点与古今地名对照 | 江山时序`;
+    ? `${profile.zh}流传图志（${spanZh}）· ${events.length}站时空流转与史料考据 | ${BRAND_STR.zh}`
+    : `${profile.zh}历史人物地图（${spanZh}）· ${events.length}处生平节点与古今地名对照 | ${BRAND_STR.zh}`;
   const introTextZh = profile.descZh || profile.courtesyZh || `${primaryDyn.title}代表历史人物`;
   const pageDesc = `${profile.zh}（${profile.en}，${spanZh} · ${introTextZh.replace(/[。！？…；.!?;]+$/, '')}）。收录 ${events.length} 处关联时空节点（${sampleSitesZh}等），提供交互式轨迹地图、逐条历史纪年、古今地名与正史出处。`;
 
@@ -218,14 +218,14 @@ ${peerList
         inLanguage: ['zh-CN', 'en'],
         author: {
           '@type': 'Organization',
-          name: '江山时序 (Jiangshan Historical Atlas)',
+          name: BRAND_STR.pair,
           url: `${BASE_URL}/`,
         },
       },
       {
         '@type': 'BreadcrumbList',
         itemListElement: [
-          { '@type': 'ListItem', position: 1, name: '江山时序首页', item: `${BASE_URL}/` },
+          { '@type': 'ListItem', position: 1, name: `${BRAND_STR.zh}首页`, item: `${BASE_URL}/` },
           { '@type': 'ListItem', position: 2, name: '专题图志总览', item: `${BASE_URL}/topics/index.html` },
           { '@type': 'ListItem', position: 3, name: '历代人物志', item: `${BASE_URL}/topics/persons.html` },
           { '@type': 'ListItem', position: 4, name: profile.zh, item: canonicalUrl },
@@ -243,7 +243,7 @@ ${peerList
     ...uniqueSites.slice(0, 5),
     primaryDyn.title,
     '点人溯事',
-    '江山时序',
+    BRAND_STR.zh,
   ];
 
   const html = `${renderSharedHead({
@@ -261,7 +261,7 @@ ${renderTopHeader({ activeNav: 'persons', lang, mapBase })}
 ${renderTocSidebar(tocItems)}
     <main class="main-col">
       <nav class="breadcrumb" aria-label="面包屑导航">
-        <a href="${escHtml(buildMapHref('', { lang, base: mapBase }))}">江山时序首页</a> &rsaquo;
+        <a href="${escHtml(buildMapHref('', { lang, base: mapBase }))}">${BRAND_STR.zh}首页</a> &rsaquo;
         <a href="index.html">专题图志总览</a> &rsaquo;
         <a href="persons.html">历代人物志</a> &rsaquo;
         <span>${escHtml(profile.zh)}</span>

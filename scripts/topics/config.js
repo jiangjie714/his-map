@@ -5,15 +5,16 @@ const fs = require('fs');
 const path = require('path');
 
 const ROOT = path.resolve(__dirname, '..', '..');
+const BRAND = require(path.join(ROOT, 'brand.config.js'));
 const JS_DIR = path.join(ROOT, 'js');
 const TOPICS_DIR = path.join(ROOT, 'topics');
 const TOPICS_ASSETS_DIR = path.join(TOPICS_DIR, 'assets');
 const DATA_TOPICS_DIR = path.join(ROOT, 'data', 'topics');
 const SOURCES_DIR = path.join(ROOT, 'data', 'sources');
 // Canonical origin for generated canonical/OG links, sitemap and embeds.
-// Override with JIANGSHAN_BASE_URL when deploying under a different domain
-// (e.g. Cloudflare Pages). Keep the trailing slash out; default is unchanged.
-const BASE_URL = (process.env.JIANGSHAN_BASE_URL || 'https://deanchen.me/jiangshan-map').replace(/\/+$/, '');
+// 默认取自 brand.config.js 的 baseUrl，改域名只需改品牌配置。
+// 构建期仍可用 JIANGSHAN_BASE_URL 覆盖（如预览部署到 Cloudflare Pages 临时域名）。
+const BASE_URL = (process.env.JIANGSHAN_BASE_URL || BRAND.baseUrl).replace(/\/+$/, '');
 // Date of the last data/content revision (not the build date). Bump this when
 // curated history data changes so sitemap lastmod stays meaningful to crawlers.
 const LASTMOD = '2026-12-11';
@@ -44,6 +45,19 @@ function computeTopicAssetHashes() {
   };
 }
 
+// 品牌取值汇总：专题页模板统一从这里取，避免 300+ 页面各写一遍站名。
+const BRAND_STR = {
+  zh: BRAND.name.zh,
+  en: BRAND.name.en,
+  sealZh: BRAND.seal.zh,
+  sealEn: BRAND.seal.en,
+  displayHost: BRAND.displayHost,
+  repoUrl: BRAND.repoUrl,
+  // 页脚/结构化数据里的「站名（英文名）」写法
+  pair: `${BRAND.name.zh} (${BRAND.name.en})`,
+  pairZh: `${BRAND.name.zh} · ${BRAND.name.en}`,
+};
+
 module.exports = {
   ROOT,
   JS_DIR,
@@ -52,6 +66,8 @@ module.exports = {
   DATA_TOPICS_DIR,
   SOURCES_DIR,
   BASE_URL,
+  BRAND,
+  BRAND_STR,
   LASTMOD,
   PERSON_MONOG_MIN_EVENTS,
   isStandalonePersonMonograph,

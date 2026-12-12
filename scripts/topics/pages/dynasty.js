@@ -1,6 +1,6 @@
 'use strict';
 
-const { BASE_URL, LASTMOD } = require('../config');
+const { BASE_URL, LASTMOD, BRAND_STR } = require('../config');
 const {
   escHtml,
   fmtYearZh,
@@ -87,7 +87,7 @@ function buildDynastyPage({
   const canonicalUrl = `${BASE_URL}/topics/${d.key}.html`;
   const mapQuery = `?year=${focusY}`;
 
-  const pageTitle = `${d.title}历史地图（${spanZh} · ${titleEn}）· 疆域演变与编年大事 | 江山时序`;
+  const pageTitle = `${d.title}历史地图（${spanZh} · ${titleEn}）· 疆域演变与编年大事 | ${BRAND_STR.zh}`;
   const spanFullZh =
     d.key === 'prc'
       ? `${fmtYearZh(d.fromYear)}至今`
@@ -425,19 +425,19 @@ ${settlementRowsHtml}
         inLanguage: ['zh-CN', 'en'],
         author: {
           '@type': 'Organization',
-          name: '江山时序 (Jiangshan Historical Atlas)',
+          name: BRAND_STR.pair,
           url: `${BASE_URL}/`,
         },
         isPartOf: {
           '@type': 'WebSite',
-          name: '江山时序 · 中国历史地图',
+          name: `${BRAND_STR.zh} · 中国历史地图`,
           url: `${BASE_URL}/`,
         },
       },
       {
         '@type': 'BreadcrumbList',
         itemListElement: [
-          { '@type': 'ListItem', position: 1, name: '江山时序首页', item: `${BASE_URL}/` },
+          { '@type': 'ListItem', position: 1, name: `${BRAND_STR.zh}首页`, item: `${BASE_URL}/` },
           { '@type': 'ListItem', position: 2, name: '专题图志总览', item: `${BASE_URL}/topics/index.html` },
           { '@type': 'ListItem', position: 3, name: `${d.title}历史地图（${spanZh}）`, item: canonicalUrl },
         ],
@@ -453,7 +453,7 @@ ${settlementRowsHtml}
     `${d.title}都城${d.seat}`,
     `${titleEn} historical map`,
     '中国历史地图时间轴',
-    '江山时序',
+    BRAND_STR.zh,
   ];
 
   const html = `${renderSharedHead({
@@ -471,7 +471,7 @@ ${renderTopHeader({ lang, mapBase })}
 ${renderTocSidebar(tocItems, tocFooterLinks)}
     <main class="main-col">
       <nav class="breadcrumb" aria-label="面包屑导航">
-        <a href="${escHtml(buildMapHref('', { lang, base: mapBase }))}">江山时序首页</a> &rsaquo;
+        <a href="${escHtml(buildMapHref('', { lang, base: mapBase }))}">${BRAND_STR.zh}首页</a> &rsaquo;
         <a href="index.html">专题图志总览</a> &rsaquo;
         <span>${escHtml(d.title)}（${escHtml(spanZh)}）</span>
       </nav>

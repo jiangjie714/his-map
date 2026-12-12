@@ -1,5 +1,5 @@
 /**
- * Jiangshan Historical Atlas — Runtime Simplified <-> Traditional Chinese Converter (zh-Hant)
+ * Chronicles of the Land — Runtime Simplified <-> Traditional Chinese Converter (zh-Hant)
  * Zero-bloat runtime conversion with OpenCC character table + corpus-audited historical proper-noun phrases.
  */
 (function (root) {

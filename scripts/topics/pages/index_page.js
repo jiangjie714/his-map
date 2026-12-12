@@ -1,6 +1,6 @@
 'use strict';
 
-const { BASE_URL } = require('../config');
+const { BASE_URL, BRAND_STR } = require('../config');
 const { escHtml } = require('../runtime');
 const {
   renderSharedHead,
@@ -48,9 +48,9 @@ function buildTopicsIndexPage({
   mapBase = '../',
 }) {
   const canonicalUrl = `${BASE_URL}/topics/index.html`;
-  const pageTitle = '江山时序 · 中国历史地图专题图志总览（18朝代疆域 · 重大事件始末沙盘 · 人物行迹 · 古诗词路线）';
+  const pageTitle = `${BRAND_STR.zh} · 中国历史地图专题图志总览（18朝代疆域 · 重大事件始末沙盘 · 人物行迹 · 古诗词路线）`;
   const pageDesc =
-    '江山时序（Jiangshan Historical Atlas）静态历史地理百科与专题图志总览：涵盖战国至现代18个时期版图政区，秦灭六国、楚汉之争、安史之乱、靖康之变、红军长征5大双阵营始末沙盘，张骞、诸葛亮、玄奘、李白、苏轼、王阳明人物行迹，以及古诗词路线与长平、赤壁、淝水大战地图。';
+    `${BRAND_STR.zh}（${BRAND_STR.en}）静态历史地理百科与专题图志总览：涵盖战国至现代18个时期版图政区，秦灭六国、楚汉之争、安史之乱、靖康之变、红军长征5大双阵营始末沙盘，张骞、诸葛亮、玄奘、李白、苏轼、王阳明人物行迹，以及古诗词路线与长平、赤壁、淝水大战地图。`;
 
   const storiesGridHtml = renderCuratedCardGrid(storyMeta);
   const featuredGridHtml = renderCuratedCardGrid(featuredMeta, { accentClass: 'is-teal' });
@@ -84,7 +84,7 @@ function buildTopicsIndexPage({
     inLanguage: ['zh-CN', 'en'],
     isPartOf: {
       '@type': 'WebSite',
-      name: '江山时序 · 中国历史地图',
+      name: `${BRAND_STR.zh} · 中国历史地图`,
       url: `${BASE_URL}/`,
     },
   };
@@ -99,7 +99,7 @@ function buildTopicsIndexPage({
       '古诗词地理路线图',
       '古今地名对照表',
       '点人溯事生平行迹',
-      '江山时序',
+      BRAND_STR.zh,
     ],
     canonicalUrl,
     jsonLdObj: jsonLd,
@@ -113,7 +113,7 @@ ${renderTocSidebar(tocItems)}
     <main class="main-col">
       <article class="hero-card">
         <h1>中国历代疆域、事件沙盘、人物行迹与古诗词图志</h1>
-        <p>汇集「江山时序」全部静态历史地理专题，提供古今地名对照、帝王年号编年与交互式古舆图实时预览，部分史事附史料出处。</p>
+        <p>汇集「${BRAND_STR.zh}」全部静态历史地理专题，提供古今地名对照、帝王年号编年与交互式古舆图实时预览，部分史事附史料出处。</p>
       </article>
 
       <section id="sec-stories" class="section-card">

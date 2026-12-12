@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /**
- * Polity Border Topology Audit for Jiangshan Atlas (江山时序)
+ * Polity Border Topology Audit for Chronicles of the Land (山河志)
  * Zero external dependencies. Counts, per snapshot, the places where two core polities
  * (role main, rival or protectorate) fail to share a border cleanly. Each vertex and each edge
  * midpoint of one polity is a sample point:

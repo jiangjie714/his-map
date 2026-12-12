@@ -1,5 +1,5 @@
 /**
- * Anonymous button & feature usage counter for Jiangshan Atlas (江山时序).
+ * Anonymous button & feature usage counter for Chronicles of the Land (山河志).
  *
  * Counts clicks on named controls and how often a few features are opened, keeps the
  * tallies in memory and sends one small beacon when the page is hidden. Nothing
@@ -7,14 +7,20 @@
  * Traffic source is reduced to a fixed bucket (or a slug from utm_source); the raw
  * referrer URL is never read out or sent.
  *
- * Disabled outside deanchen.me and when Do Not Track / Global Privacy Control is on.
+ * Disabled outside the site's own hosts and when Do Not Track / Global Privacy Control is on.
  * The receiving end is workers/stats (Cloudflare Worker + Workers Analytics Engine).
  */
 (function () {
   'use strict';
 
-  const ENDPOINT = 'https://stats.deanchen.me/e';
-  const HOSTS = ['deanchen.me', 'www.deanchen.me'];
+  // Hostnames and ingestion endpoint follow brand.config.js where available so a rebrand
+  // or domain move does not silently disable analytics.
+  const CFG = (typeof window !== 'undefined' && window.BRAND) || null;
+  const SITE_HOST = CFG ? String(CFG.displayHost || '').split('/')[0] : 'map.c2b3.cc.cd';
+  const ENDPOINT =
+    (CFG && CFG.statsEndpoint) || (SITE_HOST && SITE_HOST !== 'localhost' ? `https://stats.${SITE_HOST}/e` : '');
+  const HOSTS = [SITE_HOST, `www.${SITE_HOST}`].filter(Boolean);
+  const ENABLED_HOST = Boolean(ENDPOINT);
   const FLUSH_INTERVAL_MS = 600000;
   const MAX_EVENTS_PER_BEACON = 60;
   const NAME_RE = /^[a-z0-9_.:-]{1,48}$/i;
@@ -35,7 +41,7 @@
     [/(^|\.)xiaohongshu\.com$/, 'xhs'],
     [/(^|\.)douyin\.com$/, 'douyin'],
     [/(^|\.)bilibili\.com$/, 'bilibili'],
-    [/(^|\.)deanchen\.me$/, 'internal'],
+    [new RegExp('(^|\\.)' + SITE_HOST.replace(/\./g, '\\.') + '$'), 'internal'],
   ];
   const CLICK_SELECTOR =
     'button, a[id], input[id], [role="button"], [data-track], #milestone-list li, #genealogy-timeline li';
@@ -201,6 +207,7 @@
   }
 
   function main() {
+    if (!ENABLED_HOST) return;
     if (HOSTS.indexOf(location.hostname) < 0) return;
     if (navigator.doNotTrack === '1' || navigator.globalPrivacyControl === true) return;
     if (typeof navigator.sendBeacon !== 'function') return;

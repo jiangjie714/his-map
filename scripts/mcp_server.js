@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /**
- * Zero-Dependency Model Context Protocol (MCP) Server for Jiangshan Historical Atlas (江山时序)
+ * Zero-Dependency Model Context Protocol (MCP) Server for Chronicles of the Land (山河志)
  *
  * Speaks standard MCP JSON-RPC 2.0 over stdio.
  * Exposes 3 tools for Claude Desktop, Cursor, Windsurf, Gemini CLI, and MCP clients:
@@ -19,6 +19,11 @@ const { loadJourneySources } = require('./journey_sources');
 
 const ROOT = path.resolve(__dirname, '..');
 const JS_DIR = path.join(ROOT, 'js');
+const BRAND = require(path.join(ROOT, 'brand.config.js'));
+
+// 沙箱 location 必须与真实站点一致，否则 MCP 返回的深链会指向上游域名。
+const SITE_ORIGIN = new URL(BRAND.baseUrl).origin;
+const SITE_PATHNAME = `${new URL(BRAND.baseUrl).pathname.replace(/\/+$/, '')}/`;
 
 function createMcpRuntime() {
   const sandbox = {
@@ -33,8 +38,8 @@ function createMcpRuntime() {
     localStorage: { getItem: () => null, setItem: () => {} },
     history: { replaceState: () => {} },
     location: {
-      origin: 'https://deanchen.me',
-      pathname: '/jiangshan-map/',
+      origin: SITE_ORIGIN,
+      pathname: SITE_PATHNAME,
       search: '',
       hash: '',
     },
@@ -98,7 +103,7 @@ const MCP_TOOLS = [
   {
     name: 'inspect_place',
     description:
-      'Query the historical and administrative context of a Chinese city, poem landmark, strategic pass, battlefield, or multi-stop route on the Jiangshan Historical Atlas (403 BCE – 2026 CE). Returns the reigning monarch/era, controlling regime (polity), macro-region (dao/lu/province), prefecture (jun/zhou/fu), modern province/city, 2,400-year city/pass lore, and a shareable deep-link URL.',
+      'Query the historical and administrative context of a Chinese city, poem landmark, strategic pass, battlefield, or multi-stop route on the Chronicles of the Land atlas (403 BCE – 2026 CE). Returns the reigning monarch/era, controlling regime (polity), macro-region (dao/lu/province), prefecture (jun/zhou/fu), modern province/city, 2,400-year city/pass lore, and a shareable deep-link URL.',
     inputSchema: {
       type: 'object',
       properties: {
@@ -153,7 +158,7 @@ const MCP_TOOLS = [
   {
     name: 'search_atlas',
     description:
-      'Search the Jiangshan Historical Atlas across 1,700+ ancient cities, 200+ poetic/battlefield gazetteer sites, 890+ landmark events, 20 strategic mountain passes, 190+ historical figures, 8 event storylines, 2 relics, 120+ regional polities, 350+ imperial eras, and 570+ chronological milestones.',
+      'Search the Chronicles of the Land atlas across 1,700+ ancient cities, 200+ poetic/battlefield gazetteer sites, 890+ landmark events, 20 strategic mountain passes, 190+ historical figures, 8 event storylines, 2 relics, 120+ regional polities, 350+ imperial eras, and 570+ chronological milestones.',
     inputSchema: {
       type: 'object',
       properties: {
@@ -280,7 +285,7 @@ function handleJsonRpcRequest(runtime, msg) {
             tools: {},
           },
           serverInfo: {
-            name: 'jiangshan-atlas-mcp',
+            name: 'shanhe-atlas-mcp',
             version: '1.6.0',
           },
         },

@@ -1844,6 +1844,11 @@
     _registerWebMcpTools() {
       if (typeof navigator === 'undefined' || !navigator.modelContext) return [];
       const mc = navigator.modelContext;
+      // 品牌名从 brand.config.js 读取，供 MCP 工具描述复用
+      const brandName =
+        (typeof this._brandName === 'function' ? this._brandName() : '') ||
+        (typeof window !== 'undefined' && window.BRAND && window.BRAND.name.en) ||
+        'Chronicles of the Land';
       const applyOptionalLang = (lang) => {
         if (!lang) return;
         const norm = String(lang).toLowerCase();
@@ -1859,7 +1864,7 @@
         {
           name: 'jiangshan_locate',
           description:
-            'Locate a historical Chinese place, poem site, battle, or multi-stop route on the Jiangshan Historical Atlas (403 BCE – 2026 CE), move the map camera, open the 2,400-year administrative genealogy card, and return structured historical context.',
+            `Locate a historical Chinese place, poem site, battle, or multi-stop route on the ${brandName} atlas (403 BCE – 2026 CE), move the map camera, open the 2,400-year administrative genealogy card, and return structured historical context.`,
           inputSchema: {
             type: 'object',
             properties: {

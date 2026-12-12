@@ -4,7 +4,11 @@ const fs = require('fs');
 const path = require('path');
 const vm = require('vm');
 const { CONTROLLER_SCRIPTS } = require('../sync_version');
-const { JS_DIR, DATA_TOPICS_DIR, SOURCES_DIR } = require('./config');
+const { JS_DIR, DATA_TOPICS_DIR, SOURCES_DIR, BASE_URL } = require('./config');
+
+// 沙箱里的 location 需要与真实部署地址一致，否则站点自行拼接的绝对链接会指向上游域名。
+const SITE_ORIGIN = new URL(BASE_URL).origin;
+const SITE_PATHNAME = `${new URL(BASE_URL).pathname.replace(/\/+$/, '')}/`;
 
 function escHtml(str) {
   return String(str || '')
@@ -152,8 +156,8 @@ function loadAtlasRuntime() {
     clearTimeout,
     location: {
       search: '',
-      origin: 'https://deanchen.me',
-      pathname: '/jiangshan-map/',
+      origin: SITE_ORIGIN,
+      pathname: SITE_PATHNAME,
     },
   };
   sandbox.window.location = sandbox.location;

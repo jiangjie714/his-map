@@ -57,6 +57,12 @@ jobs:
       - name: Check responsive UI layout geometry and non-overlap
         run: node scripts/audit_layout.js --check
 
+      - name: Verify brand strings match brand.config.js
+        run: node scripts/sync_brand.js --check
+
+      - name: Verify poster QR code still encodes the configured URL
+        run: node scripts/gen_qr_matrix.js --check
+
       - name: Assemble and verify the MCP npm package payload
         run: |
           node packages/mcp/scripts/sync_payload.js

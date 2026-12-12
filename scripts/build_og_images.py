@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Generate per-topic social preview cards (1200x630 JPEG) for Jiangshan Atlas.
+"""Generate per-topic social preview cards (1200x630 JPEG) for Chronicles of the Land.
 
 Social crawlers (WeChat / X / Zhihu / Google) do not execute JavaScript, so each
 static topic monograph needs its own pre-rendered og:image. The cards reuse the
@@ -27,7 +27,7 @@ BASE_IMAGE = ROOT / "assets" / "og_preview.png"
 W, H = 1200, 630
 # Host printed on the cards; override via env when deploying under a new domain.
 OG_URL_HOST = (
-    os.environ.get("JIANGSHAN_BASE_URL", "https://deanchen.me/jiangshan-map")
+    os.environ.get("JIANGSHAN_BASE_URL", "https://map.c2b3.cc.cd")
     .rstrip("/")
     .removeprefix("https://")
     .removeprefix("http://")
@@ -35,8 +35,35 @@ OG_URL_HOST = (
 PARCHMENT = (243, 238, 228, 255)
 INK = (45, 38, 28, 255)
 MUTED = (105, 93, 74, 255)
-SEAL = (158, 46, 38, 255)
+SEAL = (181, 69, 47, 255)
 BORDER = (176, 158, 122, 255)
+
+
+def load_brand() -> dict:
+    """读取 brand.config.js（UMD，Node 可 require），让卡片文字跟随换名。
+
+    用 node 子进程求值可避免在 Python 里重复维护一份站名。
+    """
+    js = (
+        "const b=require(" + json.dumps(str(ROOT / "brand.config.js")) + ");"
+        "process.stdout.write(JSON.stringify({"
+        "zh:b.name.zh,en:b.name.en,sealZh:b.seal.zh,sealEn:b.seal.en,brand:b}));"
+    )
+    try:
+        out = subprocess.run(
+            ["node", "-e", js], capture_output=True, text=True, check=True, timeout=20
+        )
+        return json.loads(out.stdout)
+    except Exception as exc:  # noqa: BLE001 - 构建期降级，不应中断出图
+        print(f"  ! 读取 brand.config.js 失败，沿用默认站名: {exc}")
+        return {"zh": "山河志", "en": "Chronicles of the Land", "sealZh": "山河志", "sealEn": "山河"}
+
+
+BRAND = load_brand()
+# 卡片眉题：中文站名 + 英文站名大写
+KICKER = f"{BRAND['zh']}  ·  {BRAND['en'].upper()}"
+# 右下角印章取站名首字（圆形印章单字最清晰）
+SEAL_CHAR_W = BRAND["sealZh"][:1]
 
 FONT_CANDIDATES = [
     "/System/Library/Fonts/Hiragino Sans GB.ttc",
@@ -147,7 +174,7 @@ def render_card(entry: dict, watermark, pil) -> Image.Image:
     d.rectangle([18, 18, W - 18, H - 18], outline=BORDER, width=2)
     d.rectangle([18, 18, 28, H - 18], fill=SEAL)
 
-    d.text((64, 52), "江山时序  ·  JIANG SHAN ATLAS", font=f_kicker, fill=SEAL)
+    d.text((64, 52), KICKER, font=f_kicker, fill=SEAL)
     d.text((64, 96), category_of(slug), font=f_cat, fill=MUTED)
 
     ty = 152
@@ -171,7 +198,7 @@ def render_card(entry: dict, watermark, pil) -> Image.Image:
     seal_r = 40
     sx, sy = W - 92, H - 76
     d.ellipse([sx - seal_r, sy - seal_r, sx + seal_r, sy + seal_r], fill=SEAL)
-    d.text((sx - 14, sy - 24), "史", font=load_font(38), fill=PARCHMENT)
+    d.text((sx - 14, sy - 24), SEAL_CHAR_W, font=load_font(38), fill=PARCHMENT)
     return img.convert("RGB")
 
 

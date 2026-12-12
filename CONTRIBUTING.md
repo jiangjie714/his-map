@@ -1,10 +1,10 @@
-# Contributing to Chronicles of the Realm (江山时序)
+# Contributing to Chronicles of the Land (山河志)
 
 <p align="left">
   <strong>English</strong> · <a href="CONTRIBUTING_ZH.md">简体中文 (Chinese)</a>
 </p>
 
-Thank you for your interest in **Chronicles of the Realm (`jiangshan-map`)**! This project aims to build a zero-dependency, historically rigorous interactive atlas of Chinese dynastic territories, administrative divisions, ancient cities, and historical journeys crafted in the aesthetic of traditional Chinese parchment cartography.
+Thank you for your interest in **Chronicles of the Land (`jiangshan-map`)**! This project aims to build a zero-dependency, historically rigorous interactive atlas of Chinese dynastic territories, administrative divisions, ancient cities, and historical journeys crafted in the aesthetic of traditional Chinese parchment cartography.
 
 We welcome contributions of all kinds, including:
 - **Historical & Geographic Corrections**: Fixing ancient place coordinates, refining prefecture/circuit evolution notes (`remark`), or adjusting dynastic phase transition years;
@@ -38,7 +38,7 @@ We welcome contributions of all kinds, including:
 │   ├── atlas_snapshots.js   # Generated from data/atlas/: topology-deduplicated & VLQ delta-encoded polity/prefecture polygons (lazy-loaded on demand)
 │   ├── china_geo_data.js    # VLQ delta-encoded modern provincial boundaries for the `Provinces` reference layer, plus the rivers, lakes & paleo-sea masks drawn under them (HYDRO_DATA)
 │   └── i18n_dict.js         # Chinese-English dictionary for historical polities, prefectures, cities, and milestones
-├── workers/stats/           # Cloudflare Worker behind stats.deanchen.me: write-only endpoint storing click counts in Workers Analytics Engine
+├── workers/stats/           # Cloudflare Worker behind the stats endpoint: write-only endpoint storing click counts in Workers Analytics Engine
 ├── skills/
 │   └── jiangshan-atlas/     # Agent Skill (SKILL.md) & zero-dependency CLI screenshot/inspection tool (scripts/jiangshan.py)
 └── scripts/
@@ -60,7 +60,7 @@ We welcome contributions of all kinds, including:
 1. **Clone and Serve Locally**:
    Built with vanilla ES6 and SVG with zero runtime dependencies—simply serve the repository root with any static HTTP server. No npm install is needed to serve the checked-in site:
    ```bash
-   git clone https://github.com/DeanChensj/jiangshan-map.git
+   git clone https://github.com/jiangjie714/his-map.git
    cd jiangshan-map
    python3 -m http.server 8000
    ```

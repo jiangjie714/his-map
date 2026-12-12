@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /**
- * Deterministic Per-Asset Content Hash Synchronizer for Jiangshan Atlas (江山时序)
+ * Deterministic Per-Asset Content Hash Synchronizer for Chronicles of the Land (山河志)
  * Zero external dependencies — computes 8-char SHA-256 digests for all CSS/JS bundles
  * and stamps/verifies index.html cache-busting query strings + lazy-bundle data attributes.
  *
@@ -38,6 +38,7 @@ const SYNC_CONTROLLER_SCRIPTS = [
 
 const STATIC_TAG_ASSETS = [
   'css/style.css',
+  'brand.config.js',
   'js/china_geo_data.js',
   'js/atlas_boot.js',
   'js/map_data.js',
@@ -46,8 +47,11 @@ const STATIC_TAG_ASSETS = [
   ...SYNC_CONTROLLER_SCRIPTS,
 ];
 
-const LAZY_ATTR_ASSETS = [
-  { attr: 'data-v-hant', datasetKey: 'vHant', relPath: 'js/zh_hant.js' },
+// Scripts that must run synchronously (no defer) because later scripts read their globals
+// during their own definition phase.
+const SYNC_BLOCKING_SCRIPTS = new Set(['brand.config.js']);
+
+const LAZY_ATTR_ASSETS = [  { attr: 'data-v-hant', datasetKey: 'vHant', relPath: 'js/zh_hant.js' },
   { attr: 'data-v-snapshots', datasetKey: 'vSnapshots', relPath: 'js/atlas_snapshots.js' },
   { attr: 'data-v-quiz-poster', datasetKey: 'vQuizPoster', relPath: 'js/quiz_poster.js' },
   { attr: 'data-v-share-card', datasetKey: 'vShareCard', relPath: 'js/atlas_share_card.js' },
@@ -216,7 +220,9 @@ function verifyIndexHtmlAssetHashes(rootDir = ROOT, indexHtmlInput = null, appCo
       if (m[2] !== hashes[relPath]) {
         mismatches.push(`${relPath}: index.html has ?v=${m[2]}, expected ?v=${hashes[relPath]}`);
       }
-      if (!/\bdefer\b/i.test(`${m[1]} ${m[3]}`)) {
+      // brand.config.js must execute synchronously: later scripts read window.BRAND at
+      // definition time, so deferring it would leave them with undefined.
+      if (!SYNC_BLOCKING_SCRIPTS.has(relPath) && !/\bdefer\b/i.test(`${m[1]} ${m[3]}`)) {
         mismatches.push(`${relPath}: <script> tag in index.html must include defer`);
       }
     }

@@ -1,6 +1,6 @@
 'use strict';
 
-const { BASE_URL, LASTMOD } = require('../config');
+const { BASE_URL, LASTMOD, BRAND_STR } = require('../config');
 const {
   escHtml,
   fmtYearShortZh,
@@ -59,7 +59,7 @@ function buildJourneyPage({
   const cleanSpanZh = j.spanZh.replace(/[（）()]/g, ' · ').replace(/\s*·\s*$/, '');
   const cleanSpanEn = j.spanEn.replace(/[（）()]/g, ' · ').replace(/\s*·\s*$/, '');
 
-  const pageTitle = `${j.titleZh}路线图（${cleanSpanZh}）· ${stops.length}站古今地名对照与诗词纪事 | 江山时序`;
+  const pageTitle = `${j.titleZh}路线图（${cleanSpanZh}）· ${stops.length}站古今地名对照与诗词纪事 | ${BRAND_STR.zh}`;
   const pageDesc = `${j.titleZh}（${j.titleEn}，${cleanSpanZh}）历史地图时空轨迹，全线共 ${stops.length} 站：${stopsChainZh}。提供逐站帝王年号、古今政区对照、经典史料诗词与交互式路线回放。`;
 
   const personSourceHtml = formatSourceCitationsHtml(`person:${j.key}`, sourcesBundle);
@@ -112,14 +112,14 @@ function buildJourneyPage({
         inLanguage: ['zh-CN', 'en'],
         author: {
           '@type': 'Organization',
-          name: '江山时序 (Jiangshan Historical Atlas)',
+          name: BRAND_STR.pair,
           url: `${BASE_URL}/`,
         },
       },
       {
         '@type': 'BreadcrumbList',
         itemListElement: [
-          { '@type': 'ListItem', position: 1, name: '江山时序首页', item: `${BASE_URL}/` },
+          { '@type': 'ListItem', position: 1, name: `${BRAND_STR.zh}首页`, item: `${BASE_URL}/` },
           { '@type': 'ListItem', position: 2, name: '专题图志总览', item: `${BASE_URL}/topics/index.html` },
           { '@type': 'ListItem', position: 3, name: j.titleZh, item: canonicalUrl },
         ],
@@ -128,13 +128,13 @@ function buildJourneyPage({
   };
 
   const keywords = [
-    `${j.titleZh}`,
+    j.titleZh,
     `${j.shortZh}路线图`,
     `${j.shortZh}古今地名对照`,
     `${j.titleEn} map`,
     ...stops.map((s) => s.ancientZh),
     '点人溯事',
-    '江山时序',
+    BRAND_STR.zh,
   ];
 
   const primaryDyn =
@@ -170,7 +170,7 @@ ${renderTopHeader({ lang, mapBase })}
 ${renderTocSidebar(tocItems)}
     <main class="main-col">
       <nav class="breadcrumb" aria-label="面包屑导航">
-        <a href="${escHtml(buildMapHref('', { lang, base: mapBase }))}">江山时序首页</a> &rsaquo;
+        <a href="${escHtml(buildMapHref('', { lang, base: mapBase }))}">${BRAND_STR.zh}首页</a> &rsaquo;
         <a href="index.html">专题图志总览</a> &rsaquo;
         <span>${escHtml(j.titleZh)}</span>
       </nav>

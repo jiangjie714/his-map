@@ -17,7 +17,7 @@ import urllib.request
 import zlib
 
 PUBLIC_BASE_URL = os.environ.get(
-    "JIANGSHAN_PUBLIC_URL", "https://deanchen.me/jiangshan-map/"
+    "JIANGSHAN_PUBLIC_URL", "https://map.c2b3.cc.cd/"
 )
 PNG_SIGNATURE = b"\x89PNG\r\n\x1a\n"
 MIN_VALID_PNG_BYTES = 65_536
@@ -331,7 +331,11 @@ const sandbox = {
   document: { addEventListener: () => {}, getElementById: () => null, querySelectorAll: () => [] },
   localStorage: { getItem: () => null, setItem: () => {} },
   history: { replaceState: () => {} },
-  location: { origin: "https://deanchen.me", pathname: "/jiangshan-map/", search: "" },
+  location: {
+    origin: process.env.JS_SITE_ORIGIN || "https://map.c2b3.cc.cd",
+    pathname: process.env.JS_SITE_PATH || "/",
+    search: ""
+  },
   navigator: { language: process.env.JS_LANG === "en" ? "en-US" : "zh-CN" },
   performance: { now: () => 0 },
   requestAnimationFrame: () => {},
@@ -390,6 +394,9 @@ process.stdout.write(JSON.stringify(res));
 """
     env = os.environ.copy()
     env["JS_REPO_ROOT"] = repo_root
+    _parts = urllib.parse.urlsplit(PUBLIC_BASE_URL)
+    env["JS_SITE_ORIGIN"] = f"{_parts.scheme}://{_parts.netloc}"
+    env["JS_SITE_PATH"] = _parts.path or "/"
     env["JS_YEAR"] = normalized_years
     env["JS_PLACE"] = normalized_place
     env["JS_PERSON"] = normalize_persons(getattr(args, "person", "") or "")

@@ -1533,9 +1533,25 @@
       walk(targetRoot);
     }
 
+    // Brand strings live in brand.config.js (window.BRAND). Falling back to it here means
+    // every existing call site picks up a rename without touching each one.
+    _brand() {
+      return (typeof window !== 'undefined' && window.BRAND) || null;
+    }
+
+    _brandName() {
+      const b = this._brand();
+      if (!b) return this.locale === 'en' ? 'Chronicles of the Land' : '山河志';
+      return this.locale === 'en' ? b.name.en : b.name.zh;
+    }
+
     uiStr(key, fallback) {
       if (this.locale === 'en' && this.enLocale.strings && this.enLocale.strings[key] !== undefined) {
         return this.enLocale.strings[key];
+      }
+      if (key === 'brand_seal') {
+        const b = this._brand();
+        if (b) return this.locale === 'en' ? b.name.en : b.seal.zh;
       }
       return this._zh(fallback);
     }
@@ -2300,12 +2316,12 @@
       frame.appendChild(shield);
 
       const badge = make('div', 'embed-badge', 'embed-chip');
-      badge.appendChild(make('span', '', 'embed-seal', this.uiStr('brand_seal', '江山时序')));
+      badge.appendChild(make('span', '', 'embed-seal', this.uiStr('brand_seal')));
       badge.appendChild(make('span', '', 'embed-sep'));
       badge.appendChild(make('span', 'embed-badge-title', 'embed-title'));
       frame.appendChild(badge);
 
-      const open = make('a', 'embed-open', 'embed-chip', en ? 'Open in Jiangshan Atlas ↗' : this._zh('在江山时序中打开 ↗'));
+      const open = make('a', 'embed-open', 'embed-chip', en ? `Open in ${this._brandName()} ↗` : this._zh(`在${this._brandName()}中打开 ↗`));
       open.target = '_blank';
       open.rel = 'noopener';
       const refreshHref = () => {
@@ -2363,7 +2379,7 @@
       this._syncDocumentSeoMeta();
       this._syncSeoDirectoryLocale();
 
-      this._id('txt-seal').textContent = this.uiStr('brand_seal', '江山时序');
+      this._id('txt-seal').textContent = this.uiStr('brand_seal');
       const homeLink = this._id('act-home');
       if (homeLink) {
         // Home = a clean URL in the current language; this is the "reset" entry point.
@@ -2453,8 +2469,8 @@
       if (ghBtn) {
         ghBtn.title =
           this.locale === 'en'
-            ? 'Star DeanChensj/jiangshan-map on GitHub'
-            : this._zh('在 GitHub 上为「江山时序」点亮 Star');
+            ? 'Star jiangjie714/his-map on GitHub'
+            : this._zh(`在 GitHub 上为「${this._brandName()}」点亮 Star`);
       }
       const moreBtn = this._id('act-more-menu');
       if (moreBtn) {
@@ -2474,7 +2490,7 @@
       const shareLabel = this._id('lbl-share-view');
       if (shareLabel) shareLabel.textContent = this.uiStr('share_view', '分享');
       if (shareBtn) {
-        const shareTitle = this.uiStr('share_view_title', '分享此刻的江山时序');
+        const shareTitle = this.uiStr('share_view_title', `分享此刻的${this._brandName()}`);
         shareBtn.title = shareTitle;
         if (typeof shareBtn.setAttribute === 'function') {
           shareBtn.setAttribute('aria-label', shareTitle);
@@ -2491,12 +2507,10 @@
             : 'topics/about.html';
       const guideLink = this._id('lnk-more-guide');
       if (guideLink) guideLink.href = aboutHrefBase;
-      setMoreCopy('lbl-more-story', 'Making-Of', '创作手记');
-      setMoreCopy('sub-more-story', 'From textbook maps to Jiangshan (ZH)', '从课本插图到开源历史地图');
       setMoreCopy('lbl-more-contact', 'Feedback', '留言勘误');
-      setMoreCopy('sub-more-contact', 'Guestbook · Report errors', '访客留言 · 纠错与建议反馈');
+      setMoreCopy('sub-more-contact', 'Report via GitHub Issues', '在 GitHub 提交 Issue · 纠错与建议');
       setMoreCopy('lbl-more-github', 'GitHub Repository', 'GitHub 开源仓库');
-      setMoreCopy('sub-more-github', 'DeanChensj/jiangshan-map · ★ Star', 'DeanChensj/jiangshan-map · ★ Star');
+      setMoreCopy('sub-more-github', 'jiangjie714/his-map · ★ Star', 'jiangjie714/his-map · ★ Star');
       if (typeof this._updateFeedbackUi === 'function') this._updateFeedbackUi();
       this._syncAnnotateTriggerUi();
       if (typeof this._updateAnnotateUi === 'function') this._updateAnnotateUi();
@@ -6861,12 +6875,12 @@
     // ---------------- Chronicle Sidebar ----------------
     _syncDocumentSeoMeta() {
       if (typeof document === 'undefined') return;
-      const baseSiteUrl = 'https://deanchen.me/jiangshan-map/';
+      const baseSiteUrl = 'https://map.c2b3.cc.cd/';
       const isEn = this.locale === 'en';
       const cur = this.dynasties && this.dynasties[this.dynastyIdx];
       let pageTitle = isEn
-        ? this.uiStr('title', 'Jiangshan Atlas · Interactive Historical Atlas of China (403 BCE – Present)')
-        : '江山时序 · 中国历史地图时间轴（战国至现代历代疆域、州郡政区与古今地名沿革）';
+        ? this.uiStr('title', `${this._brandName()} · Interactive Historical Atlas of China (403 BCE – Present)`)
+        : `${this._brandName()} · 中国历史地图时间轴（战国至现代历代疆域、州郡政区与古今地名沿革）`;
       let pageDesc = isEn
         ? 'Explore 2,400+ years of Chinese history from the Warring States (403 BCE) to the present across 18 eras, 200+ multi-stage territory snapshots, 500+ milestones, 700+ city landmarks, 20 strategic passes, and 130+ person chronicles.'
         : '交互式中国历史地图时间轴（公元前403年战国三家分晋至现代）：浏览18个朝代、200+幅多阶段历史疆域与州道政区快照、500+条编年大事、700+处城池地标、20座天下名关与百余位青史人物行迹。';
@@ -6878,10 +6892,10 @@
         const isStory = Boolean(p && p.isStory);
         const paramKey = isStory ? 'event' : 'person';
         pageTitle = isEn
-          ? `${pName} — ${isStory ? 'Event Storyline' : 'Historical Events'} Map · Jiangshan Atlas of China`
-          : `${pName}${isStory ? '历史大事件全脉络' : '生平纪事地图'} · 江山时序中国历史地图`;
+          ? `${pName} — ${isStory ? 'Event Storyline' : 'Historical Events'} Map · ${this._brandName()}`
+          : `${pName}${isStory ? '历史大事件全脉络' : '生平纪事地图'} · ${this._brandName()}中国历史地图`;
         pageDesc = isEn
-          ? `Interactive spatio-temporal chronicle of ${pName} across ${this.activePerson.events.length} historical sites in the Jiangshan Atlas of China.`
+          ? `Interactive spatio-temporal chronicle of ${pName} across ${this.activePerson.events.length} historical sites in ${this._brandName()}.`
           : `${pName}${isStory ? '' : '生平'} ${this.activePerson.events.length} 处历史事件时空落点、历代疆域与古今地名对照。`;
         canonicalUrl = `${baseSiteUrl}?${paramKey}=${encodeURIComponent(p.key)}${isEn ? '&lang=en' : ''}`;
       } else if (cur && this._bootDone) {
@@ -6890,8 +6904,8 @@
         const dSeat = this.dynastySeat(cur);
         const dSum = this.dynastySummary(cur);
         pageTitle = isEn
-          ? `${dName} (${dSpan}) Map · Jiangshan Historical Atlas of China`
-          : `${dName}历史地图（${dSpan}）疆域政区与古今地名 · 江山时序`;
+          ? `${dName} (${dSpan}) Map · ${this._brandName()}`
+          : `${dName}历史地图（${dSpan}）疆域政区与古今地名 · ${this._brandName()}`;
         pageDesc = isEn
           ? `${dName} (${dSpan}) historical territory, administrative divisions & cities. Capital: ${dSeat}. ${dSum}`
           : `${dName}（${dSpan}）历史疆域与州郡政区地图。都城：${dSeat}。${dSum}`;
@@ -6938,7 +6952,7 @@
         'aria-label',
         'Historical Dynasties, Person Chronicles & Strategic Passes Directory'
       );
-      const baseSiteUrl = 'https://deanchen.me/jiangshan-map/';
+      const baseSiteUrl = 'https://map.c2b3.cc.cd/';
       const dynItems = (this.dynasties || [])
         .map((d) => {
           const dName = this.dynastyName(d);
@@ -6981,7 +6995,7 @@
         })
         .join('');
       nav.innerHTML =
-        `<h2>Jiangshan Atlas: Historical Maps of China, Prefectures, Ancient &amp; Modern Place Names, and Major Events (403 BCE – Present)</h2>` +
+        `<h2>${this._brandName()}: Historical Maps of China, Prefectures, Ancient &amp; Modern Place Names, and Major Events (403 BCE – Present)</h2>` +
         `<p>Interactive timeline atlas of Chinese history across 18 major eras—Warring States, Qin, Western Han, Eastern Han, Three Kingdoms, Western Jin, Eastern Jin &amp; Sixteen Kingdoms, Northern &amp; Southern Dynasties, Sui, Tang, Five Dynasties &amp; Ten Kingdoms, Northern Song (Liao &amp; Western Xia), Southern Song (Jin &amp; Mongol), Yuan, Ming, Qing, Republic of China, and People's Republic of China.</p>` +
         `<section><h3>1. Historical Dynasties &amp; Territories Directory</h3><ul>${dynItems}</ul></section>` +
         `<section><h3>2. Person Chronicles &amp; Life Routes</h3><ul>${journeyItems}</ul></section>` +
@@ -11214,10 +11228,10 @@
       if (this.activePerson && this.activePerson.profile) {
         const p = this.activePerson.profile;
         const name = en ? p.en || p.zh : this._zh(p.zh || '');
-        return `${name} · ${year} · ${this.uiStr('brand_seal', '江山时序')}`;
+        return `${name} · ${year} · ${this.uiStr('brand_seal')}`;
       }
       const dyn = d ? this.dynastyBadge(d) : '';
-      return `${dyn ? dyn + ' · ' : ''}${year} · ${this.uiStr('brand_seal', '江山时序')}`;
+      return `${dyn ? dyn + ' · ' : ''}${year} · ${this.uiStr('brand_seal')}`;
     }
 
     // Share the current camera / year / person / place as a deep link. Uses the Web

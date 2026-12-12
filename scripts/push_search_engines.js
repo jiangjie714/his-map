@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /**
- * Post-deploy search engine URL submission for Jiangshan Atlas (江山时序).
+ * Post-deploy search engine URL submission for Chronicles of the Land (山河志).
  * Submits URLs from sitemap.xml to IndexNow (Bing / ChatGPT Search / Yandex)
  * and optionally Baidu Ziyuan API when BAIDU_PUSH_TOKEN is configured.
  *
@@ -13,9 +13,10 @@ const fs = require('fs');
 const path = require('path');
 
 const ROOT = path.resolve(__dirname, '..');
+const BRAND = require(path.join(ROOT, 'brand.config.js'));
 // Derive both the host and base URL from one configurable origin so a domain
-// migration only needs a single environment variable (default unchanged).
-const BASE_URL = (process.env.JIANGSHAN_BASE_URL || 'https://deanchen.me/jiangshan-map').replace(/\/+$/, '');
+// migration only needs a single environment variable (default from brand.config.js).
+const BASE_URL = (process.env.JIANGSHAN_BASE_URL || BRAND.baseUrl).replace(/\/+$/, '');
 const HOST = new URL(BASE_URL).hostname;
 const INDEXNOW_KEY = '8f4c2a91e6b34d70a5c81f29d3e76b04';
 const KEY_LOCATION = `${BASE_URL}/${INDEXNOW_KEY}.txt`;
@@ -31,7 +32,8 @@ function extractSitemapUrls(xmlContent) {
   let m;
   while ((m = locRe.exec(xmlContent)) !== null) {
     const url = m[1].trim();
-    if (!url.startsWith(`${BASE_URL}/`)) continue;
+    // 同时放行站根（BASE_URL 本身，无尾斜杠）与站根下的所有路径
+    if (url !== BASE_URL && !url.startsWith(`${BASE_URL}/`)) continue;
     if (seen.has(url)) continue;
     seen.add(url);
     urls.push(url);
@@ -156,7 +158,7 @@ async function main() {
   const sitemapPath = path.join(ROOT, 'sitemap.xml');
   const urls = extractSitemapUrls(fs.readFileSync(sitemapPath, 'utf8'));
   if (urls.length === 0) {
-    throw new Error('No Jiangshan Atlas URLs found in sitemap.xml');
+    throw new Error('No site URLs found in sitemap.xml');
   }
   console.log(`Loaded ${urls.length} URLs from sitemap.xml`);
 

@@ -1,6 +1,6 @@
 'use strict';
 
-const { BASE_URL, LASTMOD } = require('../config');
+const { BASE_URL, LASTMOD, BRAND_STR } = require('../config');
 const { escHtml } = require('../runtime');
 const {
   renderSharedHead,
@@ -103,7 +103,7 @@ function scenarioQuery(s) {
 
 function iframeCode(query) {
   const src = `${BASE_URL}/?${query}`;
-  return `<iframe src="${src}" width="100%" height="520" frameborder="0" allowfullscreen loading="lazy" title="江山时序交互历史地图"></iframe>`;
+  return `<iframe src="${src}" width="100%" height="520" frameborder="0" allowfullscreen loading="lazy" title="${BRAND_STR.zh}交互历史地图"></iframe>`;
 }
 
 function buildScenarioCards(lang, base) {
@@ -145,9 +145,9 @@ function buildZhContent({ mapBase }) {
   return {
     filename: 'embed.html',
     canonicalUrl: `${BASE_URL}/topics/embed.html`,
-    pageTitle: '江山时序嵌入画廊 · 一键复制交互历史地图 iframe（教学 / 博客 / 课件）',
+    pageTitle: `${BRAND_STR.zh}嵌入画廊 · 一键复制交互历史地图 iframe（教学 / 博客 / 课件）`,
     pageDesc: '把可交互的中国历史地图嵌入博客、Notion、课件与教学网站。提供朝代疆域、人物行迹、诗词路线、战役沙盘等精选场景，一键复制 iframe 代码，无需服务器、无需授权。',
-    keywords: ['历史地图嵌入', 'iframe 代码', '教学资源', '交互地图', 'China history map embed', '江山时序'],
+    keywords: ['历史地图嵌入', 'iframe 代码', '教学资源', '交互地图', 'China history map embed', BRAND_STR.zh],
     tocItems: [
       { id: 'sec-start', label: '一、三步开始嵌入' },
       { id: 'sec-gallery', label: '二、精选嵌入场景' },
@@ -155,14 +155,14 @@ function buildZhContent({ mapBase }) {
       { id: 'sec-notes', label: '四、署名与授权说明' },
     ],
     mainHtml: `      <nav class="breadcrumb" aria-label="面包屑导航">
-        <a href="${escHtml(buildMapHref('', { lang: 'zh', base: mapBase }))}">江山时序首页</a> &rsaquo;
+        <a href="${escHtml(buildMapHref('', { lang: 'zh', base: mapBase }))}">${BRAND_STR.zh}首页</a> &rsaquo;
         <a href="index.html">专题图志总览</a> &rsaquo;
         <span>嵌入画廊</span>
       </nav>
 
       <article class="hero-card">
         <h1>嵌入画廊：把历史地图放进你的页面</h1>
-        <p>江山时序的每一张地图都是一个独立网页。只要在网址后加上 <code class="about-prose-code">?embed=1</code>，就能作为 iframe 嵌进博客、Notion、Moodle、课堂课件或任何支持 iframe 的网站。访客无需安装插件、无需注册，打开即可拖动时间轴、点击地名查看古今政区。</p>
+        <p>${BRAND_STR.zh}的每一张地图都是一个独立网页。只要在网址后加上 <code class="about-prose-code">?embed=1</code>，就能作为 iframe 嵌进博客、Notion、Moodle、课堂课件或任何支持 iframe 的网站。访客无需安装插件、无需注册，打开即可拖动时间轴、点击地名查看古今政区。</p>
         <p>下面每个场景都已配好参数，点「复制代码」粘贴到你的页面即可。所有嵌入均指向官方域名，地图更新会自动同步到你的页面。</p>
       </article>
 
@@ -204,7 +204,7 @@ ${buildParamRows(PARAM_ROWS_ZH)}
 
       <section id="sec-notes" class="section-card">
         <h2>四、署名与授权说明</h2>
-        <p>江山时序采用 GPL-3.0 开源。嵌入使用时，地图角标会自动显示「江山时序」并链接回官网——请保留该角标，不要移除或遮挡。历史疆域与政区为示意性近似，请勿用于精确边界判定。若用于教学或公开出版，建议注明数据来源与官网地址。</p>
+        <p>${BRAND_STR.zh}采用 GPL-3.0 开源。嵌入使用时，地图角标会自动显示「${BRAND_STR.zh}」并链接回官网——请保留该角标，不要移除或遮挡。历史疆域与政区为示意性近似，请勿用于精确边界判定。若用于教学或公开出版，建议注明数据来源与官网地址。</p>
         <p>需要定制尺寸、锁定年份或做课堂互动设计，欢迎通过首页「勘误反馈」联系，也欢迎在 GitHub 上提交场景建议。</p>
       </section>`,
   };
@@ -216,7 +216,7 @@ function buildEnContent({ mapBase }) {
   return {
     filename: 'embed-en.html',
     canonicalUrl: `${BASE_URL}/topics/embed-en.html`,
-    pageTitle: 'Embed Gallery · Copy-Paste Interactive History Maps for Classrooms & Blogs | Jiangshan Atlas',
+    pageTitle: `Embed Gallery · Copy-Paste Interactive History Maps for Classrooms & Blogs | ${BRAND_STR.en}`,
     pageDesc: 'Embed an interactive map of Chinese history into your blog, Notion, slides, or course site. Curated dynasty, battle, poem-route and event scenarios with one-click iframe copy — no server, no permission needed.',
     keywords: ['history map embed', 'iframe code', 'teaching resources', 'interactive map', 'China historical atlas'],
     tocItems: [
@@ -226,14 +226,14 @@ function buildEnContent({ mapBase }) {
       { id: 'sec-notes', label: '4. Attribution & license' },
     ],
     mainHtml: `      <nav class="breadcrumb" aria-label="Breadcrumb">
-        <a href="../?lang=en">Jiangshan Atlas home</a> &rsaquo;
+        <a href="../?lang=en">${BRAND_STR.en} home</a> &rsaquo;
         <a href="index.html">Monographs</a> &rsaquo;
         <span>Embed Gallery</span>
       </nav>
 
       <article class="hero-card">
         <h1>Embed Gallery: put a history map on your page</h1>
-        <p>Every map in Jiangshan Atlas is a standalone page. Add <code class="about-prose-code">?embed=1</code> to its URL and drop it into a blog, Notion, Moodle, slide deck, or any iframe-capable site. Visitors need no plugin and no account — just scrub the timeline and click places to see ancient and modern administrative names.</p>
+        <p>Every map in ${BRAND_STR.en} is a standalone page. Add <code class="about-prose-code">?embed=1</code> to its URL and drop it into a blog, Notion, Moodle, slide deck, or any iframe-capable site. Visitors need no plugin and no account — just scrub the timeline and click places to see ancient and modern administrative names.</p>
         <p>Each scenario below comes with working parameters. Hit “Copy code” and paste it into your page. Embeds point at the official domain, so map updates reach your page automatically.</p>
       </article>
 
@@ -275,7 +275,7 @@ ${buildParamRows(PARAM_ROWS_EN)}
 
       <section id="sec-notes" class="section-card">
         <h2>4. Attribution &amp; license</h2>
-        <p>Jiangshan Atlas is open source under GPL-3.0. The map badge shows “江山时序” and links back to the official site — please keep it visible. Historical borders are schematic approximations and must not be used for precise boundary decisions. If you publish for teaching or print, please credit the source and the official site.</p>
+        <p>${BRAND_STR.pairZh} is open source under GPL-3.0. The map badge shows “${BRAND_STR.zh}” and links back to the official site — please keep it visible. Historical borders are schematic approximations and must not be used for precise boundary decisions. If you publish for teaching or print, please credit the source and the official site.</p>
         <p>For custom sizes, locked years, or classroom interaction design, reach out via the feedback link on the home page, or open an issue on GitHub with your scenario idea.</p>
       </section>`,
   };
@@ -301,14 +301,14 @@ function buildEmbedGalleryPage({ dynasties, assetHashes, lang = 'zh', mapBase = 
         dateModified: LASTMOD,
         isPartOf: {
           '@type': 'WebSite',
-          name: '江山时序 · Jiangshan Historical Atlas',
+          name: BRAND_STR.pairZh,
           url: `${BASE_URL}/`,
         },
       },
       {
         '@type': 'BreadcrumbList',
         itemListElement: [
-          { '@type': 'ListItem', position: 1, name: lang === 'en' ? 'Jiangshan Atlas' : '江山时序首页', item: `${BASE_URL}/` },
+          { '@type': 'ListItem', position: 1, name: lang === 'en' ? `${BRAND_STR.en}` : `${BRAND_STR.zh}首页`, item: `${BASE_URL}/` },
           { '@type': 'ListItem', position: 2, name: lang === 'en' ? 'Monographs' : '专题图志总览', item: `${BASE_URL}/topics/index.html` },
           { '@type': 'ListItem', position: 3, name: lang === 'en' ? 'Embed Gallery' : '嵌入画廊', item: content.canonicalUrl },
         ],

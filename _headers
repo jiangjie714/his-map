@@ -37,7 +37,7 @@ https://:version.:project.pages.dev/*
 # ---------------------------------------------------------------------------
 /index.html
   Cache-Control: public, max-age=0, must-revalidate
-  Link: <https://deanchen.me/jiangshan-map/>; rel=canonical
+  Link: <https://map.c2b3.cc.cd/>; rel=canonical
 
 /topics/*
   Cache-Control: public, max-age=0, must-revalidate
