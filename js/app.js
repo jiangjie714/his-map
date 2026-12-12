@@ -11475,7 +11475,7 @@
       const root = document.documentElement;
       const KEY = 'jiangshan-theme';
       const readTheme = () => {
-        try { return localStorage.getItem(KEY) || 'light'; } catch (_) { return 'light'; }
+        try { return localStorage.getItem(KEY) || 'dark'; } catch (_) { return 'dark'; }
       };
       const writeTheme = (t) => {
         try { localStorage.setItem(KEY, t); } catch (_) {}

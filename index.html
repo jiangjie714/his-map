@@ -324,10 +324,10 @@
   </script>
   <title>山河志 · 中国历史地图时间轴（战国至现代历代疆域、州郡政区与古今地名沿革）</title>
   <script>
-    // 防闪白：在样式加载前依据持久化偏好预置主题类（明亮/竹影/暗黑）
+    // 防闪白：在样式加载前预置主题类。默认暗黑夜墨；仅显式选过明亮/竹影时按所选应用。
     (function () {
       try {
-        var t = localStorage.getItem('jiangshan-theme');
+        var t = localStorage.getItem('jiangshan-theme') || 'dark';
         if (t === 'bamboo') document.documentElement.classList.add('theme-bamboo');
         else if (t === 'dark') document.documentElement.classList.add('theme-dark');
       } catch (e) {}
@@ -341,7 +341,7 @@
   <script defer src="js/map_data.js?v=4a1ce168"></script>
   <script defer src="js/lore_core.js?v=04e4e758"></script>
   <script defer id="atlas-app-script"
-    src="js/app.js?v=6fc8c2d2"
+    src="js/app.js?v=a400f23d"
     data-v-hant="340062f4"
     data-v-snapshots="c72d03a8"
     data-v-quiz-poster="3e1de32c"
