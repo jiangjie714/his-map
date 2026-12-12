@@ -124,12 +124,28 @@
       ],
 
       slots: {
-        // 天内通栏：整页顶部，横幅
-        // 注意：joinAdsterra 的 Display Banner 是不响应式的固定尺寸，官方只有
-        // 160x300 / 160x600 / 300x250 / 320x50 / 728x90 / 468x60 六种。
-        // 320px 手机放 728x90 会横向溢出 —— 用它的移动端规则单独出一份 320x50。
-        headline: { enabled: true, format: 'banner', html: '' },
-        // 侧栏方牌：编年栏内，重大事件列表之后（296x236 → 用 300x250 原生横幅）
+        /* 天内通栏：整页顶部。
+         * 用 Adsterra Native Banner（广告位 NativeBanner_1 / ID 32826222），
+         * 是它家唯一响应式的格式，4:1 布局 + 系统字体大小/颜色继承（Inherit）。
+         *
+         * ⚠️ 一个 Native Banner 只能在页面里出现一次：官方帮助中心写明
+         *    "在同一页中多次使用相同的代码片段可能会导致代码冲突"，
+         *    且 Adsterra 后台限制「同一站点每种格式只能建一个」，
+         *    额外代码须由客服开通（官方说法最多追加 2 个）。
+         *    所以下面的 rail 保持空态，等拿到第二个代码再填。
+         *
+         * ⚠️ data-cfasync="false" 是 Adsterra 官方要求，缺了 Cloudflare
+         *    RocketLoader 会改写脚本，导致曝光不计。consent.inject 会自动补，
+         *    这里照抄官方代码以备人工核对。
+         */
+        headline: {
+          enabled: true,
+          format: 'native',
+          html:
+            '<script async fetchpriority="high" data-cfasync="false" src="https://bauval.org/21/7a35aeb6d5a8f88ddc18716ec3076950"><\/script>' +
+            '<div id="container-7a35aeb6d5a8f88ddc18716ec3076950"></div>',
+        },
+        // 侧栏方牌：编年栏内，重大事件列表之后。暂时无第二份代码 → 保持空态占位
         rail: { enabled: true, format: 'rail', html: '' },
         // 地脚书耳：时间轴右端窄竖条，76px 宽，联盟无对应尺寸，建议只放站内推广
         ear: { enabled: false, format: 'ear', html: '' },

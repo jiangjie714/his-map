@@ -150,6 +150,7 @@
     var title = '待刊';
     var sub = '刊位预留';
     if (format === 'banner') sub = '天内通栏 · 预留刊位';
+    else if (format === 'native') sub = '天内通栏 · 预留刊位';
     else if (format === 'rail') sub = '侧栏方牌 · 预留刊位';
     else if (format === 'ear') sub = '书耳 · 预留';
     else if (format === 'sheet') sub = '页内刊记 · 预留';

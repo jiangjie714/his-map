@@ -133,7 +133,25 @@
   --ad-border: rgba(36, 29, 23, 0.18);
   --ad-tone: rgba(36, 29, 23, 0.62);
   --ad-surface: rgba(249, 246, 238, 0.55);
-  --ad-banner-h: 62px; /* 天内通栏：地图是本页主角，通栏只许占 62px */
+  --ad-banner-h: 62px; /* 天内通栏（旧固定尺寸形制，保留以兼容） */
+  /* 天内通栏 · 原生横幅：Adsterra Native Banner 是 4:1 响应式，高度随宽度走。
+   *
+   * ⚠️ 这是一个刻意的妥协，改动前请读完整段。
+   * 站点的 #atlas-shell 是 100dvh 的网格，广告撑多少、地图就让多少。
+   * 4:1 在 1440px 宽下应为 360px，等于占掉 900px 高屏的 40% —— 地图会没地方放。
+   * 所以宽屏封顶 180px，代价是 Adsterra 的 4 张原生卡只露出上部，图注被裁。
+   * 图注是原生广告点击率的关键，被裁等于 CPM 打折。
+   * 这是"地图优先"的选择，不是实现缺陷。
+   *
+   * 换算：
+   *   320px → 96px（下限，比例 3.3:1）
+   *   390px → 98px（4:1，手机端完整）
+   *   720px → 180px（4:1 临界点，此处内容仍完整）
+   *   ≥720px → 180px（封顶，比例逐渐变扁）
+   *
+   * 若将来更看重广告收益：把 180px 调到 240–300px，
+   * 或把本刊位改成 rail 侧栏（rail 不影响地图高度）。 */
+  --ad-native-h: clamp(96px, 25vw, 180px);
   --ad-rail-h: 236px; /* 侧栏方牌 */
   --ad-ear-w: 76px; /* 地脚书耳 */
   --ad-sheet-h: 104px; /* 浮层刊记 */
@@ -249,7 +267,8 @@ h2 {
   grid-area: head;
 }
 
-#atlas-shell > .ad-slot--banner {
+#atlas-shell > .ad-slot--banner,
+#atlas-shell > .ad-slot--native {
   grid-area: adhead;
 }
 
@@ -8871,9 +8890,75 @@ html.has-mirror-banner #atlas-shell {
 }
 
 /* 通栏里 strong 与说明并排，不换行 */
-.ad-slot--banner .ad-slot-hint strong {
+.ad-slot--banner .ad-slot-hint strong,
+.ad-slot--native .ad-slot-hint strong {
   display: inline;
   font-size: 12px;
+}
+
+/* ---------- 形制 × 天内通栏 · 原生横幅 ----------
+ * Adsterra Native Banner（4:1 响应式）。与 --banner 的区别：
+ *   --banner：固定尺寸 Display Banner，高度写死 62px
+ *   --native：响应式原生横幅，高度随视口宽度走（clamp 84–216px）
+ * 两者共享同一套"贴边横条"的边框处理：左右和上方不出框，只留底边一道线，
+ * 这样它读起来是"书页顶部的界栏"，而不是一张贴上去的卡片。
+ */
+.ad-slot--native {
+  --ad-h: var(--ad-native-h);
+  margin: 0;
+  border-left: none;
+  border-right: none;
+  border-top: none;
+  border-bottom: 1px solid var(--ad-border);
+  box-shadow: none;
+}
+
+.ad-slot--native::before {
+  inset: 3px 3px 3px 3px;
+}
+
+/* 原生横幅内部是 Adsterra 自己的网格，别让它被我们的 flex 居中规则压扁 */
+.ad-slot--native.has-content .ad-slot-body {
+  display: block;
+  padding: 2px 4px;
+  overflow: hidden;
+}
+
+/* 空态：原生横幅的高度是 clamp 出来的，牌记装饰跟着变高。
+ * 三条处理让 180px 的空白读作"版心留白"而不是"漏版"：
+ *  1) 上下各一道淡界格，把它切成"一栏批注区"，有明确的边界感；
+ *  2) 斜纹加密一档（原本只对 .ad-slot--empty 生效，这里叠一层）；
+ *  3) 竖界格拉长到 44px，在 180px 高度里不至于像两根断掉的短线。 */
+.ad-slot--native.ad-slot--empty .ad-slot-body {
+  /* 上下双界格：用两条 1px 的渐变线，两端淡出，像书页的界栏 */
+  background-image:
+    repeating-linear-gradient(135deg, rgba(36, 29, 23, 0.018) 0 1px, transparent 1px 7px),
+    linear-gradient(to right, transparent, var(--hairline) 18%, var(--hairline) 82%, transparent),
+    linear-gradient(to right, transparent, var(--hairline) 18%, var(--hairline) 82%, transparent);
+  background-size: 100% 100%, 100% 1px, 100% 1px;
+  background-position: 0 0, 0 22%, 0 78%;
+  background-repeat: no-repeat, no-repeat, no-repeat;
+}
+
+.ad-slot--native.ad-slot--empty .ad-slot-hint {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.ad-slot--native.ad-slot--empty .ad-slot-hint::before,
+.ad-slot--native.ad-slot--empty .ad-slot-hint::after {
+  content: '';
+  display: block;
+  width: 1px;
+  height: 44px;
+  background: linear-gradient(
+    to bottom,
+    transparent,
+    var(--hairline) 22%,
+    var(--hairline) 78%,
+    transparent
+  );
 }
 
 /* ---------- 形制 × 天内通栏 ----------
@@ -9004,6 +9089,12 @@ html.has-mirror-banner #atlas-shell {
   .ad-slot--banner {
     --ad-h: 50px;
   }
+
+  /* 原生横幅在窄屏：全局 clamp(96px, 25vw, 180px) 在 ≤720px 时本就等于 25vw，
+   * 下限 96px 已覆盖 320–384px 区间，这里无需覆盖。
+   * 390px → 97.5px（正好 4:1）；320px → 96px（比例 3.33，仍能容纳三列图卡）。
+   * 下限不能更小：390px 屏上三列原生卡 + 图注通常要 ≥ 96px，
+   * 预留不足时 has-content 的 overflow:hidden 会把图注裁掉。 */
 
   /* 侧栏方牌在窄屏不渲染：抽屉里的正文比广告重要得多 */
   .ad-slot--rail {
