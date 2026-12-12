@@ -14,6 +14,17 @@ function kbd(text) {
   return `<kbd class="about-kbd">${escHtml(text)}</kbd>`;
 }
 
+/**
+ * 联系邮箱的内联链接。取 brand.config.js 的 contactEmail（单点配置），
+ * 未配置时降级为纯文本占位 —— 绝不输出 mailto:undefined 或空链接。
+ */
+function buildMailLink(label) {
+  const email = String(BRAND.contactEmail || '').trim();
+  if (!email) return escHtml(label || '（暂无联系方式）');
+  const text = label || email;
+  return `<a href="${escHtml(`mailto:${email}`)}" rel="nofollow">${escHtml(text)}</a>`;
+}
+
 function buildFeatureCardsHtml(cards) {
   return cards
     .map(
@@ -30,6 +41,7 @@ function buildFeatureCardsHtml(cards) {
 
 function buildZhContent({ mapBase }) {
   const mHref = (q) => buildMapHref(q, { lang: 'zh', base: mapBase });
+  const mailZh = buildMailLink();
   const tocItems = [
     { id: 'sec-features', label: '一、玩法一览' },
     { id: 'sec-controls', label: '二、快捷操作' },
@@ -279,9 +291,9 @@ ${buildFeatureCardsHtml(cards)}
       <section id="sec-contact" class="section-card">
         <h2>五、勘误、贡献与权利人联系</h2>
         <ul class="about-prose-list">
-          <li><strong>留言与史料勘误：</strong>发现年份、地名沿革或史料出处有误，可在 <a href="${escHtml(mHref(''))}">交互舆图</a> 右上角「⋯」菜单点击「留言勘误」直接反馈，提交 <a href="${BRAND_STR.repoUrl}/issues/new?template=data-error.yml" target="_blank" rel="noopener noreferrer">GitHub 纠错 Issue</a>（欢迎附上出处），或发邮件至 <a href="${BRAND_STR.repoUrl}/issues" target="_blank" rel="noopener noreferrer">GitHub Issue</a>。</li>
-          <li><strong>参与项目共建：</strong>查阅 <a href="${BRAND_STR.repoUrl}/blob/main/CONTRIBUTING_ZH.md" target="_blank" rel="noopener noreferrer">中文贡献指南（CONTRIBUTING_ZH.md）</a> 了解数据规范与校验流程。</li>
-          <li><strong>权利人联系：</strong>如果您是本仓库中某项内容的权利人且认为使用不当，请提 <a href="${BRAND_STR.repoUrl}/issues" target="_blank" rel="noopener noreferrer">GitHub Issue</a> 或致信 <a href="${BRAND_STR.repoUrl}/issues" target="_blank" rel="noopener noreferrer">GitHub Issue</a>，我们将及时回复并按需处理或移除。</li>
+          <li><strong>留言与史料勘误：</strong>发现年份、地名沿革或史料出处有误，可在 <a href="${escHtml(mHref(''))}">交互舆图</a> 右上角「⋯」菜单点击「留言勘误」直接提交（仅作者可见）；也可发邮件至 ${mailZh}，或提 <a href="${escHtml(BRAND_STR.repoUrl)}/issues/new?template=data-error.yml" target="_blank" rel="noopener noreferrer">GitHub 纠错 Issue</a>（欢迎附上出处）。</li>
+          <li><strong>参与项目共建：</strong>查阅 <a href="${escHtml(BRAND_STR.repoUrl)}/blob/main/CONTRIBUTING_ZH.md" target="_blank" rel="noopener noreferrer">中文贡献指南（CONTRIBUTING_ZH.md）</a> 了解数据规范与校验流程。</li>
+          <li><strong>权利人联系：</strong>如果您是本仓库中某项内容的权利人且认为使用不当，请致信 ${mailZh} 或提 <a href="${escHtml(BRAND_STR.repoUrl)}/issues" target="_blank" rel="noopener noreferrer">GitHub Issue</a>，我们将及时回复并按需处理或移除。</li>
           <li><strong>创作手记：</strong>本项目在开源社区既有成果的基础上二次开发，功能演进与数据勘误记录见 <a href="${BRAND_STR.repoUrl}" target="_blank" rel="noopener noreferrer">代码仓库</a> 的提交历史与 Issue 列表。</li>
         </ul>
       </section>`;
@@ -309,6 +321,7 @@ ${buildFeatureCardsHtml(cards)}
 
 function buildEnContent({ mapBase }) {
   const mHref = (q) => buildMapHref(q, { lang: 'en', base: mapBase });
+  const mailEn = buildMailLink();
   const tocItems = [
     { id: 'sec-features', label: '1. Features' },
     { id: 'sec-controls', label: '2. Controls' },
@@ -557,9 +570,9 @@ ${buildFeatureCardsHtml(cards)}
       <section id="sec-contact" class="section-card">
         <h2>5. Feedback &amp; Contact</h2>
         <ul class="about-prose-list">
-          <li><strong>Errata &amp; notes:</strong> Report a wrong year, place, or citation via "Guestbook &amp; Errata" in the <a href="${escHtml(mHref(''))}">Interactive Map</a> <code class="about-prose-code">...</code> menu, open a <a href="${BRAND_STR.repoUrl}/issues/new?template=data-error.yml" target="_blank" rel="noopener noreferrer">GitHub data correction issue</a>, or email <a href="${BRAND_STR.repoUrl}/issues" target="_blank" rel="noopener noreferrer">GitHub Issue</a>.</li>
-          <li><strong>Contributing:</strong> See <a href="${BRAND_STR.repoUrl}/blob/main/CONTRIBUTING.md" target="_blank" rel="noopener noreferrer">CONTRIBUTING.md</a> for data conventions and CI checks.</li>
-          <li><strong>Rights holders:</strong> If you hold rights in any material here and believe it is used improperly, please <a href="${BRAND_STR.repoUrl}/issues" target="_blank" rel="noopener noreferrer">open an issue</a> or email <a href="${BRAND_STR.repoUrl}/issues" target="_blank" rel="noopener noreferrer">GitHub Issue</a> for prompt review or removal.</li>
+          <li><strong>Errata &amp; notes:</strong> Report a wrong year, place, or citation via "Guestbook &amp; Errata" in the <a href="${escHtml(mHref(''))}">Interactive Map</a> <code class="about-prose-code">...</code> menu (visible to the author only), or email ${mailEn}, or open a <a href="${escHtml(BRAND_STR.repoUrl)}/issues/new?template=data-error.yml" target="_blank" rel="noopener noreferrer">GitHub data correction issue</a>.</li>
+          <li><strong>Contributing:</strong> See <a href="${escHtml(BRAND_STR.repoUrl)}/blob/main/CONTRIBUTING.md" target="_blank" rel="noopener noreferrer">CONTRIBUTING.md</a> for data conventions and CI checks.</li>
+          <li><strong>Rights holders:</strong> If you hold rights in any material here and believe it is used improperly, please email ${mailEn} or <a href="${escHtml(BRAND_STR.repoUrl)}/issues" target="_blank" rel="noopener noreferrer">open an issue</a> for prompt review or removal.</li>
           <li><strong>Project history:</strong> see the commit log and issue tracker in the <a href="${BRAND_STR.repoUrl}" target="_blank" rel="noopener noreferrer">code repository</a>.</li>
         </ul>
       </section>`;

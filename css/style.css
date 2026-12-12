@@ -7708,6 +7708,56 @@ html[lang="en"] .mp-lore-lbl {
   display: none;
 }
 
+/* 兜底联系方式：在线提交不可用时的唯一去向，必须在两个面板里都稳定可见。 */
+.fb-contact {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px 8px;
+  margin-top: 14px;
+  padding-top: 12px;
+  border-top: 1px dashed var(--hairline);
+  font-size: 12px;
+  color: var(--text-secondary);
+}
+
+.fb-contact-label {
+  color: var(--text-secondary);
+}
+
+.fb-contact-link {
+  color: var(--vermilion);
+  text-decoration: none;
+  border-bottom: 1px solid transparent;
+  word-break: break-all;
+}
+
+.fb-contact-link:hover,
+.fb-contact-link:focus-visible {
+  border-bottom-color: currentColor;
+}
+
+.fb-contact-copy {
+  padding: 2px 8px;
+  border-radius: var(--r-1);
+  border: 1px solid var(--hairline);
+  background: var(--bg-parchment);
+  color: var(--text-secondary);
+  font-size: 11px;
+  line-height: 1.6;
+  cursor: pointer;
+}
+
+.fb-contact-copy:hover {
+  border-color: var(--vermilion);
+  color: var(--vermilion);
+}
+
+.fb-contact-copy:disabled {
+  cursor: default;
+  opacity: 0.6;
+}
+
 .fb-more-btn {
   padding: 5px 14px;
   border-radius: var(--r-1);

@@ -6,10 +6,12 @@
 (function () {
   'use strict';
 
-  // 反馈端点与联系方式统一由 brand.config.js 提供；端点留空时只保留 GitHub Issue 通道。
+  // 反馈端点与联系方式统一由 brand.config.js 提供；端点留空时不显示在线提交通道。
   const BRAND = (typeof window !== 'undefined' && window.BRAND) || {};
   const DEFAULT_API = BRAND.feedbackEndpoint || '';
-  const GITHUB_ISSUES_URL = `${BRAND.repoUrl || ''}/issues`;
+  // 兜底联系方式：在线提交不可用（未部署 Worker / 网络失败 / 限流）时，向用户交出真实的
+  // 发信通道。留空则不渲染联系区块，文案也会退化为「稍后再试」，避免承诺不存在的渠道。
+  const CONTACT_EMAIL = String(BRAND.contactEmail || '').trim();
   const PAGE_SIZE = 20;
 
   function apiBase() {
@@ -38,6 +40,131 @@
   class AtlasFeedbackMixin {
     _fbText(en, zh) {
       return this.locale === 'en' ? en : this._zh(zh);
+    }
+
+    /**
+     * 兜底联系方式区块。在线提交不可用时，这是用户唯一的去向，必须真实可点。
+     * 未配置 contactEmail 时返回 null（整个区块不渲染，相关文案也会自动降级）。
+     * 节点 id 保持为 act-feedback-copy-email —— 旧版 CSS/测试引用了这个名字。
+     */
+    _buildContactRow() {
+      if (!CONTACT_EMAIL) return null;
+
+      const wrap = el('div', 'fb-contact');
+      wrap.id = 'fb-contact-row';
+
+      const label = el('span', 'fb-contact-label');
+      label.id = 'fb-contact-label';
+      wrap.appendChild(label);
+
+      const link = el('a', 'fb-contact-link');
+      link.id = 'act-feedback-copy-email';
+      link.href = `mailto:${CONTACT_EMAIL}`;
+      link.textContent = CONTACT_EMAIL;
+      wrap.appendChild(link);
+
+      const copyBtn = el('button', 'fb-contact-copy');
+      copyBtn.type = 'button';
+      copyBtn.id = 'act-feedback-copy-btn';
+      copyBtn.addEventListener('click', () => this._copyContactEmail(copyBtn));
+      wrap.appendChild(copyBtn);
+
+      this._feedbackContactRefs = this._feedbackContactRefs || [];
+      this._feedbackContactRefs.push({ wrap, label, link, copyBtn });
+      return wrap;
+    }
+
+    _copyContactEmail(btn) {
+      const done = () => {
+        const idle = this._fbText('Copy address', '复制邮箱');
+        btn.textContent = this._fbText('Copied', '已复制');
+        window.setTimeout(() => {
+          btn.textContent = idle;
+        }, 1600);
+      };
+      // navigator.clipboard 需要安全上下文（https / localhost），file:// 或 http 下会失败，
+      // 退回到 execCommand，再退回「选中文本让用户手动复制」。
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(CONTACT_EMAIL).then(done, () => this._legacyCopy(done));
+        return;
+      }
+      this._legacyCopy(done);
+    }
+
+    _legacyCopy(done) {
+      const ta = el('textarea');
+      ta.value = CONTACT_EMAIL;
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      let ok = false;
+      try {
+        ok = document.execCommand('copy');
+      } catch (_) {
+        ok = false;
+      }
+      document.body.removeChild(ta);
+      if (ok) done();
+    }
+
+    _localizeContactRow() {
+      const refs = this._feedbackContactRefs;
+      if (!refs || !refs.length) return '';
+      const label = this._fbText('Contact the author:', '联系作者：');
+      const copy = this._fbText('Copy address', '复制邮箱');
+      // 两个面板（公开留言 / 私密勘误）各有一份联系区块，必须逐个本地化。
+      for (const r of refs) {
+        if (!r) continue;
+        r.label.textContent = label;
+        r.link.textContent = CONTACT_EMAIL;
+        r.copyBtn.textContent = copy;
+      }
+      return copy;
+    }
+
+    /**
+     * 兜底提示文案。有 contactEmail 时指向具体的「上方联系作者」，没有时只承诺「稍后再试」——
+     * 绝不提示一个页面上并不存在的渠道。
+     */
+    _contactFallbackText(kind) {
+      const has = Boolean(CONTACT_EMAIL);
+      const MSG = {
+        load: {
+          en: has
+            ? 'The guestbook service is unreachable right now. You can email the author above.'
+            : 'The guestbook service is unreachable right now. Please try again later.',
+          zh: has
+            ? '留言服务暂时无法连接，可邮件联系上方「联系作者」。'
+            : '留言服务暂时无法连接，请稍后再试。',
+        },
+        disabled: {
+          en: has
+            ? 'Online submission is not enabled on this deployment. You can email the author above.'
+            : 'Online submission is not enabled on this deployment.',
+          zh: has
+            ? '本站暂未开通在线提交，可邮件联系上方「联系作者」。'
+            : '本站暂未开通在线提交。',
+        },
+        rejected: {
+          en: has
+            ? 'Unable to submit right now. You can email the author above.'
+            : 'Unable to submit right now. Please try again later.',
+          zh: has
+            ? '暂时无法提交，可邮件联系上方「联系作者」。'
+            : '暂时无法提交，请稍后再试。',
+        },
+        offline: {
+          en: has
+            ? 'Cannot reach the feedback service. You can email the author above.'
+            : 'Cannot reach the feedback service. Please try again later.',
+          zh: has
+            ? '暂时无法连接留言服务，可邮件联系上方「联系作者」。'
+            : '暂时无法连接留言服务，请稍后再试。',
+        },
+      };
+      const m = MSG[kind] || MSG.load;
+      return this._fbText(m.en, m.zh);
     }
 
     _buildFeedbackContext() {
@@ -205,6 +332,9 @@
       loadMoreWrap.appendChild(loadMoreBtn);
       panelComment.appendChild(loadMoreWrap);
 
+      const contact1 = this._buildContactRow();
+      if (contact1) panelComment.appendChild(contact1);
+
       body.appendChild(panelComment);
 
       // Panel 2: Private Errata Feedback
@@ -262,20 +392,12 @@
       formFeedback.appendChild(fbNotice);
       panelFeedback.appendChild(formFeedback);
 
+      const contact2 = this._buildContactRow();
+      if (contact2) panelFeedback.appendChild(contact2);
+
       body.appendChild(panelFeedback);
       dialog.appendChild(body);
 
-      // Footer
-      const foot = el('div', 'fb-foot');
-      const ghLink = el('a', 'fb-foot-link');
-      ghLink.id = 'lnk-feedback-github';
-      ghLink.href = GITHUB_ISSUES_URL;
-      ghLink.target = '_blank';
-      ghLink.rel = 'noopener noreferrer';
-      ghLink.textContent = 'GitHub Issues';
-
-      foot.appendChild(ghLink);
-      dialog.appendChild(foot);
 
       modal.appendChild(dialog);
       document.body.appendChild(modal);
@@ -413,8 +535,8 @@
       }
       setText('fb-errata-submit', 'Send to Author', '发送给作者');
 
-      const copyBtn = this._id('act-feedback-copy-email');
-      if (copyBtn) copyBtn.classList.add('is-hidden');
+      // 联系方式是兜底通道，任何语言下都必须可见 —— 这里只做文案本地化，不再隐藏。
+      this._localizeContactRow();
 
       this._renderFeedbackList();
     }
@@ -434,10 +556,7 @@
           el(
             'div',
             'fb-empty',
-            this._fbText(
-              'Guestbook service is temporarily unreachable. Please try again later or email the author below.',
-              '暂无法加载留言，请稍后再试或通过下方邮箱与 GitHub 联系作者。'
-            )
+            this._contactFallbackText('load')
           )
         );
       } else if (!st.items.length) {
@@ -543,13 +662,10 @@
         return;
       }
 
-      // 未配置 feedbackEndpoint 时没有在线提交通道，引导到 GitHub Issue。
+      // 未配置 feedbackEndpoint 时没有在线提交通道，引导到联系方式。
       if (!feedbackEnabled()) {
         showNotice(
-          this._fbText(
-            `Online submission is not enabled on this deployment. Please file it at ${GITHUB_ISSUES_URL}`,
-            `本站暂未开通在线提交，请改在 ${GITHUB_ISSUES_URL} 提交。`
-          ),
+          this._contactFallbackText('disabled'),
           true
         );
         return;
@@ -597,10 +713,7 @@
             );
           } else {
             showNotice(
-              this._fbText(
-                'Unable to submit right now. Please use email or GitHub below.',
-                '暂时无法提交，可使用下方邮箱或 GitHub 联系作者。'
-              ),
+              this._contactFallbackText('rejected'),
               true
             );
           }
@@ -633,10 +746,7 @@
         }
       } catch (_) {
         showNotice(
-          this._fbText(
-            'Unable to reach feedback service. Please use email or GitHub below.',
-            '暂时无法连接留言服务，可使用下方邮箱或 GitHub 联系作者。'
-          ),
+          this._contactFallbackText('offline'),
           true
         );
       } finally {
