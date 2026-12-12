@@ -37,6 +37,7 @@ function buildPlacePage({
   cityLore,
   allDynasties,
   ctrl,
+  snapshots,
   loreData,
   sourcesBundle,
   geoOverrides,
@@ -120,11 +121,35 @@ function buildPlacePage({
       ).filter(Boolean);
 
       const ov = adminOverrides[d.key] || null;
-      const polityStr = (ov && ov.polity) || dInfo.polity || d.title;
+      /* 政权列语义：这一列回答的是「此地当期在中原王朝的政区体系里归谁」。
+       * ctrl.inspect 返回的 polity 有时是邻国/部族多边形（role: "neighbor"），
+       * 如西汉年间的滇西会返回「泰人诸部」，商代快照里的荆蛮、扬越亦然。
+       * 直接把它写进「所属政权」会造成两个错误：
+       *   1) 让读者误以为该族群政权是中原王朝下辖的一级；
+       *   2) 「邻」与「属」混为一谈，这是历史地图最忌讳的倒置。
+       * 故邻国一律表述为「徼外 · X」，与「XX 直辖／XX 郡」明确区分。
+       * 若版面已有手工 adminOverrides（作者已考证过的写法），以人工为准。
+       *
+       * 判定来源：快照 polities 里的 role 字段（main / rival / neighbor），
+       * 而不是看名字白名单 —— 新增族群多边形时无需同步维护名单。 */
+      const snapKey = typeof ctrl._resolveSnapKey === 'function' ? ctrl._resolveSnapKey(d, sampleY) : null;
+      const snapPolities = (snapKey && snapshots && snapshots[snapKey] && snapshots[snapKey].polities) || [];
+      const hitPolity = dInfo.polity
+        ? snapPolities.find((p) => p.title === dInfo.polity)
+        : null;
+      const polityIsNeighbor = !!(hitPolity && hitPolity.role === 'neighbor');
+      const polityStr =
+        (ov && ov.polity) ||
+        (polityIsNeighbor ? `徼外 · ${dInfo.polity}` : dInfo.polity) ||
+        d.title;
       let adminStr =
         (ov && ov.admin) ||
         adminParts.join(' · ') ||
-        (d.key === 'zhanguo' ? `${polityStr}直辖（未设郡）` : `${polityStr}直辖`);
+        (polityIsNeighbor
+          ? '未入中原政区'
+          : d.key === 'zhanguo'
+            ? `${polityStr}直辖（未设郡）`
+            : `${polityStr}直辖`);
       const nearStr = resolvePlaceNearestCityDisplay(dInfo, '—', nearestCfg);
       const rowHref = buildMapHref(`?year=${sampleY}&lng=${lngFixed}&lat=${latFixed}`, {
         lang,

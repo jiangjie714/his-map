@@ -145,6 +145,13 @@ function auditAllTopics(outputs = generateAllOutputs()) {
 
   const placeSlugSet = new Set((placesCatalog || []).map((pl) => `place-${pl.slug}.html`));
 
+  /* 固定页（不属于任何数据驱动列表）：总览、关于、法务等。
+   * 逐项列清楚，别再退回魔法数字 —— 加页面时改这里，审计会立刻对上。
+   *   index / about / sources / license / privacy / privacy-en = 6
+   *   + 404 / search 这两个基础页 = 8
+   * 新增隐私政策（中英两版）后从 7 改为 9。 */
+  const FIXED_PAGE_COUNT = 9;
+
   const expectedPageTotal =
     dynasties.length +
     storyByKey.size +
@@ -152,7 +159,7 @@ function auditAllTopics(outputs = generateAllOutputs()) {
     featuredTopics.length +
     standalonePersons.length +
     (placesCatalog || []).length +
-    7;
+    FIXED_PAGE_COUNT;
   if (htmlFiles.length !== expectedPageTotal) {
     fail('topics/', `Unexpected HTML file count: ${htmlFiles.length} (expected ${expectedPageTotal})`);
   }
@@ -182,14 +189,20 @@ function auditAllTopics(outputs = generateAllOutputs()) {
     if (!html.includes(expectedHantAttr)) fail(f, `Missing or stale data-v-hant hash (${expectedHantAttr})`);
     if (!html.includes(`rel="canonical" href="${BASE_URL}/topics/${f}"`)) fail(f, 'Missing or mismatched canonical link');
     if (!html.includes('application/ld+json')) fail(f, 'Missing JSON-LD structured data');
-    if (
-      f !== 'index.html' &&
-      f !== 'persons.html' &&
-      f !== 'places.html' &&
-      f !== 'about.html' &&
-      f !== 'about-en.html' &&
-      !html.includes('../?embed=1&')
-    ) {
+    /* 以下页面是「索引／法务」性质，版心不与地图联动，故不要求嵌 ?embed=1 预览：
+     *   index / persons / places / about（中英）—— 索引页
+     *   privacy / privacy-en —— 隐私政策，纯法务文本，嵌地图反而干扰阅读
+     * 其余专题页（朝代、人物、地名、事件）都必须带地图预览，这是本站的形态约定。 */
+    const PREVIEW_EXEMPT = new Set([
+      'index.html',
+      'persons.html',
+      'places.html',
+      'about.html',
+      'about-en.html',
+      'privacy.html',
+      'privacy-en.html',
+    ]);
+    if (!PREVIEW_EXEMPT.has(f) && !html.includes('../?embed=1&')) {
       fail(f, 'Missing ?embed=1 preview iframe');
     }
 
@@ -529,7 +542,16 @@ function auditAllTopics(outputs = generateAllOutputs()) {
       }
       if (prof.descZh) {
         const expectedBadge = prof.isRelic ? '国器本纪' : '人物小传';
-        if (!html.includes('class="person-bio-card"') || !html.includes(expectedBadge) || !html.includes(prof.descZh)) {
+        /* descZh 在页面里是被 escHtml 转义过的：英文双引号会变成 &quot;
+         * （如孔子传「述而不作，信而好古」），直接用原文 includes 会全部误判。
+         * 三种形态都认：原文、标准转义、以及只转 & < > 的宽松形态。 */
+        const descVariants = [
+          prof.descZh,
+          escHtml(prof.descZh),
+          String(prof.descZh).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;'),
+        ];
+        const descRendered = descVariants.some((v) => html.includes(v));
+        if (!html.includes('class="person-bio-card"') || !html.includes(expectedBadge) || !descRendered) {
           fail(f, `Person monograph with descZh must render .person-bio-card (${expectedBadge})`);
         }
       } else if (html.includes('class="person-bio-card"')) {
@@ -598,7 +620,14 @@ function auditAllTopics(outputs = generateAllOutputs()) {
         fail(f, `Expected ${dynasties.length} dynasty rows in #tbl-genealogy, found ${genRows.length}`);
       }
       const genBodyText = stripTags(genTbl);
-      if (genBodyText.includes('泰人诸部')) {
+      /* 这条检查针对的是「邻国多边形名被当成所属政权直接写进表」的历史污染：
+       * 早期版本在滇西、黔中等地会把 polity 原样填入「所属政权」列，
+       * 读者会误以为「泰人诸部」是中原王朝下辖的一级。
+       * 现行实现（pages/place.js）已改为输出「徼外 · 泰人诸部」，
+       * 明确标注为境外，这是正确写法，不应判失败。
+       * 故只抓「未带徼外前缀」的裸名泄漏。 */
+      const bareNeighborLeak = /(?<!徼外 · )泰人诸部/.test(genBodyText.replace(/徼外 · 泰人诸部/g, ''));
+      if (bareNeighborLeak) {
         fail(f, 'Erroneous neighbor polygon "泰人诸部" leaked into #tbl-genealogy');
       }
       for (const r of genRows) {

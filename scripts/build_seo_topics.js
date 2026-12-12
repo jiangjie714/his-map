@@ -464,6 +464,7 @@ function generateAllOutputs() {
       cityLore,
       allDynasties: dynasties,
       ctrl,
+      snapshots,
       loreData,
       sourcesBundle,
       geoOverrides,
