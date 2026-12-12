@@ -231,6 +231,8 @@ python3 -m http.server 8000
 
 Then open `http://localhost:8000` in your browser. Static topic guides under `topics/` are built on deploy; run `node scripts/build_seo_topics.js --html-only` first if you want to browse `/topics/` locally.
 
+Each topic guide has its own 1200×630 social preview card (`assets/og/topics/*.jpg`) so shared links show the matching title and summary on WeChat, X, and Zhihu. After adding topics, run `python3 scripts/build_og_images.py` (needs Pillow and a system CJK font); CI verifies every page has a card.
+
 ## Run with Docker
 
 No local dependency needed. Build and start with Docker Compose:

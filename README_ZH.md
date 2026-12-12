@@ -231,6 +231,8 @@ python3 -m http.server 8000
 
 随后在浏览器打开 `http://localhost:8000`。`topics/` 下的静态专题图志在部署时自动构建；如需在本地浏览 `/topics/`，先运行一次 `node scripts/build_seo_topics.js --html-only` 即可。
 
+每篇专题图志都有独立的 1200×630 社交预览卡（`assets/og/topics/*.jpg`），让分享到微信、知乎或 X 的链接显示对应标题与摘要。新增专题页后运行 `python3 scripts/build_og_images.py`（需要 Pillow 与系统中文字体）重新生成；CI 会检查每张页面是否都有对应预览卡。
+
 ## 使用 Docker 运行
 
 无需本地依赖，用 Docker Compose 一条命令构建并启动：

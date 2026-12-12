@@ -23,7 +23,19 @@ function renderSharedHead({
   assetHashes,
   lang = 'zh',
   alternateLinks = [],
+  ogImage = null,
 }) {
+  // Each static topic monograph gets its own pre-rendered social card (crawlers do
+  // not run JS). Derive it from the canonical /topics/<slug>.html URL so every page
+  // builder picks it up; fall back to the site-wide PNG only for non-topic pages.
+  const derivedSlug = String(canonicalUrl).match(/\/topics\/([a-z0-9_-]+)\.html(?:[?#]|$)/i);
+  const cardPath = ogImage
+    ? `${ogImage.startsWith('/') ? '' : '/'}${ogImage}`
+    : derivedSlug
+      ? `/assets/og/topics/${derivedSlug[1]}.jpg`
+      : '/assets/og_preview.png';
+  const cardImage = `${BASE_URL}${cardPath}`;
+  const cardType = cardPath.endsWith('.jpg') ? 'image/jpeg' : 'image/png';
   const htmlLang = lang === 'en' ? 'en' : 'zh-CN';
   const ogLocale = lang === 'en' ? 'en_US' : 'zh_CN';
   const ogLocaleAlt = lang === 'en' ? 'zh_CN' : 'en_US';
@@ -57,13 +69,14 @@ function renderSharedHead({
   <meta property="og:title" content="${escHtml(title)}" />
   <meta property="og:description" content="${escHtml(description)}" />
   <meta property="og:url" content="${escHtml(canonicalUrl)}" />
-  <meta property="og:image" content="${BASE_URL}/assets/og_preview.png" />
+  <meta property="og:image" content="${escHtml(cardImage)}" />
+  <meta property="og:image:type" content="${cardType}" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="${escHtml(title)}" />
   <meta name="twitter:description" content="${escHtml(description)}" />
-  <meta name="twitter:image" content="${BASE_URL}/assets/og_preview.png" />
+  <meta name="twitter:image" content="${escHtml(cardImage)}" />
   <link rel="icon" type="image/svg+xml" href="../assets/favicon.svg" />
   <link rel="stylesheet" href="assets/topics.css?v=${escHtml(assetHashes.cssHash)}" />
   <script type="application/ld+json">
