@@ -10,7 +10,7 @@ const assert = require('assert');
 const path = require('path');
 const { spawn } = require('child_process');
 
-const BIN = path.resolve(__dirname, '..', 'bin', 'jiangshan-atlas-mcp.js');
+const BIN = path.resolve(__dirname, '..', 'bin', 'shanhe-atlas-mcp.js');
 
 const REQUESTS = [
   {
@@ -74,7 +74,7 @@ function run() {
 run()
   .then(({ byId, err }) => {
     assert.ok(byId[1] && byId[1].result, `initialize failed: ${err}`);
-    assert.strictEqual(byId[1].result.serverInfo.name, 'jiangshan-atlas-mcp');
+    assert.strictEqual(byId[1].result.serverInfo.name, 'shanhe-atlas-mcp');
 
     assert.ok(byId[2] && Array.isArray(byId[2].result.tools), 'tools/list failed');
     const names = byId[2].result.tools.map((t) => t.name).sort();

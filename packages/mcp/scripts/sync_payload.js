@@ -25,6 +25,10 @@ const REPO_ROOT = path.resolve(PKG_ROOT, '..', '..');
 const DIST = path.join(PKG_ROOT, 'dist');
 
 const FILES = [
+  // 品牌配置：mcp_server.js 用 require(path.join(ROOT, 'brand.config.js')) 读取
+  // baseUrl 等站点常量（沙箱 location、深链前缀都由此派生），
+  // ROOT 在 dist/ 下解析为 dist/ 本身，所以它必须落在 dist/ 根，不能放子目录。
+  'brand.config.js',
   // entry points & their local requires
   'scripts/mcp_server.js',
   'scripts/sync_version.js',

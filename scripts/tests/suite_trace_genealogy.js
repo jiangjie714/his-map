@@ -2533,6 +2533,13 @@ async function runTraceGenealogySuite(ctx) {
           createElement: () => mkStubEl('dyn'),
           addEventListener() {},
           body: mkStubEl('body'),
+          /* _attachListeners() 会走到 _bindThemeSwitch()，后者在函数体顶部
+           * 取 `document.documentElement` 作为 classList 宿主（主题靠 class 切换，
+           * 不是 data-* 属性）。真实 DOM 里它恒存在，这个桩也必须给出来，
+           * 否则 `root.classList` 会 TypeError。
+           * querySelectorAll 返回空数组 → syncItems 的 forEach 空转，符合本用例
+           * 「只验证手势绑定、不验证主题 UI」的意图。 */
+          documentElement: mkStubEl('html'),
         };
         const bindSandboxCtrl = Object.assign(Object.create(Object.getPrototypeOf(ctrl)), {
           ...ctrl,
