@@ -498,28 +498,6 @@ html[lang="en"] .brand-group .seal-mark {
   opacity: 1;
 }
 
-.github-star-btn {
-  text-decoration: none;
-  font-weight: 600;
-  gap: 4px;
-}
-
-.github-star-btn .star-mark {
-  color: var(--text-muted);
-  font-size: 12px;
-  line-height: 1;
-  transition: transform 0.15s ease, color 0.15s ease;
-}
-
-.github-star-btn:hover {
-  color: var(--text-main);
-}
-
-.github-star-btn:hover .star-mark {
-  color: #d9821b;
-  transform: scale(1.15);
-}
-
 .more-menu-btn {
   align-self: stretch;
   padding: 5.5px 9px;
@@ -4242,8 +4220,7 @@ html[lang="en"] .genealogy-list li {
   #act-challenge .btn-svg,
   .challenge-trigger-btn .chal-full,
   #act-layers-menu .btn-svg,
-  #lbl-music,
-  #act-github-star {
+  #lbl-music {
     display: none !important;
   }
   .challenge-trigger-btn .chal-short {

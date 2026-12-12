@@ -2465,13 +2465,6 @@
           }
         });
       }
-      const ghBtn = this._id('act-github-star');
-      if (ghBtn) {
-        ghBtn.title =
-          this.locale === 'en'
-            ? 'Star jiangjie714/his-map on GitHub'
-            : this._zh(`在 GitHub 上为「${this._brandName()}」点亮 Star`);
-      }
       const moreBtn = this._id('act-more-menu');
       if (moreBtn) {
         const moreLbl =
@@ -2509,8 +2502,6 @@
       if (guideLink) guideLink.href = aboutHrefBase;
       setMoreCopy('lbl-more-contact', 'Feedback', '留言勘误');
       setMoreCopy('sub-more-contact', 'Report via GitHub Issues', '在 GitHub 提交 Issue · 纠错与建议');
-      setMoreCopy('lbl-more-github', 'GitHub Repository', 'GitHub 开源仓库');
-      setMoreCopy('sub-more-github', 'jiangjie714/his-map · ★ Star', 'jiangjie714/his-map · ★ Star');
       if (typeof this._updateFeedbackUi === 'function') this._updateFeedbackUi();
       this._syncAnnotateTriggerUi();
       if (typeof this._updateAnnotateUi === 'function') this._updateAnnotateUi();
