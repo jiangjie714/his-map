@@ -362,10 +362,48 @@
     } catch (_) {}
   }
 
+  // Copy-to-clipboard for embed gallery code boxes, with a legacy fallback.
+  function initEmbedCopyButtons() {
+    var buttons = document.querySelectorAll('[data-copy-embed]');
+    for (var i = 0; i < buttons.length; i++) {
+      (function (btn) {
+        btn.addEventListener('click', function () {
+          var sel = btn.getAttribute('data-copy-embed') || '';
+          var target = sel.charAt(0) === '#' ? document.getElementById(sel.slice(1)) : null;
+          if (!target) return;
+          var text = target.value || target.textContent || '';
+          var done = function () {
+            var original = btn.getAttribute('data-label');
+            if (!original) {
+              original = btn.textContent;
+              btn.setAttribute('data-label', original);
+            }
+            btn.textContent = '已复制 ✓';
+            if (btn.classList) btn.classList.add('is-copied');
+            setTimeout(function () {
+              btn.textContent = original;
+              if (btn.classList) btn.classList.remove('is-copied');
+            }, 1800);
+          };
+          var fail = function () {
+            target.focus();
+            target.select && target.select();
+          };
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(text).then(done, fail);
+          } else {
+            fail();
+          }
+        });
+      })(buttons[i]);
+    }
+  }
+
   document.addEventListener('DOMContentLoaded', function () {
     initTableFilters();
     initTocScrollSpy();
     initHantToggle();
     initTopicTracking();
+    initEmbedCopyButtons();
   });
 })();

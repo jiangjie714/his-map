@@ -71,6 +71,7 @@ function buildTopicsIndexPage({
     { id: 'sec-featured', label: '二、诗词与战役' },
     { id: 'sec-dynasties', label: '三、十八时期疆域' },
     { id: 'sec-journeys', label: '四、精修行迹' },
+    { id: 'sec-embed', label: '五、嵌入画廊' },
   ];
   const shellClass = hasTocSidebar(tocItems) ? 'page-shell has-toc' : 'page-shell';
 
@@ -146,6 +147,11 @@ ${dynListHtml}
       <section id="sec-journeys" class="section-card">
         <h2>四、点人溯事：历史人物精修行迹</h2>
 ${journeysGridHtml}
+      </section>
+
+      <section id="sec-embed" class="section-card">
+        <h2>五、嵌入画廊：把地图放进博客与课件</h2>
+        <p>想把交互地图用于教学、文章或网站？<a href="embed.html"><strong>嵌入画廊</strong></a>提供朝代疆域、人物行迹、诗词路线与战役沙盘的精选场景，一键复制 iframe 代码，无需服务器或授权。English version: <a href="embed-en.html">Embed Gallery</a>。</p>
       </section>
 
       <p class="index-editorial-note">制图与考据说明：历代疆域依自然山川、分水岭与关隘划定（非现代省界），分期复原古海岸线与河口演变，史事出处以《资治通鉴》与历代正史为主，逐条核对仍在进行。</p>
