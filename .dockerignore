@@ -13,7 +13,6 @@ scripts/*
 !scripts/sync_version.js
 !scripts/topics
 geojson/demo.html
-assets/hero_demo_*.webp
 assets/preview_*.webp
 *.md
 .gitignore

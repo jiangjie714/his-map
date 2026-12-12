@@ -2,20 +2,20 @@
    宣纸水墨：纸是底、墨是字、朱是批注。规则与 css/style.css 同一套 ——
    圆角只 0/2/3/4，投影只有"阴刻线"与"淡墨围"，强调色只有朱。 */
 :root {
-  --bg-paper: #f5f1e8;
-  --bg-card: #f9f6ee;
-  --bg-elevated: #fbf7ee;
-  --paper-deep: #eae4d6;
+  --bg-paper: #f8f4ea;
+  --bg-card: #fdfaf3;
+  --bg-elevated: #fefcf6;
+  --paper-deep: #eee7d9;
   --ink-main: #241d17;
   --ink-secondary: #574c40;
   --ink-muted: #8a7d6c;
   --ink-ghost: rgba(36, 29, 23, 0.055);
-  --vermilion: #b8432c;
-  --cinnabar: #b8432c;
-  --vermilion-hover: #a63d29;
-  --cinnabar-wash: rgba(184, 67, 44, 0.085);
-  --hairline: rgba(36, 29, 23, 0.13);
-  --hairline-strong: rgba(36, 29, 23, 0.26);
+  --vermilion: #c33d1f;
+  --cinnabar: #c33d1f;
+  --vermilion-hover: #b0361f;
+  --cinnabar-wash: rgba(195, 61, 31, 0.085);
+  --hairline: rgba(36, 29, 23, 0.11);
+  --hairline-strong: rgba(36, 29, 23, 0.22);
   --accent-teal: #275d52;
   --r-1: 2px;
   --r-2: 3px;
@@ -2029,5 +2029,278 @@ footer.page-footer a:hover {
   table.data-table {
     min-width: 0;
     font-size: 9pt;
+  }
+}
+
+/* =========================================================================
+   水墨写意 · v2 专题页增补
+   -------------------------------------------------------------------------
+   与 css/style.css 共享同一套契约：墨分五色、飞白收口、双线界栏。
+   专题页是"长卷"——纵向阅读，所以这里重点在：
+     · 天头：卷首形制（外框 + 内框 + 飞白底缘）
+     · 正文：界栏与留白节奏
+     · 刊记：文内与卷末两种牌记
+   ========================================================================= */
+
+:root {
+  /* 墨分五色，与主站同值 */
+  --ink-1-jiao: #14100d;
+  --ink-2-nong: #241d17;
+  --ink-3-zhong: #4a4036;
+  --ink-4-dan: #7a6d5c;
+  --ink-5-qing: #a89a86;
+
+  --frame-gap: 8px;
+
+  /* 飞白：与 css/style.css 同一组值，保证两端观感一致 */
+  --feibai-h: repeating-linear-gradient(
+    90deg,
+    rgba(36, 29, 23, 0.66) 0 14px,
+    rgba(36, 29, 23, 0.2) 14px 19px,
+    rgba(36, 29, 23, 0.55) 19px 33px,
+    transparent 33px 41px,
+    rgba(36, 29, 23, 0.42) 41px 52px,
+    transparent 52px 63px,
+    rgba(36, 29, 23, 0.3) 63px 70px,
+    transparent 70px 88px
+  );
+
+  --feibai-wash: repeating-linear-gradient(
+    102deg,
+    rgba(36, 29, 23, 0.019) 0 1px,
+    transparent 1px 6px,
+    rgba(36, 29, 23, 0.011) 6px 7px,
+    transparent 7px 23px
+  );
+
+  --ink-wash-bloom:
+    radial-gradient(38% 26% at 12% 78%, rgba(36, 29, 23, 0.032), transparent 70%),
+    radial-gradient(30% 22% at 84% 14%, rgba(36, 29, 23, 0.026), transparent 72%);
+
+  --ad-border: rgba(36, 29, 23, 0.18);
+  --ad-tone: rgba(36, 29, 23, 0.62);
+  --ad-surface: rgba(249, 246, 238, 0.55);
+}
+
+/* 长卷的纸：叠上墨晕与飞白，让 1000px 高的滚动区不至于是一片均匀的米色 */
+body {
+  background-image: var(--ink-wash-bloom), var(--paper-grain), var(--feibai-wash);
+  background-attachment: fixed;
+}
+
+/* 卷首天头：在原有 sticky 天头上加双线界栏 */
+.top-bar {
+  background-image: var(--paper-light, none), var(--paper-grain), var(--feibai-wash);
+}
+
+.top-bar::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 1.5px;
+  background-image: var(--feibai-h);
+  opacity: 0.62;
+  pointer-events: none;
+}
+
+/* 正文栏：读长文时行宽是舒适度的第一决定因素。
+ * 1180px 的容器里正文列实际约 900px，中文一行 45-50 字，偏宽；
+ * 这里收窄到 46em（≈ 42 字/行），让阅读节奏回到纸质书的手感。 */
+.main-col > p,
+.section-card > p {
+  max-width: 46em;
+}
+
+/* ---------- 刊记（专题页两处）：与主站同一套视觉语言 ---------- */
+.ad-slot {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  min-height: 96px;
+  background-color: var(--ad-surface);
+  background-image: var(--paper-grain);
+  color: var(--ad-tone);
+  font-family: var(--serif-stack);
+  border: 1px solid var(--ad-border);
+  border-radius: 0;
+  overflow: hidden;
+  box-shadow: inset 0 0 24px rgba(36, 29, 23, 0.022);
+}
+
+.ad-slot::before {
+  content: '';
+  position: absolute;
+  inset: 3px;
+  border: 1px solid rgba(36, 29, 23, 0.07);
+  pointer-events: none;
+}
+
+.ad-slot-label {
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 2;
+  padding: 3px 6px;
+  font-size: 9.5px;
+  line-height: 1;
+  letter-spacing: 0.16em;
+  color: var(--ad-tone);
+  background: rgba(245, 241, 232, 0.92);
+  border-right: 1px solid var(--ad-border);
+  border-bottom: 1px solid var(--ad-border);
+  opacity: 0.78;
+}
+
+.ad-slot-label .ad-slot-mark {
+  color: var(--cinnabar);
+  letter-spacing: 0.06em;
+}
+
+.ad-slot-close {
+  position: absolute;
+  top: 0;
+  right: 0;
+  z-index: 3;
+  width: 24px;
+  height: 24px;
+  padding: 0;
+  display: grid;
+  place-items: center;
+  appearance: none;
+  border: none;
+  border-left: 1px solid var(--ad-border);
+  border-bottom: 1px solid var(--ad-border);
+  background: rgba(245, 241, 232, 0.92);
+  color: var(--ink-5-qing);
+  font-size: 13px;
+  line-height: 1;
+  cursor: pointer;
+  /* 常显（不 hover 才出现）：广告合规要求可随时关闭 */
+  opacity: 0.72;
+  transition: opacity 0.15s, color 0.15s, background 0.15s;
+}
+
+.ad-slot:hover .ad-slot-close,
+.ad-slot-close:focus-visible {
+  opacity: 1;
+}
+
+.ad-slot-close:hover {
+  background: var(--cinnabar-wash);
+  color: var(--cinnabar);
+}
+
+.ad-slot-close:focus-visible {
+  outline: 2px solid var(--cinnabar);
+  outline-offset: -2px;
+}
+
+/* 触控目标扩到 44×44（视觉 24×24）：广告关闭按钮不能点不准 */
+.ad-slot-close::before {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 44px;
+  height: 44px;
+  transform: translate(-50%, -50%);
+}
+
+.ad-slot-body {
+  position: relative;
+  z-index: 1;
+  flex: 1 1 auto;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 0;
+  padding: 6px;
+}
+
+.ad-slot-body > * {
+  max-width: 100%;
+}
+
+.ad-slot--empty .ad-slot-body {
+  flex-direction: column;
+  gap: 3px;
+  background-image: repeating-linear-gradient(
+    135deg,
+    rgba(36, 29, 23, 0.014) 0 1px,
+    transparent 1px 7px
+  );
+}
+
+.ad-slot-hint {
+  font-size: 10.5px;
+  letter-spacing: 0.2em;
+  color: var(--ink-5-qing);
+  text-align: center;
+  line-height: 1.4;
+}
+
+.ad-slot-hint strong {
+  display: block;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.24em;
+  color: var(--ink-4-dan);
+}
+
+/* 文内刊记 */
+.ad-slot--inline {
+  min-height: 96px;
+  margin: 1.6rem 0;
+}
+
+.ad-slot--inline .ad-slot-hint {
+  font-size: 11px;
+}
+
+/* 卷末牌记：古籍最后一叶的"某某堂藏板"位置。
+ * 用双重内框加重份量 —— 它是一卷的收束，视觉上要比文内刊记更"重"。 */
+.ad-slot--colophon {
+  min-height: 240px;
+  margin: 2rem 0 1.2rem;
+  border: 1px solid var(--hairline-strong);
+  box-shadow:
+    inset 0 0 0 3px var(--bg-paper),
+    inset 0 0 0 4px rgba(36, 29, 23, 0.12);
+}
+
+.ad-slot--colophon::before {
+  inset: 5px;
+  border-color: rgba(36, 29, 23, 0.1);
+}
+
+.ad-slot--colophon .ad-slot-hint strong {
+  font-size: 13px;
+  letter-spacing: 0.3em;
+}
+
+.ad-slot.is-dismissed {
+  display: none !important;
+}
+
+@media (max-width: 700px) {
+  .ad-slot--colophon {
+    min-height: 200px;
+  }
+
+  .ad-slot--inline {
+    min-height: 88px;
+  }
+
+  .main-col > p,
+  .section-card > p {
+    max-width: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ad-slot-close {
+    transition: none;
   }
 }

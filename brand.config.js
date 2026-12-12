@@ -12,7 +12,7 @@
  *   python3 scripts/build_og_images.py
  *
  * 注意：legal.* 字段承载 GPL-3.0 的署名与来源声明义务，属于合规必需项，
- * 请勿删除或改写为「原创」字样。详见 README_ZH.md「数据来源与授权」。
+ * 请勿删除或改写为「原创」字样。详见 README.md「数据来源与授权」。
  */
 (function (root, factory) {
   'use strict';
@@ -63,6 +63,12 @@
     statsEndpoint: '',
     feedbackEndpoint: '',
 
+    // 联系邮箱（单点配置）。用于：
+    //   · 反馈面板在线提交不可用时的兜底联系方式（复制/发信按钮）
+    //   · 「关于」页勘误、贡献、权利人联系
+    // 留空则反馈面板不渲染联系方式，文案自动降级为「稍后重试」。
+    contactEmail: '57357806@qq.com',
+
     /* ---------- SEO 模板（占位符 {name} {subtitle}） ---------- */
     titleTemplate: '{name} · 中国历史地图时间轴（战国至现代历代疆域、州郡政区与古今地名沿革）',
     shortTitle: '{name} · 中国历史地图时间轴',
@@ -80,6 +86,32 @@
       inkSoft: '#5d554c', // 淡墨
       vermilion: '#b8432c', // 朱砂（印章、强调）
       gold: '#c6952b', // 赭石
+    },
+
+    /* ---------- 刊记（广告位）----------
+     * 六个刊位的配置入口。优先级低于运行时填充函数 window.ATLAS_AD_FILL，
+     * 高于空态。详见 docs/design/ad-slots.md。
+     *
+     * 启用/停用某个刊位：
+     *   enabled: false  → 该刊位直接不渲染（连预留高度都不占）
+     *   html: '<...>'   → 直接注入一段 HTML（如联盟广告的 <ins> 标签）
+     *
+     * 关闭行为由 js/ad_slot.js 统一管理，写入 localStorage，
+     * 用户关闭后同一刊位在本设备不再出现。
+     */
+    ads: {
+      // 全局开关：设为 false 可一次性关闭全站所有刊位（如审核期、活动期）
+      enabled: true,
+      slots: {
+        // 天内通栏：整页顶部，横幅
+        headline: { enabled: true, format: 'banner', html: '' },
+        // 侧栏方牌：编年栏内，重大事件列表之后
+        rail: { enabled: true, format: 'rail', html: '' },
+        // 地脚书耳：时间轴右端窄竖条，建议只放站内推广
+        ear: { enabled: true, format: 'ear', html: '' },
+        // 浮层刊记：地图详情卡打开时出现
+        sheet: { enabled: true, format: 'sheet', html: '' },
+      },
     },
 
     /* ---------- 法务（GPL-3.0 必需项，勿删） ---------- */

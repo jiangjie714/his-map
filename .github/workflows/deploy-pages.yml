@@ -56,7 +56,6 @@ jobs:
             --exclude='skills/' \
             --exclude='workers/' \
             --exclude='geojson/demo.html' \
-            --exclude='assets/hero_demo_*.webp' \
             --exclude='assets/preview_*.webp' \
             --exclude='/*.md' \
             --exclude='/Dockerfile' \
