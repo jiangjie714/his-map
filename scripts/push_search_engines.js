@@ -13,8 +13,10 @@ const fs = require('fs');
 const path = require('path');
 
 const ROOT = path.resolve(__dirname, '..');
-const HOST = 'deanchen.me';
-const BASE_URL = 'https://deanchen.me/jiangshan-map';
+// Derive both the host and base URL from one configurable origin so a domain
+// migration only needs a single environment variable (default unchanged).
+const BASE_URL = (process.env.JIANGSHAN_BASE_URL || 'https://deanchen.me/jiangshan-map').replace(/\/+$/, '');
+const HOST = new URL(BASE_URL).hostname;
 const INDEXNOW_KEY = '8f4c2a91e6b34d70a5c81f29d3e76b04';
 const KEY_LOCATION = `${BASE_URL}/${INDEXNOW_KEY}.txt`;
 const INDEXNOW_ENDPOINT = 'https://api.indexnow.org/indexnow';

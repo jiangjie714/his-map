@@ -1,0 +1,93 @@
+# Cloudflare Pages / CDN header rules for Jiangshan Atlas (江山时序).
+# Apply these at the CDN layer (Pages _headers, or a Cloudflare Worker / nginx
+# equivalent). GitHub Pages ignores this file, so keeping it in the repo is safe.
+#
+# Verified against Cloudflare Pages docs (developers.cloudflare.com/pages/configuration/headers):
+#   - rules merge in file order; later rules override earlier ones via "! Header" detach
+#   - a single "*" splat greedily matches all characters
+#   - Brotli is enabled automatically by Cloudflare for text assets — no rule needed.
+#
+# IMPORTANT — DO NOT add X-Frame-Options or frame-ancestors 'none' here.
+# The project is designed to be embedded in third-party pages via ?embed=1
+# (see topics/embed.html and README section 嵌入到你的网页). An anti-framing
+# header would silently break every published embed.
+
+# ---------------------------------------------------------------------------
+# 1. Base security headers — apply to every static response.
+#    No anti-framing header by design (see note above).
+# ---------------------------------------------------------------------------
+/*
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: strict-origin-when-cross-origin
+  Permissions-Policy: geolocation=(), microphone=(), camera=()
+
+# ---------------------------------------------------------------------------
+# 2. Preview deployments must never compete with the canonical domain in SERPs.
+#    pages.dev covers both the project root and per-branch/version preview hosts.
+# ---------------------------------------------------------------------------
+https://:project.pages.dev/*
+  X-Robots-Tag: noindex, nofollow
+
+https://:version.:project.pages.dev/*
+  X-Robots-Tag: noindex, nofollow
+
+# ---------------------------------------------------------------------------
+# 3. HTML & documents: always revalidate so a new deploy shows up immediately.
+#    These are small; the win is freshness, not byte savings.
+# ---------------------------------------------------------------------------
+/index.html
+  Cache-Control: public, max-age=0, must-revalidate
+  Link: <https://deanchen.me/jiangshan-map/>; rel=canonical
+
+/topics/*
+  Cache-Control: public, max-age=0, must-revalidate
+
+/sitemap.xml
+  Cache-Control: public, max-age=0, must-revalidate
+
+/robots.txt
+  Cache-Control: public, max-age=0, must-revalidate
+
+# ---------------------------------------------------------------------------
+# 4. Versioned JS/CSS — filename or ?v=<content hash>. A content change always
+#    produces a new URL, so immutable caching is safe and removes revalidation
+#    round-trips for the ~8.9 MB JS payload on repeat visits.
+# ---------------------------------------------------------------------------
+/js/*
+  Cache-Control: public, max-age=31536000, immutable
+
+/css/*
+  Cache-Control: public, max-age=31536000, immutable
+
+# /topics/assets/* also matches the broader /topics/* rule above. Detach the
+# inherited Cache-Control first, otherwise the two max-age values concatenate
+# and browsers honour the first one (max-age=0), defeating immutable caching.
+/topics/assets/*
+  ! Cache-Control
+  Cache-Control: public, max-age=31536000, immutable
+
+# ---------------------------------------------------------------------------
+# 5. Static binary assets (webp relief tiles, mp3, OG cards, favicon) are NOT
+#    content-hashed. Use a bounded TTL so a replacement still reaches users.
+# ---------------------------------------------------------------------------
+/assets/*
+  Cache-Control: public, max-age=604800
+
+/favicon.ico
+  Cache-Control: public, max-age=604800
+
+/manifest.webmanifest
+  Cache-Control: public, max-age=86400
+
+# ---------------------------------------------------------------------------
+# 6. IndexNow verification token — must remain fetchable; cached is fine.
+# ---------------------------------------------------------------------------
+/*.txt
+  Cache-Control: public, max-age=86400
+
+# ---------------------------------------------------------------------------
+# 7. CORS for external tooling / embeds that read GeoJSON over fetch().
+# ---------------------------------------------------------------------------
+/geojson/*
+  Cache-Control: public, max-age=86400
+  Access-Control-Allow-Origin: *
