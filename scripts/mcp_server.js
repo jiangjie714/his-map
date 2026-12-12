@@ -355,7 +355,9 @@ function handleJsonRpcRequest(runtime, msg) {
   }
 }
 
-if (require.main === module) {
+// Starts the stdio JSON-RPC loop. Exported so the npm bin wrapper
+// (packages/mcp/bin) can reuse this exact implementation instead of forking it.
+function serveStdio() {
   let runtime = null;
   const ensureRuntime = () => {
     if (!runtime) runtime = createMcpRuntime();
@@ -386,9 +388,14 @@ if (require.main === module) {
   });
 }
 
+if (require.main === module) {
+  serveStdio();
+}
+
 module.exports = {
   MCP_TOOLS,
   createMcpRuntime,
   executeMcpTool,
   handleJsonRpcRequest,
+  serveStdio,
 };

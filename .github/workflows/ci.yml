@@ -57,5 +57,11 @@ jobs:
       - name: Check responsive UI layout geometry and non-overlap
         run: node scripts/audit_layout.js --check
 
+      - name: Assemble and verify the MCP npm package payload
+        run: |
+          node packages/mcp/scripts/sync_payload.js
+          node packages/mcp/scripts/sync_payload.js --check
+          node packages/mcp/test/smoke.js
+
       - name: Run Atlas Validation Suite
         run: node scripts/validate_atlas.js

@@ -1,0 +1,44 @@
+{
+  "name": "jiangshan-atlas-mcp",
+  "version": "1.6.0",
+  "description": "Zero-dependency MCP server for Jiangshan Historical Atlas (江山时序) — query reigns, polities, prefectures and 2,400-year place lore for any year and Chinese place name.",
+  "keywords": [
+    "mcp",
+    "model-context-protocol",
+    "claude",
+    "cursor",
+    "history",
+    "china",
+    "historical-geography",
+    "gis",
+    "atlas",
+    "jiangshan"
+  ],
+  "license": "MIT",
+  "author": "DeanChensj",
+  "homepage": "https://deanchen.me/jiangshan-map/",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/DeanChensj/jiangshan-map.git",
+    "directory": "packages/mcp"
+  },
+  "bugs": {
+    "url": "https://github.com/DeanChensj/jiangshan-map/issues"
+  },
+  "bin": {
+    "jiangshan-atlas-mcp": "bin/jiangshan-atlas-mcp.js"
+  },
+  "files": [
+    "bin/",
+    "dist/",
+    "README.md"
+  ],
+  "engines": {
+    "node": ">=18"
+  },
+  "scripts": {
+    "sync": "node scripts/sync_payload.js",
+    "prepack": "node scripts/sync_payload.js",
+    "test": "node test/smoke.js"
+  }
+}

@@ -167,17 +167,29 @@ WeChat Official Accounts, Zhihu, and Xiaohongshu do not allow iframes; share the
 **Chronicles of the Realm** works out of the box as a **historical-geography visualization engine for LLMs, MCP Clients, and AI Agents**. Models **never need to guess latitude/longitude coordinates**—simply extract two semantic parameters from a poem or historical text, **`year`** and **`place`**, and the atlas automatically resolves ancient/modern place names, centers the camera, renders dynastic borders and multi-stop trajectories, and opens the **Trace Place** genealogy card:
 
 - **Machine-Readable Specification**: [`llms.txt`](llms.txt)
-- **Zero-Dependency Local MCP Server (`stdio`)**: [`scripts/mcp_server.js`](scripts/mcp_server.js) — add to Claude Desktop, Cursor, Windsurf, or Gemini CLI `mcpServers`:
-  ```json
-  {
-    "mcpServers": {
-      "jiangshan-atlas": {
-        "command": "node",
-        "args": ["/absolute/path/to/jiangshan-map/scripts/mcp_server.js"]
+- **Zero-Dependency MCP Server (`stdio`)**: add to Claude Desktop, Cursor, Windsurf, or Gemini CLI `mcpServers`.
+  - **One-line install (recommended)** — published on npm as [`jiangshan-atlas-mcp`](packages/mcp):
+    ```json
+    {
+      "mcpServers": {
+        "jiangshan-atlas": {
+          "command": "npx",
+          "args": ["-y", "jiangshan-atlas-mcp"]
+        }
       }
     }
-  }
-  ```
+    ```
+  - **Run from source** (after cloning this repo): [`scripts/mcp_server.js`](scripts/mcp_server.js)
+    ```json
+    {
+      "mcpServers": {
+        "jiangshan-atlas": {
+          "command": "node",
+          "args": ["/absolute/path/to/jiangshan-map/scripts/mcp_server.js"]
+        }
+      }
+    }
+    ```
   Exposes 3 native MCP tools (`<5ms` offline response, zero npm dependencies):
   - `inspect_place({ year, place, lang? })`: Returns reigning monarch/era, controlling regime (`polity`), macro-region (`dao/lu/province`), prefecture (`jun/zhou/fu`), modern province/city, 2,400-year `lore`, and shareable deep-link URL.
   - `inspect_person({ person, stop?, lang? })`: Returns a historical figure or monarch's biography, chronological geocoded stops across dynasties, and shareable deep-link URL.

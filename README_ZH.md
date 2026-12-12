@@ -167,17 +167,29 @@
 「江山时序」原生支持作为大语言模型（LLM）、MCP 客户端与 AI Agent 的**历史地理可视化工具**。模型**无需猜测经纬度坐标**，只需从诗词或史料中提取 **`year`（年份）** 与 **`place`（古今地名）** 两个语义参数，地图即可自动完成地名解析、镜头聚焦、疆域政区渲染、轨迹连线与「点地溯源」卡片展开：
 
 - **机器可读说明文档**：[`llms.txt`](llms.txt)
-- **零依赖本地 MCP Server (`stdio`)**：[`scripts/mcp_server.js`](scripts/mcp_server.js) —— 可直接接入 Claude Desktop、Cursor、Windsurf 或 Gemini CLI 的 `mcpServers` 配置（0 第三方依赖，单次查询 `<5ms`）：
-  ```json
-  {
-    "mcpServers": {
-      "jiangshan-atlas": {
-        "command": "node",
-        "args": ["/absolute/path/to/jiangshan-map/scripts/mcp_server.js"]
+- **零依赖 MCP Server（`stdio`）**：可接入 Claude Desktop、Cursor、Windsurf 或 Gemini CLI 的 `mcpServers` 配置（0 第三方依赖，单次查询 `<5ms`）。
+  - **一行命令安装（推荐）**——已发布为 npm 包 [`jiangshan-atlas-mcp`](packages/mcp)：
+    ```json
+    {
+      "mcpServers": {
+        "jiangshan-atlas": {
+          "command": "npx",
+          "args": ["-y", "jiangshan-atlas-mcp"]
+        }
       }
     }
-  }
-  ```
+    ```
+  - **从源码运行**（克隆本仓库后）：[`scripts/mcp_server.js`](scripts/mcp_server.js)
+    ```json
+    {
+      "mcpServers": {
+        "jiangshan-atlas": {
+          "command": "node",
+          "args": ["/absolute/path/to/jiangshan-map/scripts/mcp_server.js"]
+        }
+      }
+    }
+    ```
   原生提供 3 个 MCP 工具：
   - `inspect_place({ year, place, lang? })`：查询任意年份与古今地名/多站路线的在位君主年号、所属政权、州郡政区、现代省市、两千四百年沿革判词与可点击深链 URL。
   - `inspect_person({ person, stop?, lang? })`：查询历史人物或历代帝王的生平纪事时空落点与深链 URL。
