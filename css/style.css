@@ -9568,3 +9568,172 @@ html.theme-bamboo.is-embed body::after {
     animation: none !important;
   }
 }
+
+/* =========================================================================
+   分享弹层（share-popover · 微信 / QQ / 新浪微博 / 复制链接）
+   -------------------------------------------------------------------------
+   挂在顶栏「分享」按钮下，右对齐锚定。微信项切换为二维码子面板（内嵌
+   qrcode-generator 渲染，扫码即可分享当前深链）。纸面浮签风格与其余弹层一致。
+   ========================================================================= */
+.share-popover {
+  position: absolute;
+  top: calc(100% + 6px);
+  right: 12px;
+  width: 268px;
+  background-color: var(--paper-raise);
+  background-image: var(--paper-grain);
+  border: 1px solid var(--hairline-strong);
+  border-radius: var(--r-1);
+  box-shadow: 3px 3px 0 rgba(36, 29, 23, 0.055), 0 0 0 1px rgba(36, 29, 23, 0.05);
+  padding: 6px;
+  z-index: 50;
+}
+
+.share-pop-head {
+  font-size: 10.8px;
+  letter-spacing: 0.08em;
+  color: var(--text-muted);
+  padding: 2px 7px 8px;
+}
+
+.share-pop-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 4px;
+}
+
+.share-pop-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 9px;
+  border: none;
+  border-radius: var(--r-0);
+  background: transparent;
+  color: var(--text-main);
+  font: inherit;
+  font-size: 12.5px;
+  font-weight: 600;
+  cursor: pointer;
+  text-align: left;
+  transition: background 0.15s ease, color 0.15s ease;
+}
+
+.share-pop-item:hover {
+  background: var(--cinnabar-wash);
+  color: var(--cinnabar);
+  box-shadow: inset 2px 0 0 var(--cinnabar);
+}
+
+.share-pop-ico {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  flex-shrink: 0;
+  transition: background 0.15s ease;
+}
+
+.share-pop-ico .btn-svg {
+  color: currentColor;
+}
+
+.share-ico-wechat {
+  background: rgba(64, 160, 90, 0.14);
+  color: #2e8b57;
+}
+.share-ico-qq {
+  background: rgba(46, 125, 220, 0.13);
+  color: #2e7bd6;
+}
+.share-ico-weibo {
+  background: rgba(230, 90, 60, 0.13);
+  color: #d9532b;
+}
+.share-ico-copy {
+  background: rgba(36, 29, 23, 0.06);
+  color: var(--text-muted);
+}
+
+.share-pop-name {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* 微信二维码子面板 */
+.share-qr-panel {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  padding: 0 4px 4px;
+}
+
+.share-qr-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  font-size: 11.5px;
+  font-weight: 600;
+  color: var(--text-secondary);
+}
+
+.share-qr-back {
+  border: none;
+  background: transparent;
+  color: var(--text-muted);
+  font-size: 19px;
+  line-height: 1;
+  padding: 0 5px;
+  cursor: pointer;
+  border-radius: var(--r-0);
+}
+
+.share-qr-back:hover {
+  color: var(--cinnabar);
+  background: var(--cinnabar-wash);
+}
+
+.share-qr-box {
+  padding: 8px;
+  background: #ffffff;
+  border: 1px solid var(--hairline);
+  border-radius: var(--r-0);
+  box-shadow: 0 0 0 1px rgba(36, 29, 23, 0.03);
+}
+
+.share-qr-box canvas {
+  display: block;
+  width: 176px;
+  height: 176px;
+}
+
+.share-qr-hint {
+  font-size: 11px;
+  color: var(--text-muted);
+  text-align: center;
+  line-height: 1.45;
+}
+
+.share-qr-copy {
+  border: 1px solid var(--hairline-strong);
+  background: transparent;
+  color: var(--text-main);
+  font: inherit;
+  font-size: 11.5px;
+  font-weight: 600;
+  padding: 4px 14px;
+  border-radius: var(--r-0);
+  cursor: pointer;
+  transition: border-color 0.15s ease, color 0.15s ease;
+}
+
+.share-qr-copy:hover {
+  border-color: var(--cinnabar);
+  color: var(--cinnabar);
+}

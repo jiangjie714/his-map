@@ -66,6 +66,7 @@ const LAZY_ATTR_ASSETS = [  { attr: 'data-v-hant', datasetKey: 'vHant', relPath:
   { attr: 'data-v-pinyin', datasetKey: 'vPinyin', relPath: 'js/event_pinyin.js' },
   { attr: 'data-v-quiz', datasetKey: 'vQuiz', relPath: 'js/atlas_quiz.js' },
   { attr: 'data-v-api', datasetKey: 'vApi', relPath: 'js/atlas_api.js' },
+  { attr: 'data-v-qrcode', datasetKey: 'vQrcode', relPath: 'js/vendor/qrcode-generator.js' },
 ];
 
 // Lazy bundles that index.html also preloads from an inline script (single-quoted URL).

@@ -2483,11 +2483,37 @@
       const shareLabel = this._id('lbl-share-view');
       if (shareLabel) shareLabel.textContent = this.uiStr('share_view', '分享');
       if (shareBtn) {
-        const shareTitle = this.uiStr('share_view_title', `分享此刻的${this._brandName()}`);
+        const shareTitle = this.uiStr('share_view_title', `分享此刻 · 分享到微信、QQ、微博`);
         shareBtn.title = shareTitle;
         if (typeof shareBtn.setAttribute === 'function') {
           shareBtn.setAttribute('aria-label', shareTitle);
         }
+      }
+      // 分享弹层文案（中/英）
+      const shareZh = (enTxt, zhTxt) => (this.locale === 'en' ? enTxt : this._zh(zhTxt));
+      const shareText = this._id('txt-share-head');
+      if (shareText) shareText.textContent = shareZh('Share this moment', '分享此刻');
+      const shareQrTitle = this._id('txt-share-qr-title');
+      if (shareQrTitle) shareQrTitle.textContent = shareZh('Scan with WeChat', '微信扫码分享');
+      const shareQrHint = this._id('txt-share-qr-hint');
+      if (shareQrHint) shareQrHint.textContent = shareZh(
+        'Open WeChat "Scan" to share this moment',
+        '打开微信「扫一扫」，扫描上方二维码即可分享'
+      );
+      const shareQrCopy = this._id('share-qr-copy');
+      if (shareQrCopy) shareQrCopy.textContent = shareZh('Copy Link', '复制链接');
+      const shareCopyName = this._id('lbl-share-copy');
+      if (shareCopyName) shareCopyName.textContent = shareZh('Copy Link', '复制链接');
+      const shareNameMap = { wechat: ['WeChat', '微信'], qq: ['QQ', 'QQ'], weibo: ['Weibo', '新浪微博'] };
+      const sharePop = this._id('share-popover');
+      if (sharePop && typeof sharePop.querySelectorAll === 'function') {
+        sharePop.querySelectorAll('.share-pop-item').forEach((item) => {
+          const k = item.dataset && item.dataset.share;
+          const pair = shareNameMap[k];
+          if (pair && item.querySelector('.share-pop-name')) {
+            item.querySelector('.share-pop-name').textContent = shareZh(pair[0], pair[1]);
+          }
+        });
       }
       setMoreCopy('sub-more-copy-link', 'Current year, person, or event', '含当前年份、人物或事件定位');
       setMoreCopy('lbl-more-guide', 'About', '关于本站');
@@ -2643,6 +2669,7 @@
       const ariaMap = [
         ['layers-popover', 'Map layers', '地图图层开关'],
         ['more-popover', 'More actions & about', '更多操作与关于'],
+        ['share-popover', 'Share', '分享到'],
         ['challenge-card', 'Ancient Place Quiz', '古地名小试挑战'],
         ['genealogy-card', 'Place administrative genealogy', '古今地点沿革卡片'],
         ['journey-card', 'Historical route overlay', '行迹叠图卡片'],
@@ -11231,12 +11258,14 @@
       const btn = this._id('act-share-view');
       const lbl = this._id('lbl-share-view');
       if (!btn) return;
+      const popover = this._id('share-popover');
+      if (!popover) return;
       let timer = null;
-      const feedback = (ok) => {
+      const feedback = (ok, doneLabel) => {
         if (timer) clearTimeout(timer);
         if (!ok) return;
         btn.classList.add('is-shared');
-        if (lbl) lbl.textContent = this.uiStr('share_view_copied', '已复制');
+        if (lbl) lbl.textContent = this.uiStr('share_view_copied', doneLabel || '已复制');
         timer = setTimeout(() => {
           btn.classList.remove('is-shared');
           if (lbl) lbl.textContent = this.uiStr('share_view', '分享');
@@ -11256,116 +11285,159 @@
         ta.remove();
         return ok;
       };
-      const copyLinkOnly = (url, title) => {
-        if (typeof navigator !== 'undefined' && typeof navigator.share === 'function') {
-          navigator
-            .share({ title, text: title, url })
-            .then(() => feedback(true))
-            .catch(() => {});
-          return;
-        }
+      const copyText = (text, doneLabel) => {
         if (typeof navigator !== 'undefined' && navigator.clipboard && typeof navigator.clipboard.writeText === 'function') {
-          navigator.clipboard.writeText(url).then(() => feedback(true)).catch(() => feedback(legacyCopy(url)));
-        } else {
-          feedback(legacyCopy(url));
+          return navigator.clipboard
+            .writeText(text)
+            .then(() => feedback(true, doneLabel))
+            .catch(() => feedback(legacyCopy(text), doneLabel));
         }
+        return feedback(legacyCopy(text), doneLabel);
+      };
+      const currentUrl = () => {
+        if (!this.challenge && typeof this._writeUrlState === 'function') this._writeUrlState();
+        return typeof window !== 'undefined' && window.location ? window.location.href : '';
       };
 
-      // Generate a share card with the current dynasty/year/person baked in, then
-      // pick the richest channel the browser supports. Every path degrades to a
-      // plain deep link so the button always does something useful.
-      const shareWithCard = (url, title) => {
-        const mod = typeof window !== 'undefined' ? window.JiangshanShareCard : null;
-        if (!mod || typeof mod.render !== 'function') return copyLinkOnly(url, title);
-        let state;
-        try {
-          state = mod.render(this);
-        } catch (_) {
-          return copyLinkOnly(url, title);
+      const qrPanel = this._id('share-qr-panel');
+      const qrCanvas = this._id('share-qr-canvas');
+      const grid = popover.querySelector('.share-pop-grid');
+      const resetPanel = () => {
+        if (qrPanel) qrPanel.classList.add('is-hidden');
+        if (grid) grid.style.display = '';
+      };
+      const closePopover = () => {
+        if (popover.classList.contains('is-hidden')) return false;
+        popover.classList.add('is-hidden');
+        btn.classList.remove('is-active');
+        btn.setAttribute('aria-expanded', 'false');
+        resetPanel();
+        return true;
+      };
+      this._closeSharePopover = closePopover;
+      const openPopover = () => {
+        this._closeLayersPopover();
+        this._closeMorePopover();
+        this._closeLocalePopover();
+        this._closeQuickSearch();
+        const navEl = this._id('nav-bar');
+        if (
+          navEl &&
+          typeof btn.getBoundingClientRect === 'function' &&
+          typeof navEl.getBoundingClientRect === 'function'
+        ) {
+          const btnRect = btn.getBoundingClientRect();
+          const navRect = navEl.getBoundingClientRect();
+          popover.style.right = `${Math.max(8, Math.round(navRect.right - btnRect.right))}px`;
         }
-        if (!state || !state.canvas || typeof File === 'undefined') return copyLinkOnly(url, title);
+        popover.classList.remove('is-hidden');
+        btn.classList.add('is-active');
+        btn.setAttribute('aria-expanded', 'true');
+      };
+      this._openSharePopover = openPopover;
 
-        const done = (messageKey) => {
-          if (messageKey) {
-            if (timer) clearTimeout(timer);
-            btn.classList.add('is-shared');
-            if (lbl) lbl.textContent = this.uiStr(messageKey, '已复制');
-            timer = setTimeout(() => {
-              btn.classList.remove('is-shared');
-              if (lbl) lbl.textContent = this.uiStr('share_view', '分享');
-            }, 1800);
-          } else {
-            feedback(true);
+      const renderQr = () => {
+        if (!qrCanvas || typeof window === 'undefined' || !window.qrcode) return;
+        const url = currentUrl();
+        let qr;
+        try {
+          qr = window.qrcode(0, 'M');
+          qr.addData(url);
+          qr.make();
+        } catch (_) {
+          return;
+        }
+        const n = qr.getModuleCount();
+        const pad = 8;
+        const cell = Math.max(2, Math.floor((176 - pad * 2) / n));
+        const dim = pad * 2 + cell * n;
+        qrCanvas.width = dim;
+        qrCanvas.height = dim;
+        const ctx = qrCanvas.getContext('2d');
+        ctx.fillStyle = '#ffffff';
+        ctx.fillRect(0, 0, dim, dim);
+        ctx.fillStyle = '#20241f';
+        for (let r = 0; r < n; r++) {
+          for (let c = 0; c < n; c++) {
+            if (qr.isDark(r, c)) ctx.fillRect(pad + c * cell, pad + r * cell, cell, cell);
           }
-        };
-
-        return mod.canvasToBlob(state.canvas).then((blob) => {
-          if (!blob) return copyLinkOnly(url, title);
-          const nav = typeof navigator !== 'undefined' ? navigator : null;
-          const file = new File([blob], 'jiangshan-moment.png', { type: 'image/png' });
-
-          // Mobile: native share sheet with the generated image attached.
-          if (nav && typeof nav.share === 'function' && typeof nav.canShare === 'function') {
-            let canShareFiles = false;
-            try { canShareFiles = nav.canShare({ files: [file] }); } catch (_) {}
-            if (canShareFiles) {
-              return nav
-                .share({ title, text: title, url, files: [file] })
-                .then(() => done())
-                .catch(() => copyLinkOnly(url, title));
-            }
-          }
-
-          // Desktop Chrome/Safari: copy the PNG to clipboard so it can be pasted
-          // straight into a chat. The deep link stays in the card footer.
-          if (nav && nav.clipboard && typeof nav.clipboard.write === 'function' && typeof window.ClipboardItem === 'function') {
-            let item;
-            try { item = new window.ClipboardItem({ 'image/png': blob }); } catch (_) {}
-            if (item) {
-              return nav.clipboard
-                .write([item])
-                .then(() => done('share_view_img_copied'))
-                .catch(() => copyLinkOnly(url, title));
-            }
-          }
-
-          // Last resort: save the PNG locally and still copy the deep link.
-          if (state.dataUrl && typeof document !== 'undefined' && document.body) {
-            const a = document.createElement('a');
-            a.href = state.dataUrl;
-            a.download = 'jiangshan-moment.png';
-            document.body.appendChild(a);
-            try { a.click(); } catch (_) {}
-            a.remove();
-          }
-          if (nav && nav.clipboard && typeof nav.clipboard.writeText === 'function') {
-            return nav.clipboard
-              .writeText(url)
-              .then(() => done('share_view_img_saved'))
-              .catch(() => feedback(legacyCopy(url)));
-          }
-          feedback(legacyCopy(url));
-        }).catch(() => copyLinkOnly(url, title));
+        }
+      };
+      const showQr = () => {
+        if (grid) grid.style.display = 'none';
+        if (qrPanel) qrPanel.classList.remove('is-hidden');
+        if (window.qrcode) {
+          renderQr();
+          return;
+        }
+        this._loadScriptOnce(this._lazyAssetUrl('js/vendor/qrcode-generator.js', 'vQrcode'))
+          .then(renderQr)
+          .catch(() => {});
       };
 
       btn.addEventListener('click', (e) => {
         e.preventDefault();
         e.stopPropagation();
-        if (!this.challenge && typeof this._writeUrlState === 'function') this._writeUrlState();
-        const url = typeof window !== 'undefined' && window.location ? window.location.href : '';
-        if (!url) return;
-        const title = this._shareViewTitle();
+        if (popover.classList.contains('is-hidden')) openPopover();
+        else closePopover();
+      });
 
-        if (typeof window !== 'undefined' && window.JiangshanShareCard) {
-          shareWithCard(url, title);
-          return;
+      document.addEventListener('pointerdown', (e) => {
+        if (
+          !popover.classList.contains('is-hidden') &&
+          !popover.contains(e.target) &&
+          !btn.contains(e.target)
+        ) {
+          closePopover();
         }
-        // Lazy-load the card module only when a user actually taps share, so the
-        // first-paint bundle stays unchanged.
-        this._loadScriptOnce(this._lazyAssetUrl('js/atlas_share_card.js', 'vShareCard')).then(() => {
-          shareWithCard(url, title);
+      });
+
+      popover.querySelectorAll('.share-pop-item').forEach((item) => {
+        item.addEventListener('click', (e) => {
+          e.stopPropagation();
+          const kind = item.dataset && item.dataset.share;
+          const url = currentUrl();
+          const title = this._shareViewTitle();
+          const enc = encodeURIComponent;
+          if (kind === 'copy') {
+            copyText(url, this.uiStr('share_view_copied', '已复制'));
+            const name = this._id('lbl-share-copy');
+            if (name) {
+              const doneTxt = this.uiStr('share_view_copied', '已复制');
+              const baseTxt = this.locale === 'en' ? 'Copy Link' : this._zh('复制链接');
+              name.textContent = doneTxt;
+              setTimeout(() => {
+                name.textContent = baseTxt;
+              }, 1600);
+            }
+          } else if (kind === 'qq') {
+            const shareUrl = `https://connect.qq.com/widget/shareqq/index.html?url=${enc(url)}&title=${enc(title)}&summary=${enc(title)}`;
+            window.open(shareUrl, '_blank', 'noopener,width=720,height=560');
+            closePopover();
+          } else if (kind === 'weibo') {
+            const shareUrl = `https://service.weibo.com/share/share.php?url=${enc(url)}&title=${enc(title)}`;
+            window.open(shareUrl, '_blank', 'noopener,width=720,height=560');
+            closePopover();
+          } else if (kind === 'wechat') {
+            showQr();
+          }
         });
       });
+
+      const qrBack = this._id('share-qr-back');
+      if (qrBack) {
+        qrBack.addEventListener('click', (e) => {
+          e.stopPropagation();
+          resetPanel();
+        });
+      }
+      const qrCopy = this._id('share-qr-copy');
+      if (qrCopy) {
+        qrCopy.addEventListener('click', (e) => {
+          e.stopPropagation();
+          copyText(currentUrl(), this.uiStr('share_view_copied', '已复制'));
+        });
+      }
     }
 
     _resetMoreCopyUi() {
@@ -11419,6 +11491,7 @@
     _dismissTopOverlay() {
       if (this._closeFeedbackModal && this._closeFeedbackModal()) return true;
       if (this._closeMobileYearEditor && this._closeMobileYearEditor()) return true;
+      if (this._closeSharePopover && this._closeSharePopover()) return true;
       if (this._closeLocalePopover && this._closeLocalePopover()) return true;
       if (this._closeMorePopover && this._closeMorePopover()) return true;
       if (this._closeLayersPopover()) return true;
@@ -11764,6 +11837,7 @@
           this._closeLayersPopover();
           this._closeMorePopover();
           this._closeLocalePopover();
+          if (this._closeSharePopover) this._closeSharePopover();
         };
         if (searchBox) {
           searchBox.addEventListener('click', (e) => {
