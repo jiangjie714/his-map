@@ -10,9 +10,17 @@ const TOPICS_DIR = path.join(ROOT, 'topics');
 const TOPICS_ASSETS_DIR = path.join(TOPICS_DIR, 'assets');
 const DATA_TOPICS_DIR = path.join(ROOT, 'data', 'topics');
 const SOURCES_DIR = path.join(ROOT, 'data', 'sources');
-const BASE_URL = 'https://deanchen.me/jiangshan-map';
-const LASTMOD = '2026-11-18';
-const PERSON_MONOG_MIN_EVENTS = 5;
+// Canonical origin for generated canonical/OG links, sitemap and embeds.
+// Override with JIANGSHAN_BASE_URL when deploying under a different domain
+// (e.g. Cloudflare Pages). Keep the trailing slash out; default is unchanged.
+const BASE_URL = (process.env.JIANGSHAN_BASE_URL || 'https://deanchen.me/jiangshan-map').replace(/\/+$/, '');
+// Date of the last data/content revision (not the build date). Bump this when
+// curated history data changes so sitemap lastmod stays meaningful to crawlers.
+const LASTMOD = '2026-12-11';
+// Figures with at least 3 curated life events get a standalone, indexable page.
+// Every such profile also carries a 90+ character biography, so the generated
+// monograph has enough unique content to avoid thin-page quality signals.
+const PERSON_MONOG_MIN_EVENTS = 3;
 
 function isStandalonePersonMonograph(p) {
   return Boolean(

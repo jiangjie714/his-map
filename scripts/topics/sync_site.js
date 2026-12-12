@@ -35,6 +35,8 @@ function computeSitemapXml(
     { loc: `${BASE_URL}/topics/places.html`, priority: '0.94' },
     { loc: `${BASE_URL}/topics/about.html`, priority: '0.92' },
     { loc: `${BASE_URL}/topics/about-en.html`, priority: '0.91' },
+    { loc: `${BASE_URL}/topics/embed.html`, priority: '0.9' },
+    { loc: `${BASE_URL}/topics/embed-en.html`, priority: '0.88' },
     ...storyMeta.map((s) => ({ loc: s.url, priority: '0.92' })),
     ...featuredMeta.map((f) => ({ loc: f.url, priority: '0.9' })),
     ...dynMeta.map((d) => ({ loc: d.url, priority: '0.9' })),

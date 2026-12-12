@@ -28,6 +28,7 @@ const { buildPlacePage } = require('./topics/pages/place');
 const { buildPlacesIndexPage } = require('./topics/pages/places_index');
 const { buildTopicsIndexPage } = require('./topics/pages/index_page');
 const { buildAboutPage } = require('./topics/pages/about');
+const { buildEmbedGalleryPage } = require('./topics/pages/embed_gallery');
 const { computeSitemapXml, computeIndexHtml } = require('./topics/sync_site');
 
 function buildPeerCooccurrenceMap(stdPersons, dynasties, loreData, eventsByKey, ctrl) {
@@ -510,6 +511,8 @@ function generateAllOutputs() {
   };
   const aboutZhPage = buildAboutPage({ ...aboutArgs, lang: 'zh' });
   const aboutEnPage = buildAboutPage({ ...aboutArgs, lang: 'en' });
+  const embedGalleryZhPage = buildEmbedGalleryPage({ dynasties, assetHashes, lang: 'zh' });
+  const embedGalleryEnPage = buildEmbedGalleryPage({ dynasties, assetHashes, lang: 'en' });
 
   const allTopicPages = [
     ...dynPages,
@@ -523,6 +526,8 @@ function generateAllOutputs() {
     indexPage,
     aboutZhPage,
     aboutEnPage,
+    embedGalleryZhPage,
+    embedGalleryEnPage,
   ];
   const sitemapRes = computeSitemapXml(
     dynMeta,
@@ -585,7 +590,7 @@ function runCheck(outputs) {
 
   const { counts } = outputs;
   const totalPages =
-    counts.dyn + counts.story + counts.journey + counts.featured + counts.person + counts.place + 5;
+    counts.dyn + counts.story + counts.journey + counts.featured + counts.person + counts.place + 7;
   console.log(
     `✓ Verified ${totalPages} generated topic pages; tracked sitemap.xml and index.html are up to date`
   );
@@ -618,7 +623,7 @@ function runWrite(outputs, { htmlOnly = false } = {}) {
     ? '(HTML-only deploy build)'
     : `and index.html (${counts.sitemapUrls} static URLs added to sitemap.xml)`;
   console.log(
-    `✓ Generated ${counts.dyn} dynasty pages, ${counts.story} storyline pages, ${counts.journey} journey pages, ${counts.featured} featured pages, ${counts.person} person/relic pages, ${counts.place} place pages, persons.html, places.html, about.html, about-en.html, ${syncSuffix}`
+    `✓ Generated ${counts.dyn} dynasty pages, ${counts.story} storyline pages, ${counts.journey} journey pages, ${counts.featured} featured pages, ${counts.person} person/relic pages, ${counts.place} place pages, persons.html, places.html, about.html, about-en.html, embed.html, embed-en.html, ${syncSuffix}`
   );
   return 0;
 }

@@ -152,7 +152,7 @@ function auditAllTopics(outputs = generateAllOutputs()) {
     featuredTopics.length +
     standalonePersons.length +
     (placesCatalog || []).length +
-    5;
+    7;
   if (htmlFiles.length !== expectedPageTotal) {
     fail('topics/', `Unexpected HTML file count: ${htmlFiles.length} (expected ${expectedPageTotal})`);
   }
