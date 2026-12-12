@@ -1,16 +1,29 @@
-/* Shared stylesheet for Jiangshan Historical Atlas Topic Monographs (江山时序 · 专题图志) */
+/* Shared stylesheet for 山河志 Topic Monographs (山河志 · 专题图志)
+   宣纸水墨：纸是底、墨是字、朱是批注。规则与 css/style.css 同一套 ——
+   圆角只 0/2/3/4，投影只有"阴刻线"与"淡墨围"，强调色只有朱。 */
 :root {
-  --bg-paper: #efe9dc;
-  --bg-card: #faf6ed;
-  --bg-elevated: #fdfaf3;
-  --ink-main: #2b2622;
-  --ink-secondary: #5a5147;
-  --ink-muted: #786d60;
-  --vermilion: #b5452f;
-  --vermilion-hover: #94321e;
-  --hairline: rgba(90, 74, 58, 0.2);
-  --hairline-strong: rgba(90, 74, 58, 0.34);
+  --bg-paper: #f2ece0;
+  --bg-card: #f7f3ea;
+  --bg-elevated: #fbf7ee;
+  --paper-deep: #e8dfcd;
+  --ink-main: #241d17;
+  --ink-secondary: #574c40;
+  --ink-muted: #8a7d6c;
+  --ink-ghost: rgba(36, 29, 23, 0.055);
+  --vermilion: #a8321d;
+  --cinnabar: #a8321d;
+  --vermilion-hover: #8d2a17;
+  --cinnabar-wash: rgba(168, 50, 29, 0.085);
+  --hairline: rgba(36, 29, 23, 0.13);
+  --hairline-strong: rgba(36, 29, 23, 0.26);
   --accent-teal: #275d52;
+  --r-1: 2px;
+  --r-2: 3px;
+  --r-3: 4px;
+  --press: inset 0 1px 0 rgba(255, 253, 247, 0.72), inset 0 -1px 0 rgba(36, 29, 23, 0.1);
+  --paper-grain:
+    repeating-linear-gradient(0deg, rgba(36, 29, 23, 0.016) 0 1px, transparent 1px 44px),
+    repeating-linear-gradient(96deg, rgba(120, 96, 68, 0.014) 0 1px, transparent 1px 137px);
   --serif-stack: "Noto Serif SC", "Songti SC", "STSong", "PingFang SC", "Microsoft YaHei", serif;
 }
 
@@ -26,22 +39,23 @@ html {
 body {
   margin: 0;
   padding: 0;
-  background: var(--bg-paper);
+  background-color: var(--bg-paper);
+  background-image: var(--paper-grain);
   color: var(--ink-main);
   font-family: var(--serif-stack);
   line-height: 1.72;
   -webkit-font-smoothing: antialiased;
 }
 
-/* Sticky Xuan-Paper Header */
+/* Sticky 天头 */
 .top-bar {
   position: sticky;
   top: 0;
   z-index: 20;
-  background: rgba(240, 234, 222, 0.94);
-  backdrop-filter: blur(8px);
-  -webkit-backdrop-filter: blur(8px);
-  border-bottom: 1px solid var(--hairline);
+  background-color: var(--bg-elevated);
+  background-image: var(--paper-grain);
+  border-bottom: 1px solid var(--hairline-strong);
+  box-shadow: var(--press);
 }
 
 .top-bar-inner {
@@ -65,13 +79,15 @@ body {
   font-size: 1.04rem;
 }
 
+/* 朱文印：朱底留白字 */
 .seal-badge {
-  background: var(--vermilion);
-  color: #fff8ee;
-  padding: 0.16rem 0.52rem;
-  border-radius: 4px;
-  font-size: 0.9rem;
-  letter-spacing: 0.06em;
+  background: var(--cinnabar);
+  color: #fbf6ec;
+  padding: 0.14rem 0.5rem;
+  border-radius: var(--r-1);
+  font-size: 0.88rem;
+  letter-spacing: 0.1em;
+  box-shadow: inset 0 0 0 1px rgba(120, 28, 14, 0.5);
 }
 
 .top-nav {
@@ -85,17 +101,22 @@ body {
 .top-nav a {
   color: var(--ink-secondary);
   text-decoration: none;
-  padding: 0.24rem 0.58rem;
-  border-radius: 5px;
+  padding: 0.22rem 0.55rem;
+  border-radius: 0;
   border: 1px solid transparent;
   transition: color 0.14s, border-color 0.14s, background 0.14s;
 }
 
-.top-nav a:hover,
+.top-nav a:hover {
+  color: var(--cinnabar);
+  background: var(--cinnabar-wash);
+  box-shadow: inset 2px 0 0 var(--cinnabar);
+}
+
 .top-nav a.is-current {
-  color: var(--vermilion);
-  border-color: var(--hairline);
-  background: var(--bg-card);
+  color: var(--cinnabar);
+  border-color: rgba(168, 50, 29, 0.38);
+  background: transparent;
 }
 
 .hant-toggle-btn {
@@ -105,7 +126,7 @@ body {
   font-weight: 600;
   line-height: 1.2;
   padding: 0.26rem 0.65rem;
-  border-radius: 999px;
+  border-radius: 0;
   border: 1px solid var(--hairline-strong);
   background: var(--bg-elevated);
   color: var(--ink-secondary);
@@ -114,14 +135,15 @@ body {
 }
 
 .hant-toggle-btn:hover {
-  color: var(--vermilion);
-  border-color: var(--vermilion);
+  color: var(--cinnabar);
+  border-color: rgba(168, 50, 29, 0.5);
+  background: var(--cinnabar-wash);
 }
 
 .hant-toggle-btn[aria-pressed="true"] {
-  background: var(--vermilion);
-  border-color: var(--vermilion);
-  color: #fff9f0;
+  background: var(--ink-main);
+  border-color: var(--ink-main);
+  color: #f7f3ea;
 }
 
 .top-nav a.lang-switch-link {
@@ -129,16 +151,16 @@ body {
   font-weight: 600;
   line-height: 1.2;
   padding: 0.25rem 0.62rem;
-  border-radius: 999px;
+  border-radius: 0;
   border: 1px solid var(--hairline-strong);
   background: var(--bg-elevated);
   color: var(--ink-secondary);
 }
 
 .top-nav a.lang-switch-link:hover {
-  color: var(--vermilion);
-  border-color: var(--vermilion);
-  background: var(--bg-elevated);
+  color: var(--cinnabar);
+  border-color: rgba(168, 50, 29, 0.5);
+  background: var(--cinnabar-wash);
 }
 
 /* Shell & Responsive Two-Column Monograph Layout */
@@ -156,19 +178,21 @@ body {
   min-width: 0;
 }
 
+/* 目录 = 书页边栏：纸列 + 左朱栏，无卡片感 */
 .topic-toc {
-  background: var(--bg-card);
-  border: 1px solid var(--hairline);
-  border-radius: 8px;
-  padding: 0.85rem 0.9rem;
+  background: transparent;
+  border: none;
+  border-left: 2px solid var(--cinnabar);
+  border-radius: 0;
+  padding: 0.15rem 0 0.15rem 0.9rem;
 }
 
 .toc-heading {
   font-size: 0.8rem;
-  font-weight: 700;
-  letter-spacing: 0.08em;
+  font-weight: 600;
+  letter-spacing: 0.18em;
   color: var(--ink-muted);
-  padding: 0 0.45rem 0.45rem;
+  padding: 0 0.45rem 0.45rem 0;
   margin-bottom: 0.4rem;
   border-bottom: 1px solid var(--hairline);
 }
@@ -188,44 +212,44 @@ body {
   line-height: 1.45;
   color: var(--ink-secondary);
   text-decoration: none;
-  padding: 0.3rem 0.5rem 0.3rem 0.6rem;
-  border-left: 2.5px solid transparent;
-  border-radius: 0 5px 5px 0;
+  padding: 0.28rem 0.4rem 0.28rem 0.55rem;
+  border-left: 2px solid transparent;
+  margin-left: -0.9rem;
+  border-radius: 0;
   transition: color 0.14s, background 0.14s, border-color 0.14s;
 }
 
 .toc-link:hover {
-  color: var(--vermilion);
-  background: rgba(181, 69, 47, 0.06);
+  color: var(--cinnabar);
+  background: var(--cinnabar-wash);
 }
 
 .toc-link.is-active {
-  color: var(--vermilion);
-  font-weight: 700;
-  border-left-color: var(--vermilion);
-  background: rgba(181, 69, 47, 0.08);
+  color: var(--cinnabar);
+  font-weight: 600;
+  border-left-color: var(--cinnabar);
+  background: var(--cinnabar-wash);
 }
 
 .toc-prevnext {
   margin-top: 0.7rem;
   padding-top: 0.65rem;
-  border-top: 1px dashed var(--hairline);
+  border-top: 1px solid var(--hairline);
   display: flex;
   flex-direction: column;
-  gap: 0.35rem;
+  gap: 0.3rem;
 }
 
 .toc-prevnext a {
   font-size: 0.82rem;
   color: var(--ink-secondary);
   text-decoration: none;
-  padding: 0.2rem 0.45rem;
-  border-radius: 4px;
+  padding: 0.18rem 0;
+  border-radius: 0;
 }
 
 .toc-prevnext a:hover {
-  color: var(--vermilion);
-  background: rgba(181, 69, 47, 0.06);
+  color: var(--cinnabar);
 }
 
 @media (min-width: 1080px) {
@@ -279,7 +303,7 @@ body {
   .toc-link {
     border-left: none;
     border-bottom: 2px solid transparent;
-    border-radius: 5px;
+    border-radius: var(--r-1);
     padding: 0.22rem 0.55rem;
     flex-shrink: 0;
   }
@@ -311,14 +335,14 @@ body {
   text-decoration: underline;
 }
 
+/* 卷首：不再是一张卡片，而是一段"题记" —— 上缘一道墨线，正文直接落在纸上 */
 .hero-card {
-  background: var(--bg-card);
-  border: 1px solid var(--hairline);
-  border-left: 4px solid var(--vermilion);
-  border-radius: 8px;
-  padding: 1.35rem 1.5rem;
+  background: transparent;
+  border: none;
+  border-top: 2px solid var(--ink-main);
+  border-radius: 0;
+  padding: 1.15rem 0 0;
   margin-bottom: 1.45rem;
-  box-shadow: 0 2px 10px rgba(43, 38, 34, 0.045);
 }
 
 h1 {
@@ -346,10 +370,11 @@ h1 {
 
 .person-bio-card {
   margin: 0.65rem 0 0.85rem;
-  padding: 0.68rem 0.88rem;
-  border-radius: 7px;
-  background: linear-gradient(135deg, rgba(181, 69, 47, 0.08), rgba(156, 99, 23, 0.05));
-  border: 1px solid rgba(181, 69, 47, 0.24);
+  padding: 0.6rem 0.85rem;
+  border-radius: 0;
+  background: var(--cinnabar-wash);
+  border: none;
+  border-left: 2px solid var(--cinnabar);
 }
 
 .person-bio-head {
@@ -364,12 +389,12 @@ h1 {
   display: inline-block;
   font-family: var(--serif-stack);
   font-size: 0.72rem;
-  font-weight: 700;
-  color: #fffaf2;
-  background: #9e3a22;
-  padding: 0.08rem 0.45rem;
-  border-radius: 4px;
-  letter-spacing: 0.06em;
+  font-weight: 600;
+  color: #fbf6ec;
+  background: var(--cinnabar);
+  padding: 0.06rem 0.42rem;
+  border-radius: var(--r-1);
+  letter-spacing: 0.1em;
   line-height: 1.45;
 }
 
@@ -397,7 +422,7 @@ h1 {
 .meta-pills .camp-badge {
   font-size: 0.84rem;
   padding: 0.24rem 0.72rem;
-  border-radius: 999px;
+  border-radius: 0;
   margin-right: 0;
 }
 
@@ -405,7 +430,7 @@ h1 {
   background: #ece3d2;
   border: 1px solid var(--hairline);
   padding: 0.2rem 0.65rem;
-  border-radius: 999px;
+  border-radius: 0;
   font-size: 0.84rem;
   color: var(--ink-main);
 }
@@ -425,7 +450,7 @@ h1 {
 .related-chip {
   display: inline-block;
   padding: 0.16rem 0.58rem;
-  border-radius: 5px;
+  border-radius: var(--r-1);
   border: 1px solid var(--hairline);
   background: var(--bg-elevated);
   color: var(--ink-secondary);
@@ -435,19 +460,21 @@ h1 {
 }
 
 .related-chip:hover {
-  color: var(--vermilion);
-  border-color: var(--vermilion);
-  background: #fffdf8;
+  color: var(--cinnabar);
+  border-color: rgba(168, 50, 29, 0.5);
+  background: var(--cinnabar-wash);
 }
 
 /* Section Cards */
+/* 章节：从"卡片"改成"栏" —— 一条上缘墨线 + 纸底，没有边框围合 */
 .section-card {
-  background: var(--bg-card);
-  border: 1px solid var(--hairline);
-  border-radius: 8px;
-  padding: 1.25rem 1.4rem;
-  margin-bottom: 1.4rem;
-  box-shadow: 0 2px 10px rgba(43, 38, 34, 0.045);
+  background: transparent;
+  border: none;
+  border-top: 1px solid var(--hairline-strong);
+  border-radius: 0;
+  padding: 1.25rem 0 0;
+  margin-bottom: 1.6rem;
+  box-shadow: none;
 }
 
 .section-card > h2 {
@@ -462,7 +489,7 @@ h1 {
   top: 0.2em;
   bottom: 0.56em;
   width: 3px;
-  border-radius: 2px;
+  border-radius: var(--r-1);
   background: var(--vermilion);
 }
 
@@ -485,7 +512,7 @@ blockquote.poem-box {
   padding: 0.85rem 1.15rem;
   background: #efe7d6;
   border-left: 4px solid var(--accent-teal);
-  border-radius: 4px;
+  border-radius: var(--r-1);
   font-size: 1.03rem;
 }
 
@@ -510,7 +537,7 @@ blockquote.poem-box cite {
   flex: 1 1 220px;
   max-width: 340px;
   padding: 0.38rem 0.72rem;
-  border-radius: 6px;
+  border-radius: var(--r-1);
   border: 1px solid var(--hairline-strong);
   background: var(--bg-elevated);
   color: var(--ink-main);
@@ -521,14 +548,14 @@ blockquote.poem-box cite {
 }
 
 .table-filter-input:focus {
-  border-color: var(--vermilion);
-  box-shadow: 0 0 0 2px rgba(181, 69, 47, 0.12);
+  border-color: rgba(168, 50, 29, 0.55);
+  box-shadow: inset 2px 0 0 var(--cinnabar);
 }
 
 .table-filter-clear {
   appearance: none;
   padding: 0.32rem 0.65rem;
-  border-radius: 5px;
+  border-radius: var(--r-1);
   border: 1px solid var(--hairline);
   background: transparent;
   color: var(--ink-secondary);
@@ -755,21 +782,22 @@ table.data-table a:hover {
   color: var(--ink-main);
   text-decoration: none;
   padding: 0.28rem 0.68rem;
-  border-radius: 6px;
+  border-radius: var(--r-1);
   font-size: 0.86rem;
 }
 
 .chip-link:hover {
-  border-color: var(--vermilion);
-  color: var(--vermilion);
-  background: #fffdf8;
+  border-color: rgba(168, 50, 29, 0.5);
+  color: var(--cinnabar);
+  background: var(--cinnabar-wash);
 }
 
 .stop-card {
-  border: 1px solid var(--hairline);
-  border-radius: 6px;
-  padding: 0.9rem 1.05rem;
-  margin-bottom: 0.85rem;
+  border: none;
+  border-left: 2px solid var(--hairline-strong);
+  border-radius: 0;
+  padding: 0.35rem 0 0.35rem 1.05rem;
+  margin-bottom: 1.1rem;
   background: var(--bg-elevated);
 }
 
@@ -829,7 +857,7 @@ table.data-table a:hover {
   position: relative;
   border: none;
   border-bottom: 1px dashed rgba(90, 74, 58, 0.22);
-  border-radius: 6px;
+  border-radius: var(--r-1);
   padding: 0.85rem 0.9rem;
   margin-bottom: 0;
   background: transparent;
@@ -860,8 +888,8 @@ table.data-table a:hover {
   line-height: 1;
   background: var(--bg-elevated);
   color: var(--vermilion);
-  border: 1.5px solid rgba(181, 69, 47, 0.52);
-  box-shadow: 0 0 0 3px var(--bg-card);
+  border: 1.5px solid rgba(168, 50, 29, 0.55);
+  box-shadow: none;
 }
 
 .stop-timeline .stop-card:first-child .stop-index,
@@ -899,7 +927,7 @@ table.data-table a:hover {
   font-size: 0.78rem;
   color: var(--ink-muted);
   padding: 0.04rem 0.44rem;
-  border-radius: 4px;
+  border-radius: var(--r-1);
   background: rgba(90, 74, 58, 0.075);
   line-height: 1.45;
 }
@@ -925,7 +953,7 @@ table.data-table a:hover {
   font-size: 0.76rem;
   font-weight: 500;
   padding: 0.08rem 0.46rem;
-  border-radius: 4px;
+  border-radius: var(--r-1);
   border: 1px solid rgba(90, 74, 58, 0.2);
   background: transparent;
   color: var(--ink-muted);
@@ -980,7 +1008,7 @@ table.data-table a:hover {
   color: var(--ink-secondary);
   background: rgba(90, 74, 58, 0.065);
   border: 1px solid rgba(90, 74, 58, 0.14);
-  border-radius: 4px;
+  border-radius: var(--r-1);
   padding: 0.12rem 0.48rem;
 }
 
@@ -1003,7 +1031,7 @@ table.data-table a:hover {
   flex-direction: column;
   gap: 0.38rem;
   padding: 0.88rem 1rem;
-  border-radius: 7px;
+  border-radius: var(--r-2);
   background: var(--bg-elevated);
   border: 1px solid var(--hairline);
   border-left: 3px solid var(--vermilion);
@@ -1017,9 +1045,9 @@ table.data-table a:hover {
 }
 
 .topic-card:hover {
-  border-color: rgba(181, 69, 47, 0.45);
-  background: #fffdf8;
-  box-shadow: 0 3px 10px rgba(43, 38, 34, 0.06);
+  border-color: rgba(168, 50, 29, 0.45);
+  background: var(--cinnabar-wash);
+  box-shadow: inset 3px 0 0 var(--cinnabar);
 }
 
 .topic-card.is-teal:hover {
@@ -1056,7 +1084,7 @@ table.data-table a:hover {
   color: var(--ink-muted);
   background: rgba(90, 74, 58, 0.075);
   padding: 0.04rem 0.44rem;
-  border-radius: 4px;
+  border-radius: var(--r-1);
   white-space: nowrap;
   flex-shrink: 0;
 }
@@ -1087,7 +1115,7 @@ table.data-table a:hover {
   font-size: 0.76rem;
   font-weight: 600;
   padding: 0.1rem 0.48rem;
-  border-radius: 4px;
+  border-radius: var(--r-1);
   margin-right: 0.38rem;
 }
 
@@ -1151,7 +1179,7 @@ table.data-table a:hover {
   color: var(--vermilion);
   background: rgba(181, 69, 47, 0.1);
   border: 1px solid rgba(181, 69, 47, 0.3);
-  border-radius: 4px;
+  border-radius: var(--r-1);
   text-decoration: none;
 }
 
@@ -1168,7 +1196,7 @@ table.data-table a:hover {
   font-size: 0.81rem;
   line-height: 1.3;
   padding: 0.2rem 0.58rem;
-  border-radius: 999px;
+  border-radius: 0;
   border: 1px solid var(--hairline);
   background: var(--bg-elevated);
   color: var(--ink-secondary);
@@ -1193,7 +1221,7 @@ table.data-table a:hover {
   font-size: 0.74rem;
   font-weight: 600;
   padding: 0.08rem 0.45rem;
-  border-radius: 4px;
+  border-radius: var(--r-1);
   border: 1px solid var(--hairline);
   background: #ece3d2;
   color: var(--ink-secondary);
@@ -1230,7 +1258,7 @@ table.data-table a:hover {
 .person-peer-card {
   background: var(--bg-elevated);
   border: 1px solid var(--hairline);
-  border-radius: 6px;
+  border-radius: var(--r-1);
   padding: 0.78rem 0.92rem;
   display: flex;
   flex-direction: column;
@@ -1280,7 +1308,7 @@ table.data-table a:hover {
   color: var(--accent-teal);
   background: rgba(39, 93, 82, 0.08);
   border: 1px solid rgba(39, 93, 82, 0.25);
-  border-radius: 999px;
+  border-radius: 0;
   padding: 0.06rem 0.48rem;
   white-space: nowrap;
 }
@@ -1303,7 +1331,7 @@ table.data-table a:hover {
 .person-peer-actions a {
   display: inline-block;
   padding: 0.16rem 0.58rem;
-  border-radius: 5px;
+  border-radius: var(--r-1);
   border: 1px solid var(--hairline);
   background: var(--bg-card);
   color: var(--ink-secondary);
@@ -1351,7 +1379,7 @@ table.data-table a:hover {
   padding: 0.4rem 0.75rem;
   background: #ece3d1;
   border-left: 4px solid var(--vermilion);
-  border-radius: 4px;
+  border-radius: var(--r-1);
   font-size: 1.02rem;
   font-weight: 700;
   color: var(--ink-main);
@@ -1367,14 +1395,15 @@ table.data-table a:hover {
   margin-left: 0.5rem;
 }
 
-/* Embedded Map Card */
+/* Embedded Map Frame —— 这是"贴进书页的一幅图"，所以保留一个细框，
+   但框是墨线不是卡片，且不留圆角与投影。 */
 .embed-card {
-  background: var(--bg-card);
-  border: 1px solid var(--hairline);
-  border-radius: 8px;
+  background: transparent;
+  border: 1px solid var(--hairline-strong);
+  border-radius: 0;
   padding: 0.65rem 0.9rem 0.9rem;
   margin-bottom: 1.45rem;
-  box-shadow: 0 2px 10px rgba(43, 38, 34, 0.045);
+  box-shadow: none;
 }
 
 .embed-header {
@@ -1408,7 +1437,7 @@ a.embed-open-link:hover {
   width: 100%;
   height: 500px;
   border: 1px solid var(--hairline);
-  border-radius: 6px;
+  border-radius: var(--r-1);
   overflow: hidden;
   background: #efe7d6;
 }
@@ -1558,7 +1587,7 @@ a.embed-open-link:hover {
   background: var(--bg-elevated);
   border: 1px solid var(--hairline);
   border-left: 4px solid var(--accent-teal);
-  border-radius: 6px;
+  border-radius: var(--r-1);
   padding: 0.75rem 1rem;
 }
 
@@ -1582,7 +1611,7 @@ a.embed-open-link:hover {
   padding: 0.72rem 1rem;
   background: var(--bg-card);
   border: 1px solid var(--hairline);
-  border-radius: 8px;
+  border-radius: var(--r-3);
   display: flex;
   flex-wrap: wrap;
   align-items: center;
@@ -1604,7 +1633,7 @@ a.embed-open-link:hover {
   align-items: center;
   gap: 6px;
   padding: 5px 12px;
-  border-radius: 999px;
+  border-radius: 0;
   background: var(--bg-card);
   border: 1px solid rgba(181, 69, 47, 0.35);
   color: var(--ink-main);
@@ -1663,7 +1692,7 @@ footer.page-footer a:hover {
 .about-feature-card {
   background: var(--bg-elevated);
   border: 1px solid var(--hairline);
-  border-radius: 8px;
+  border-radius: var(--r-3);
   padding: 0.95rem 1.05rem;
   display: flex;
   flex-direction: column;
@@ -1699,7 +1728,7 @@ footer.page-footer a:hover {
   color: var(--vermilion);
   background: var(--bg-card);
   border: 1px solid rgba(181, 69, 47, 0.28);
-  border-radius: 999px;
+  border-radius: 0;
   padding: 0.16rem 0.62rem;
   text-decoration: none;
   transition: background 0.14s, border-color 0.14s, color 0.14s;
@@ -1717,7 +1746,7 @@ footer.page-footer a:hover {
   font-size: 0.78rem;
   line-height: 1.3;
   padding: 0.1rem 0.4rem;
-  border-radius: 4px;
+  border-radius: var(--r-1);
   background: var(--bg-elevated);
   border: 1px solid var(--hairline-strong);
   border-bottom-width: 2px;
@@ -1729,7 +1758,7 @@ footer.page-footer a:hover {
   background: var(--bg-elevated);
   border: 1px solid var(--hairline);
   border-left: 4px solid var(--vermilion);
-  border-radius: 6px;
+  border-radius: var(--r-1);
   padding: 0.82rem 1rem;
   margin: 0.75rem 0 0.9rem;
   font-size: 0.91rem;
@@ -1750,7 +1779,7 @@ footer.page-footer a:hover {
   padding: 0.8rem 0.95rem;
   background: #f5efe2;
   border: 1px solid var(--hairline);
-  border-radius: 6px;
+  border-radius: var(--r-1);
   font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
   font-size: 0.8rem;
   line-height: 1.55;
@@ -1800,7 +1829,7 @@ footer.page-footer a:hover {
   font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
   font-size: 0.82em;
   padding: 0.08rem 0.32rem;
-  border-radius: 4px;
+  border-radius: var(--r-1);
   background: rgba(90, 74, 58, 0.08);
   color: var(--ink-main);
 }
@@ -1824,7 +1853,7 @@ footer.page-footer a:hover {
 
 .gallery-feature-preview {
   border: 1px solid rgba(90, 74, 58, 0.16);
-  border-radius: 10px;
+  border-radius: 0;
   overflow: hidden;
   background: var(--paper-card, #fff);
 }
@@ -1842,7 +1871,7 @@ footer.page-footer a:hover {
 
 .gallery-card {
   border: 1px solid rgba(90, 74, 58, 0.16);
-  border-radius: 10px;
+  border-radius: 0;
   padding: 1rem 1.1rem 1.1rem;
   background: var(--paper-card, #fff);
   display: flex;
@@ -1882,7 +1911,7 @@ footer.page-footer a:hover {
   width: 100%;
   aspect-ratio: 16 / 9;
   border: 1px solid rgba(90, 74, 58, 0.14);
-  border-radius: 6px;
+  border-radius: var(--r-1);
   overflow: hidden;
   background: #f3eee4;
   margin-bottom: 0.7rem;
@@ -1910,7 +1939,7 @@ footer.page-footer a:hover {
   line-height: 1.5;
   padding: 0.55rem 0.65rem;
   border: 1px solid rgba(90, 74, 58, 0.2);
-  border-radius: 6px;
+  border-radius: var(--r-1);
   background: rgba(90, 74, 58, 0.05);
   color: var(--ink-main, #2a2018);
   resize: vertical;
@@ -1931,7 +1960,7 @@ footer.page-footer a:hover {
   color: #fff;
   background: var(--vermilion, #b5452f);
   border: 1px solid transparent;
-  border-radius: 6px;
+  border-radius: var(--r-1);
   padding: 0.35rem 0.9rem;
   cursor: pointer;
 }

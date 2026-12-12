@@ -1,0 +1,207 @@
+{
+  "schemaVersion": "uizze.visual-evidence.v1",
+  "scope": "山河志 map + topic monograph surfaces, 宣纸水墨 (Replace) redesign",
+  "platform": "web",
+  "generatedAt": "2026-12-12T05:19:30.426Z",
+  "comparison": "existing-system",
+  "target": null,
+  "unresolved": [],
+  "sources": [
+    {
+      "path": "../../css/style.css",
+      "sha256": "0cfd6e9af4e1c531cee1e5281024586bb82f658c62af2959454c9868fd47ca62"
+    },
+    {
+      "path": "../../topics/assets/topics.css",
+      "sha256": "f739274d168d2c51f63f59cb3733f8e0db2290e4b43af76e8bdacddf4d4e0719"
+    },
+    {
+      "path": "../../brand.config.js",
+      "sha256": "87f2658e1c1e6a8dcc1c194ebb0c282c55b88a1d59da36b227afae6901155b94"
+    }
+  ],
+  "requiredChecks": [
+    {
+      "id": "desktop-map",
+      "kind": "visual"
+    },
+    {
+      "id": "narrow-map",
+      "kind": "visual"
+    },
+    {
+      "id": "topic-monograph",
+      "kind": "visual"
+    },
+    {
+      "id": "layers-popover",
+      "kind": "interaction"
+    },
+    {
+      "id": "locale-menu",
+      "kind": "interaction"
+    },
+    {
+      "id": "search-results",
+      "kind": "interaction"
+    }
+  ],
+  "checks": [
+    {
+      "id": "desktop-map",
+      "status": "pass",
+      "state": "1440x900, zh-CN, fonts loaded",
+      "observed": "Header square ink buttons + cinnabar seal; chronicle 栏线; square timeline bands; terrain desaturated; no pill/volumetric shadows.",
+      "environment": {
+        "kind": "browser",
+        "name": "Chromium headless shell",
+        "width": 1440,
+        "height": 900
+      },
+      "artifacts": [
+        {
+          "path": "/tmp/hm_shots/before-desk-map.png",
+          "sha256": "ae635241c766ccd5ea6997759bf970df3d3d2f88e1344e14a017e36b88dadc2a",
+          "kind": "image",
+          "viewport": "1440x900"
+        },
+        {
+          "path": "/tmp/hm_shots/pass1-desk-map.png",
+          "sha256": "21eb250d484fc9d41f7122ce7ed9c7ef222d4abd25dd8f30a8bd722d4bc53ef5",
+          "kind": "image",
+          "viewport": "1440x900"
+        }
+      ]
+    },
+    {
+      "id": "narrow-map",
+      "status": "pass",
+      "state": "375x812, zh-CN, fonts loaded",
+      "observed": "Mobile seal + square search + square legend/timeline render without overflow or overlap.",
+      "environment": {
+        "kind": "browser",
+        "name": "Chromium headless shell",
+        "width": 375,
+        "height": 812
+      },
+      "artifacts": [
+        {
+          "path": "/tmp/hm_shots/before-narrow-map.png",
+          "sha256": "fe1c16bb1c4b686d932aa17d74683d1d7b0a752c2f6b311357287bb7e8a22ebf",
+          "kind": "image",
+          "viewport": "375x812"
+        },
+        {
+          "path": "/tmp/hm_shots/pass1-narrow-map.png",
+          "sha256": "9d68ca78dd7a7f2c8b1867aa44cbfcf34466de0a4cec5cfd44ccd3a2d0b01f5c",
+          "kind": "image",
+          "viewport": "375x812"
+        }
+      ]
+    },
+    {
+      "id": "topic-monograph",
+      "status": "pass",
+      "state": "topics/ming.html, 1440x900",
+      "observed": "Topic page reads as print column: cinnabar-bordered TOC, ruled hero, section rules; no rounded cards or drop shadows.",
+      "environment": {
+        "kind": "browser",
+        "name": "Chromium headless shell",
+        "width": 1440,
+        "height": 900
+      },
+      "artifacts": [
+        {
+          "path": "/tmp/hm_shots/before-topic-ming.png",
+          "sha256": "317db6b4dc226c61fd657ba23f4de901b1454bcdaabfd5a7cc5bf1bf11bde14b",
+          "kind": "image",
+          "viewport": "1440x900"
+        },
+        {
+          "path": "/tmp/hm_shots/pass1-topic-ming.png",
+          "sha256": "ac6c8712581da9eed489e85355721cd475aca5d88e021c5809c372b71fd42933",
+          "kind": "image",
+          "viewport": "1440x900"
+        }
+      ]
+    },
+    {
+      "id": "layers-popover",
+      "status": "pass",
+      "state": "opened via .layers-trigger-btn click",
+      "observed": "Paper-slip popover with ink offset; active trigger cinnabar 栏线; square layer chips with cinnabar checked state.",
+      "environment": {
+        "kind": "browser",
+        "name": "Chromium headless shell",
+        "width": 1440,
+        "height": 900
+      },
+      "artifacts": [
+        {
+          "path": "/tmp/hm_shots/st-layers.png",
+          "sha256": "ea8351e6f4a0a4b1d29d07da59bffaa495ed6ae924e5ee1c9aaa8817a205c396",
+          "kind": "image",
+          "viewport": "1440x900"
+        }
+      ],
+      "steps": [
+        "load index.html",
+        "click .layers-trigger-btn",
+        "wait 500ms",
+        "capture"
+      ]
+    },
+    {
+      "id": "locale-menu",
+      "status": "pass",
+      "state": "opened via .locale-menu-btn click",
+      "observed": "Paper-slip menu; selected row cinnabar 栏线 + check; active button cinnabar underline.",
+      "environment": {
+        "kind": "browser",
+        "name": "Chromium headless shell",
+        "width": 1440,
+        "height": 900
+      },
+      "artifacts": [
+        {
+          "path": "/tmp/hm_shots/st-locale.png",
+          "sha256": "df8c630f2cdf1db2ed50a66fee16e383df1416287bf55158061e68940dc5e9bc",
+          "kind": "image",
+          "viewport": "1440x900"
+        }
+      ],
+      "steps": [
+        "load index.html",
+        "click .locale-menu-btn",
+        "wait 500ms",
+        "capture"
+      ]
+    },
+    {
+      "id": "search-results",
+      "status": "pass",
+      "state": "typed \"长安\" in #inp-map-search",
+      "observed": "Square search panel with cinnabar focus accent; square result rows; square type chips.",
+      "environment": {
+        "kind": "browser",
+        "name": "Chromium headless shell",
+        "width": 1440,
+        "height": 900
+      },
+      "artifacts": [
+        {
+          "path": "/tmp/hm_shots/st-search.png",
+          "sha256": "49477260dff7991f3cf63b42cbea4481967bda8a5bb467503a039ed05c6e0f5c",
+          "kind": "image",
+          "viewport": "1440x900"
+        }
+      ],
+      "steps": [
+        "load index.html",
+        "fill #inp-map-search with 长安",
+        "wait 900ms",
+        "capture"
+      ]
+    }
+  ]
+}
