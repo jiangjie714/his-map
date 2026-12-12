@@ -193,6 +193,7 @@ ${JSON.stringify(jsonLdObj, null, 2)}
   <script defer src="assets/topics.js?v=${escHtml(assetHashes.jsHash)}" data-v-hant="${escHtml(assetHashes.hantHash)}"></script>
   <!-- 品牌配置（window.BRAND）：ad_slot.js 依赖其 ads.enabled / ads.slots 全局与按槽开关，须先于 ad_slot.js 加载 -->
   <script defer src="../brand.config.js?v=${escHtml(assetHashes.brandHash || '1')}"></script>
+  <script defer src="assets/consent.js?v=${escHtml(assetHashes.consentHash || '1')}"></script>
   <script defer src="assets/ad_slot.js?v=${escHtml(assetHashes.adHash || '1')}"></script>
   <script async src="https://events.vercount.one/js"></script>
   <script async src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "dc645937f75341b2a7416bd1fb81b635"}'></script>
@@ -403,7 +404,7 @@ function renderFooter(allDynasties, { showDynastyChips = false, lang = 'zh', map
     return `${AD_COLOPHON_HTML}
       <footer class="page-footer">
         <div>© ${escHtml(B.nameEn)} · <a href="${homeHref}">${escHtml(B.displayHost)}</a> · Derivative of <a href="${escHtml(BRAND.legal.upstreamRepo)}" target="_blank" rel="noopener noreferrer">${escHtml(BRAND.legal.upstreamName)}</a> under ${escHtml(BRAND.legal.license)} · Boundaries are schematic approximations</div>
-        <div><a href="index.html">Monographs</a> · <a href="about-en.html#sec-disclaimer">About &amp; Notices</a> · <a href="about-en.html#sec-disclaimer">Feedback</a></div>
+        <div><a href="index.html">Monographs</a> · <a href="about-en.html#sec-disclaimer">About &amp; Notices</a> · <a href="privacy-en.html">Privacy</a> · <a href="about-en.html#sec-disclaimer">Feedback</a></div>
       </footer>`;
   }
   const dynNavHtml = showDynastyChips
@@ -422,7 +423,7 @@ function renderFooter(allDynasties, { showDynastyChips = false, lang = 'zh', map
   return `${dynNavHtml}${AD_COLOPHON_HTML}
       <footer class="page-footer">
         <div>© ${escHtml(B.nameZh)} · <a href="${homeHref}">${escHtml(B.displayHost)}</a> · 衍生自开源项目 <a href="${escHtml(BRAND.legal.upstreamRepo)}" target="_blank" rel="noopener noreferrer">${escHtml(BRAND.legal.upstreamName)}</a>（${escHtml(BRAND.legal.license)}）· 疆域为示意性近似</div>
-        <div><a href="index.html">图志总览</a> · <a href="about.html">关于与声明</a> · <a href="about.html#sec-disclaimer">勘误反馈</a></div>
+        <div><a href="index.html">图志总览</a> · <a href="about.html">关于与声明</a> · <a href="privacy.html">隐私政策</a> · <a href="about.html#sec-disclaimer">勘误反馈</a></div>
       </footer>`;
 }
 

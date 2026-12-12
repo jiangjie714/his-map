@@ -44,6 +44,9 @@ const STATIC_TAG_ASSETS = [
   'js/map_data.js',
   'js/lore_core.js',
   'js/atlas_track.js',
+  // 同意管理 + 刊记运行时：两者改一个就得让缓存失效，故一并纳管
+  'js/consent.js',
+  'js/ad_slot.js',
   ...SYNC_CONTROLLER_SCRIPTS,
 ];
 

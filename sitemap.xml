@@ -43,6 +43,18 @@
     <priority>0.91</priority>
   </url>
   <url>
+    <loc>https://map.c2b3.cc.cd/topics/privacy.html</loc>
+    <lastmod>2026-12-11</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://map.c2b3.cc.cd/topics/privacy-en.html</loc>
+    <lastmod>2026-12-11</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
     <loc>https://map.c2b3.cc.cd/topics/embed.html</loc>
     <lastmod>2026-12-11</lastmod>
     <changefreq>monthly</changefreq>

@@ -80,6 +80,29 @@
     return (slots && slots[slotId]) || null;
   }
 
+  /* ---------------- 同意闸门 ----------------
+   * 任何第三方广告代码都必须在用户同意之后才落地。三个来源都要挡：
+   *   · 配置里的 html（含 <script>）
+   *   · 运行时填充函数 ATLAS_AD_FILL
+   *   · 服务端预置在 .ad-slot-body 里的内容（构建期 SSR）
+   * 没有同意 → 一律退回"待刊"空态，连域名解析都不发生。
+   * 同意逻辑在 js/consent.js；本文件只问，不管。
+   */
+  function adsAllowed() {
+    var c = window.ATLAS_CONSENT;
+    if (!c || typeof c.allowsAds !== 'function') return false;
+    return c.allowsAds();
+  }
+
+  function injectAdHtml(slot, body, html) {
+    var c = window.ATLAS_CONSENT;
+    if (c && typeof c.inject === 'function') {
+      return c.inject(slot.getAttribute('data-ad-slot') || '', body, html);
+    }
+    body.innerHTML = html;
+    return true;
+  }
+
   /* ---------------- 埋点 ---------------- */
 
   function track(event, slotId, extra) {
@@ -131,6 +154,14 @@
     else if (format === 'ear') sub = '书耳 · 预留';
     else if (format === 'sheet') sub = '页内刊记 · 预留';
     else if (format === 'colophon') sub = '卷末牌记 · 预留刊位';
+
+    // 未同意广告时，空态要说明原因，否则读者会以为广告位坏了
+    var c = window.ATLAS_CONSENT;
+    var denied = c && typeof c.decided === 'function' && c.decided() && !(c.allowsAds && c.allowsAds());
+    if (denied) {
+      title = '未开启广告';
+      sub = '尊重你的选择 · 可在隐私政策中更改';
+    }
     hint.innerHTML = '<strong>' + title + '</strong>' + sub;
     body.appendChild(hint);
   }
@@ -175,8 +206,10 @@
 
     buildChrome(slot, slotId, format);
 
+    var allowed = adsAllowed();
+
     // 优先级 A：运行时填充函数
-    var filler = window.ATLAS_AD_FILL && window.ATLAS_AD_FILL[slotId];
+    var filler = allowed && window.ATLAS_AD_FILL && window.ATLAS_AD_FILL[slotId];
     if (typeof filler === 'function') {
       try {
         body.innerHTML = '';
@@ -191,21 +224,26 @@
       }
     }
 
-    // 优先级 B：服务端已在 body 内预置内容
-    if (body.childNodes.length && !body.querySelector('.ad-slot-hint')) {
+    // 优先级 B：服务端已在 body 内预置内容（同样受同意闸门约束）
+    if (
+      allowed &&
+      body.childNodes.length &&
+      !body.querySelector('.ad-slot-hint')
+    ) {
       slot.classList.add('has-content');
       track('ad_slot_fill', slotId, { source: 'ssr' });
       return;
     }
 
-    // 优先级 C：品牌配置里的一段 HTML
+    // 优先级 C：品牌配置里的一段 HTML（受同意闸门约束）
     var cfg = window.BRAND && window.BRAND.ads && window.BRAND.ads.slots;
     var conf = cfg && cfg[slotId];
-    if (conf && typeof conf.html === 'string' && conf.html.trim()) {
-      body.innerHTML = conf.html;
-      slot.classList.add('has-content');
-      track('ad_slot_fill', slotId, { source: 'config' });
-      return;
+    if (allowed && conf && typeof conf.html === 'string' && conf.html.trim()) {
+      if (injectAdHtml(slot, body, conf.html)) {
+        slot.classList.add('has-content');
+        track('ad_slot_fill', slotId, { source: 'config' });
+        return;
+      }
     }
 
     // 优先级 D：空态
@@ -251,6 +289,25 @@
     }
   }
 
+  /* 同意发生变化时重绘：同意 → 真正加载广告；拒绝 → 退回空态。
+   * 这一步是"拒绝不是摆设"的关键：不是只在加载时判断一次。 */
+  function onConsentChange() {
+    var slots = document.querySelectorAll(SLOT_SELECTOR);
+    for (var i = 0; i < slots.length; i++) {
+      var slot = slots[i];
+      slot.removeAttribute('data-ad-ready');
+      slot.classList.remove('has-content', 'ad-slot--empty');
+      var body = slot.querySelector('.ad-slot-body');
+      if (body) body.innerHTML = '';
+      var existingLabel = slot.querySelector('.ad-slot-label');
+      var existingClose = slot.querySelector('.ad-slot-close');
+      if (existingLabel && existingLabel.parentNode) existingLabel.parentNode.removeChild(existingLabel);
+      if (existingClose && existingClose.parentNode) existingClose.parentNode.removeChild(existingClose);
+      fillSlot(slot);
+      observeView(slot);
+    }
+  }
+
   // 对外暴露，便于后续动态插入的插槽（如浮层刊记）手动初始化
   window.ATLAS_AD = {
     boot: boot,
@@ -272,5 +329,9 @@
     document.addEventListener('DOMContentLoaded', boot, { once: true });
   } else {
     boot();
+  }
+
+  if (window.ATLAS_CONSENT && typeof window.ATLAS_CONSENT.onChange === 'function') {
+    window.ATLAS_CONSENT.onChange(onConsentChange);
   }
 })();

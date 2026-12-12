@@ -9830,3 +9830,140 @@ html.theme-bamboo.is-embed body::after {
 .theme-pop-item.is-selected .theme-pop-check {
   opacity: 1;
 }
+
+/* =========================================================================
+   同意管理 · 刊记广告说明条（Consent Bar）
+   -------------------------------------------------------------------------
+   法律要求"拒绝"与"同意"同等显眼，所以两枚按钮字号、边框、触控面积完全一致，
+   只有同意键用朱色描边来标示主行动 —— 不做"同意很大、拒绝是灰色小字"那套。
+   视觉沿用刊记：0 圆角、无外投影、纸色底 + 双线界框。
+   ========================================================================= */
+
+.consent-bar {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 9000;
+  display: flex;
+  justify-content: center;
+  padding: 0 var(--gutter, 16px) max(12px, env(safe-area-inset-bottom));
+  pointer-events: none;
+  opacity: 0;
+  transform: translateY(10px);
+  transition: opacity 0.22s ease, transform 0.22s ease;
+}
+
+.consent-bar.is-open {
+  opacity: 1;
+  transform: none;
+}
+
+.consent-bar .consent-inner {
+  pointer-events: auto;
+  width: min(880px, 100%);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 16px;
+  padding: 12px 16px;
+  background-color: var(--paper-raise, #fefcf6);
+  background-image: var(--paper-grain);
+  color: var(--text-main, #2b2622);
+  border: 1px solid var(--hairline-strong, rgba(36, 29, 23, 0.28));
+  border-radius: 0;
+  box-shadow: inset 0 0 24px rgba(36, 29, 23, 0.03);
+  font-family: var(--serif-stack);
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+.consent-bar .consent-title {
+  flex: 0 0 auto;
+  color: var(--cinnabar, #b8432c);
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+}
+
+.consent-bar .consent-desc {
+  flex: 1 1 320px;
+  margin: 0;
+  color: var(--text-secondary, #5d554c);
+  min-width: 0;
+}
+
+.consent-bar .consent-desc a {
+  color: var(--cinnabar, #b8432c);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.consent-bar .consent-actions {
+  flex: 0 0 auto;
+  display: flex;
+  gap: 8px;
+}
+
+/* 两枚按钮尺寸与视觉权重相同，仅描边色区分 */
+.consent-bar .consent-btn {
+  appearance: none;
+  min-height: 34px;
+  min-width: 96px;
+  padding: 6px 14px;
+  border-radius: 0;
+  border: 1px solid var(--hairline-strong, rgba(36, 29, 23, 0.28));
+  background: transparent;
+  color: var(--text-main, #2b2622);
+  font-family: inherit;
+  font-size: 13px;
+  line-height: 1;
+  cursor: pointer;
+  transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+}
+
+.consent-bar .consent-btn--allow {
+  border-color: var(--cinnabar, #b8432c);
+  color: var(--cinnabar, #b8432c);
+}
+
+.consent-bar .consent-btn:hover {
+  background: var(--ink-ghost, rgba(36, 29, 23, 0.055));
+}
+
+.consent-bar .consent-btn--allow:hover {
+  background: var(--cinnabar-wash, rgba(195, 61, 31, 0.085));
+}
+
+.consent-bar .consent-btn:focus-visible {
+  outline: 2px solid var(--cinnabar, #b8432c);
+  outline-offset: 2px;
+}
+
+@media (max-width: 620px) {
+  .consent-bar .consent-inner {
+    padding: 10px 12px;
+    font-size: 12.5px;
+  }
+
+  .consent-bar .consent-actions {
+    width: 100%;
+  }
+
+  .consent-bar .consent-btn {
+    flex: 1 1 0;
+    min-width: 0;
+  }
+}
+
+/* 嵌入模式（?embed=1）永不出条 —— 与刊位强制关停同一条规则 */
+html.embed-mode .consent-bar {
+  display: none !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .consent-bar {
+    transition: none;
+    transform: none;
+  }
+}

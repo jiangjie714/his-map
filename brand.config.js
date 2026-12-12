@@ -54,6 +54,9 @@
     baseUrl: 'https://map.c2b3.cc.cd',
     // 无协议的主机 + 路径，用于卡片上的短链展示
     displayHost: 'map.c2b3.cc.cd',
+    // 隐私政策的「最后更新」日期（ISO 格式）。改动隐私政策正文时同步更新，
+    // privacy.html / privacy-en.html 的正文与 dateModified 都取这里。
+    privacyUpdated: '2026-12-13',
     // 你的仓库地址（页面 Star 按钮、「关于」页指向这里）
     repoUrl: 'https://github.com/jiangjie714/his-map',
 
@@ -98,18 +101,39 @@
      *
      * 关闭行为由 js/ad_slot.js 统一管理，写入 localStorage，
      * 用户关闭后同一刊位在本设备不再出现。
+     *
+     * ⚠️ 同意闸门：html 里只要有内容，js/consent.js 就会在首访时弹"刊记广告说明"，
+     *    用户同意前不会加载任何联盟脚本。全部留空则不会弹条、只显示"待刊"空态。
+     *    这正是当前的默认状态 —— 拿到联盟代码后粘贴到这里即可。
      */
     ads: {
       // 全局开关：设为 false 可一次性关闭全站所有刊位（如审核期、活动期）
       enabled: true,
+
+      /* 广告服务商名录：只用于隐私政策页（topics/privacy.html）的披露，
+       * 不参与广告加载。换联盟时改这里，隐私政策会自动跟着变。 */
+      providers: [
+        {
+          name: 'Adsterra',
+          policyUrl: 'https://adsterra.com/privacy-policy-managed/',
+          note: {
+            zh: '广告位填充。本站仅启用其原生横幅与固定尺寸横幅，不启用弹窗、Social Bar、Anti-Adblock',
+            en: 'Ad fill. Only native and fixed-size display banners are used; pop-unders, Social Bar and Anti-Adblock are disabled',
+          },
+        },
+      ],
+
       slots: {
         // 天内通栏：整页顶部，横幅
+        // 注意：joinAdsterra 的 Display Banner 是不响应式的固定尺寸，官方只有
+        // 160x300 / 160x600 / 300x250 / 320x50 / 728x90 / 468x60 六种。
+        // 320px 手机放 728x90 会横向溢出 —— 用它的移动端规则单独出一份 320x50。
         headline: { enabled: true, format: 'banner', html: '' },
-        // 侧栏方牌：编年栏内，重大事件列表之后
+        // 侧栏方牌：编年栏内，重大事件列表之后（296x236 → 用 300x250 原生横幅）
         rail: { enabled: true, format: 'rail', html: '' },
-        // 地脚书耳：时间轴右端窄竖条，建议只放站内推广
-        ear: { enabled: true, format: 'ear', html: '' },
-        // 浮层刊记：地图详情卡打开时出现
+        // 地脚书耳：时间轴右端窄竖条，76px 宽，联盟无对应尺寸，建议只放站内推广
+        ear: { enabled: false, format: 'ear', html: '' },
+        // 浮层刊记：地图详情卡打开时出现（360x104，用原生横幅自适应）
         sheet: { enabled: true, format: 'sheet', html: '' },
       },
     },

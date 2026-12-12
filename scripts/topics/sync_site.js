@@ -45,6 +45,9 @@ function computeSitemapXml(
     { loc: `${BASE_URL}/topics/places.html`, priority: '0.94' },
     { loc: `${BASE_URL}/topics/about.html`, priority: '0.92' },
     { loc: `${BASE_URL}/topics/about-en.html`, priority: '0.91' },
+    // 隐私政策：联盟审核的硬性必需页，且属于信任页（E-E-A-T），应被索引
+    { loc: `${BASE_URL}/topics/privacy.html`, priority: '0.5' },
+    { loc: `${BASE_URL}/topics/privacy-en.html`, priority: '0.5' },
     { loc: `${BASE_URL}/topics/embed.html`, priority: '0.9' },
     { loc: `${BASE_URL}/topics/embed-en.html`, priority: '0.88' },
     ...storyMeta.map((s) => ({ loc: s.url, priority: '0.92' })),
