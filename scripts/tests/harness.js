@@ -136,7 +136,7 @@ function createValidationContext({ fastMode = false } = {}) {
     snapshots,
     enLocale,
     locale: 'zh',
-    year: -403,
+    year: -2070,
     minYear: dynasties[0].fromYear,
     maxYear: dynasties[dynasties.length - 1].toYear,
     camera: { x: 350, y: 215, w: 500, h: 420, zoom: 2 },
@@ -299,8 +299,9 @@ function createValidationContext({ fastMode = false } = {}) {
   const skillMdPath = path.join(ROOT, 'skills', 'jiangshan-atlas', 'SKILL.md');
   const skillPyPath = path.join(ROOT, 'skills', 'jiangshan-atlas', 'scripts', 'jiangshan.py');
   const llmsTxt = fs.readFileSync(llmsTxtPath, 'utf8');
-  const readmeSrc = fs.readFileSync(path.join(ROOT, 'README.md'), 'utf8');
-  const readmeZhSrc = fs.readFileSync(path.join(ROOT, 'README_ZH.md'), 'utf8');
+  // README.md is the Simplified Chinese edition and README_EN.md the English one.
+  const readmeZhSrc = fs.readFileSync(path.join(ROOT, 'README.md'), 'utf8');
+  const readmeSrc = fs.readFileSync(path.join(ROOT, 'README_EN.md'), 'utf8');
   const contributingSrc = fs.readFileSync(path.join(ROOT, 'CONTRIBUTING.md'), 'utf8');
   const contributingZhSrc = fs.readFileSync(path.join(ROOT, 'CONTRIBUTING_ZH.md'), 'utf8');
 

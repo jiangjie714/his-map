@@ -273,12 +273,12 @@ async function runTraceGenealogySuite(ctx) {
   ctrl._syncTracedPrefecture = () => {};
   ctrl._fullSnapshotsLoaded = true;
   ctrl.year = 2026;
-  ctrl.dynastyIdx = 17;
+  ctrl.dynastyIdx = 21;
   ctrl.openGenealogyAt(113.13, 29.36, null, { fromYearSync: true });
   assert.strictEqual(
     mockTimelineItems.length,
-    18,
-    `Expected openGenealogyAt to render all 18 dynasty rows including PRC, got ${mockTimelineItems.length}`
+    22,
+    `Expected openGenealogyAt to render all 22 dynasty rows including PRC, got ${mockTimelineItems.length}`
   );
   assert(
     !mockLoreEl.isHidden &&
@@ -290,9 +290,10 @@ async function runTraceGenealogySuite(ctx) {
     !mockSubEl.innerHTML.includes('°E') && !mockSubEl.innerHTML.includes('°N'),
     `Expected named city #genealogy-sub to omit raw coordinates, got ${mockSubEl.innerHTML}`
   );
-  const tangRowHtml = mockTimelineItems[9].innerHTML;
-  const rocRowHtml = mockTimelineItems[16].innerHTML;
-  const prcRowHtml = mockTimelineItems[17].innerHTML;
+  // Rows follow DYNASTY_DATA order, which now starts at Xia (see map_data.js).
+  const tangRowHtml = mockTimelineItems[13].innerHTML;
+  const rocRowHtml = mockTimelineItems[20].innerHTML;
+  const prcRowHtml = mockTimelineItems[21].innerHTML;
   assert(
     tangRowHtml.includes('古城：岳州') &&
       !tangRowHtml.includes('（即此地）') &&
@@ -311,16 +312,16 @@ async function runTraceGenealogySuite(ctx) {
     `Expected PRC row at Yueyang to display 湖南省 · 岳阳 and 现代城市：岳阳, got ${prcRowHtml}`
   );
   ctrl.openGenealogyAt(112.24, 30.33, null, { fromYearSync: true });
-  assert.strictEqual(mockTimelineItems.length, 18, 'Expected 18 rows at Jingzhou (江陵)');
+  assert.strictEqual(mockTimelineItems.length, 22, 'Expected 22 rows at Jingzhou (江陵)');
   assert(
     !mockLoreEl.isHidden &&
       mockLoreEl.innerHTML.includes('名城形胜') &&
       mockLoreEl.innerHTML.includes('荆楚雄都 · 江汉锁钥'),
     `Expected #genealogy-lore at Jingzhou to render curated city lore banner, got ${mockLoreEl.innerHTML}`
   );
-  const jzQingHtml = mockTimelineItems[15].innerHTML;
-  const jzRocHtml = mockTimelineItems[16].innerHTML;
-  const jzPrcHtml = mockTimelineItems[17].innerHTML;
+  const jzQingHtml = mockTimelineItems[19].innerHTML;
+  const jzRocHtml = mockTimelineItems[20].innerHTML;
+  const jzPrcHtml = mockTimelineItems[21].innerHTML;
   assert(
     jzQingHtml.includes('荆州府') && !jzQingHtml.includes('宜昌府'),
     `Expected Qing row at Jingzhou not to show misleading 100 km neighbor 宜昌府, got ${jzQingHtml}`
@@ -380,12 +381,12 @@ async function runTraceGenealogySuite(ctx) {
 
     ctrl.locale = 'zh';
     ctrl.year = 2026;
-    ctrl.dynastyIdx = 17;
+    ctrl.dynastyIdx = 21;
     ctrl.openGenealogyAt(112.451, 34.621, '洛阳', { fromYearSync: true });
-    const lyWudai950 = mockTimelineItems[10].innerHTML;
-    const lyTang = mockTimelineItems[9].innerHTML;
-    const lyXihan = mockTimelineItems[2].innerHTML;
-    const lyNansong = mockTimelineItems[12].innerHTML;
+    const lyWudai950 = mockTimelineItems[14].innerHTML;
+    const lyTang = mockTimelineItems[13].innerHTML;
+    const lyXihan = mockTimelineItems[6].innerHTML;
+    const lyNansong = mockTimelineItems[16].innerHTML;
     assert(
       lyWudai950.includes('属 后汉（950年）') &&
         lyWudai950.includes('后唐都城') &&
@@ -406,9 +407,9 @@ async function runTraceGenealogySuite(ctx) {
     );
 
     ctrl.year = 926;
-    ctrl.dynastyIdx = 10;
+    ctrl.dynastyIdx = 14;
     ctrl.openGenealogyAt(112.451, 34.621, '洛阳', { fromYearSync: true });
-    const lyWudai926 = mockTimelineItems[10].innerHTML;
+    const lyWudai926 = mockTimelineItems[14].innerHTML;
     assert(
       lyWudai926.includes('属 后唐（926年）'),
       `Expected Luoyang Five Dynasties row at 926 CE to dynamically switch to 属 后唐（926年）, got ${lyWudai926}`
@@ -416,16 +417,16 @@ async function runTraceGenealogySuite(ctx) {
 
     ctrl.locale = 'en';
     ctrl.year = 950;
-    ctrl.dynastyIdx = 10;
+    ctrl.dynastyIdx = 14;
     ctrl.openGenealogyAt(112.451, 34.621, 'Luoyang', { fromYearSync: true });
-    const lyWudai950En = mockTimelineItems[10].innerHTML;
+    const lyWudai950En = mockTimelineItems[14].innerHTML;
     assert(
       lyWudai950En.includes('Realm: Later Han (950 CE)'),
       `Expected English Luoyang Five Dynasties row at 950 CE to show Realm: Later Han (950 CE), got ${lyWudai950En}`
     );
     ctrl.year = 926;
     ctrl.openGenealogyAt(112.451, 34.621, 'Luoyang', { fromYearSync: true });
-    const lyWudai926En = mockTimelineItems[10].innerHTML;
+    const lyWudai926En = mockTimelineItems[14].innerHTML;
     assert(
       lyWudai926En.includes('Realm: Later Tang (926 CE)'),
       `Expected English Luoyang Five Dynasties row at 926 CE to show Realm: Later Tang (926 CE), got ${lyWudai926En}`
@@ -434,16 +435,16 @@ async function runTraceGenealogySuite(ctx) {
     // Trailing parenthesis merge check: Taipei in 1900 CE belongs to 台湾（日占）
     ctrl.locale = 'zh';
     ctrl.year = 1900;
-    ctrl.dynastyIdx = 15;
+    ctrl.dynastyIdx = 19;
     ctrl.openGenealogyAt(121.565, 25.033, '台北', { fromYearSync: true });
-    const tpQing1900 = mockTimelineItems[15].innerHTML;
+    const tpQing1900 = mockTimelineItems[19].innerHTML;
     assert(
       tpQing1900.includes('台湾（日占 · 1900年）') && !tpQing1900.includes('）（'),
       `Expected Taipei Qing row at 1900 CE to merge trailing parenthesis cleanly, got ${tpQing1900}`
     );
     ctrl.locale = 'en';
     ctrl.openGenealogyAt(121.565, 25.033, 'Taipei', { fromYearSync: true });
-    const tpQing1900En = mockTimelineItems[15].innerHTML;
+    const tpQing1900En = mockTimelineItems[19].innerHTML;
     assert(
       tpQing1900En.includes('Taiwan (Japanese-occupied, 1900 CE)') && !tpQing1900En.includes(') ('),
       `Expected English Taipei Qing row at 1900 CE to merge trailing parenthesis cleanly, got ${tpQing1900En}`
@@ -588,7 +589,7 @@ async function runTraceGenealogySuite(ctx) {
       appCode.includes("node.classList.toggle('is-trace-city', isTraced)"),
     'style.css and app.js must keep traced Tier-2 cities visible (.is-trace-city)'
   );
-  ctrl.dynastyIdx = 17;
+  ctrl.dynastyIdx = 21;
   ctrl.year = 2026;
   const wfHits = ctrl._queryQuickSearch('潍坊');
   assert(
@@ -1426,8 +1427,8 @@ async function runTraceGenealogySuite(ctx) {
     ['assets/preview_journey_sushi_en.webp', 'assets/preview_journey_sushi.webp'],
     ['assets/preview_quiz_challenge_en.webp', 'assets/preview_quiz_challenge.webp'],
   ]) {
-    assert(readmeSrc.includes(enAsset), `README.md must reference English preview ${enAsset}`);
-    assert(readmeZhSrc.includes(zhAsset), `README_ZH.md must reference Chinese preview ${zhAsset}`);
+    assert(readmeSrc.includes(enAsset), `README_EN.md must reference English preview ${enAsset}`);
+    assert(readmeZhSrc.includes(zhAsset), `README.md must reference Chinese preview ${zhAsset}`);
     assert(fs.existsSync(path.join(ROOT, enAsset)), `Missing preview asset file ${enAsset}`);
     assert(fs.existsSync(path.join(ROOT, zhAsset)), `Missing preview asset file ${zhAsset}`);
   }

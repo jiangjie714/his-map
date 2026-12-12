@@ -19,6 +19,12 @@ The original import scripts are not in this repository, so provenance is reconst
 
 原始导入脚本不在仓库中，以上来源依据项目早期文档整理：郡 / 州 / 府级边界（`prefectures`）源自 CHGIS V6 与 Hartwell 数据；政权轮廓（`polities`）源自 historical-basemaps（GPL-3.0）；一级政区（`regions`）依据史籍手工绘制，早期版本来源未记录。所有几何此后均经过简化，并依据史籍、参照谭图核对后手工调整；本仓库不包含谭图的任何图像或数据。
 
+### Pre-CHGIS frames (Xia, Shang, Western Zhou, Spring and Autumn) · 先秦帧无州郡层
+
+The seven snapshots covering c. 2070–403 BCE (`xia/s_xia_a`, `shang/s_shang_a`, `shang/s_shang_b`, `xizhou/s_xizhou_a`, `chunqiu/s_chunqiu_a`–`c`) carry **no `prefectures` or `regions` layer, and that is intentional**. CHGIS begins in 221 BCE, the year the Qin unified China and instituted commanderies and counties; before that there are no 郡 / 州 / 府 to draw, and inventing a grid would misrepresent the record. These frames show polity outlines only, traced by hand from archaeological culture distributions (Erlitou, Erligang, Yinxu, Fenghao) and from transmitted texts. Their polity outlines are modelled on the same footing as every other frame — schematic, approximate, not surveyed. `scripts/tests/suite_api_search.js` exempts exactly this set via `PREFECTURE_FREE_SNAPS`.
+
+覆盖约前 2070—前 403 年的七个快照（`xia/s_xia_a`、`shang/s_shang_a`、`shang/s_shang_b`、`xizhou/s_xizhou_a`、`chunqiu/s_chunqiu_a`—`c`）**不设 `prefectures` 与 `regions` 图层，这是刻意的**。CHGIS 数据自前 221 年秦统一、推行郡县起，此前并无郡 / 州 / 府可画，强行虚构一格会误导史实。这些帧只画政权轮廓，依据考古学文化分布（二里头、二里岗、殷墟、丰镐）与传世文献手绘，性质与其他帧一致：示意、近似、非测绘成果。
+
 ## License · 许可
 
 - Boundaries derived from **CHGIS V6** and the **Hartwell China Historical GIS** remain under their original terms: **academic, non-commercial use only; do not redistribute**. They are **not** licensed under GPL-3.0. Do not republish them from this repository; if you need prefecture boundaries, obtain them from the official CHGIS / Harvard Dataverse distribution. `scripts/export_geojson.js` leaves this layer out unless run with `--with-prefectures`.

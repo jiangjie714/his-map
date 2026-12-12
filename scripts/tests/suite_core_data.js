@@ -227,8 +227,8 @@ async function runCoreDataSuite(ctx) {
   }
 
   // 3. Validate historical dynasties, phases, settlements, and snapshot references
-  assert(Array.isArray(dynasties) && dynasties.length === 18, `Expected 18 dynasties, got ${dynasties && dynasties.length}`);
-  assert.strictEqual(dynasties[0].fromYear, -403, 'Timeline must start at 403 BCE (-403)');
+  assert(Array.isArray(dynasties) && dynasties.length === 22, `Expected 22 dynasties, got ${dynasties && dynasties.length}`);
+  assert.strictEqual(dynasties[0].fromYear, -2070, 'Timeline must start at 2070 BCE (-2070, Xia)');
   assert(dynasties[dynasties.length - 1].toYear >= 2026, 'Timeline must cover up to present (2026)');
 
   let totalSettlements = 0;
@@ -509,15 +509,15 @@ async function runCoreDataSuite(ctx) {
   assert(
     bootSnaps &&
       Array.isArray(bootSnaps.neighbors) &&
-      bootSnaps.s_zhanguo_a &&
+      bootSnaps.s_xia_a &&
       !bootSnaps.s_qin_a &&
       (FAST_MODE
-        ? bootSnaps.s_zhanguo_a.polities.length === snapshots.s_zhanguo_a.polities.length
-        : JSON.stringify(bootSnaps.s_zhanguo_a) === JSON.stringify(snapshots.s_zhanguo_a)),
-    'atlas_boot.js must provide neighbors and s_zhanguo_a identical to atlas_snapshots.js without retired s_qin_a bloat'
+        ? bootSnaps.s_xia_a.polities.length === snapshots.s_xia_a.polities.length
+        : JSON.stringify(bootSnaps.s_xia_a) === JSON.stringify(snapshots.s_xia_a)),
+    'atlas_boot.js must provide neighbors and s_xia_a identical to atlas_snapshots.js without retired s_qin_a bloat'
   );
   if (!FAST_MODE) {
-    verifyShape(bootSnaps.s_zhanguo_a.polities[0].shape, 'boot.s_zhanguo_a.polities[0]');
+    verifyShape(bootSnaps.s_xia_a.polities[0].shape, 'boot.s_xia_a.polities[0]');
   }
 
   // 6. Verify Unified Milestone Balloon Auto-Show ("史事浮签") follows #chk-milestones directly & dead code pruned

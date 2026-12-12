@@ -17,6 +17,7 @@
 const fs = require('fs');
 const path = require('path');
 const { TOPICS_DIR, computeTopicAssetHashes, isStandalonePersonMonograph } = require('./topics/config');
+const { injectInlineAdSlot } = require('./topics/layout');
 const { loadAtlasRuntime, loadSourcesBundle, loadTopicsData, fmtPersonSpanZh } = require('./topics/runtime');
 const { buildDynastyPage } = require('./topics/pages/dynasty');
 const { buildStorylinePage } = require('./topics/pages/story');
@@ -514,6 +515,7 @@ function generateAllOutputs() {
   const embedGalleryZhPage = buildEmbedGalleryPage({ dynasties, assetHashes, lang: 'zh' });
   const embedGalleryEnPage = buildEmbedGalleryPage({ dynasties, assetHashes, lang: 'en' });
 
+  // 集中注入文内刊记：作用于每页最终 HTML（幂等、免疫条件分支与双语结构）。
   const allTopicPages = [
     ...dynPages,
     ...storyPages,
@@ -528,7 +530,7 @@ function generateAllOutputs() {
     aboutEnPage,
     embedGalleryZhPage,
     embedGalleryEnPage,
-  ];
+  ].map((p) => (p && p.html ? { ...p, html: injectInlineAdSlot(p.html) } : p));
   const sitemapRes = computeSitemapXml(
     dynMeta,
     storyMeta,

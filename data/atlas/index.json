@@ -1,10 +1,17 @@
 {
   "boot": [
     "neighbors",
-    "s_zhanguo_a"
+    "s_xia_a"
   ],
   "order": [
     "neighbors",
+    "s_xia_a",
+    "s_shang_a",
+    "s_shang_b",
+    "s_xizhou_a",
+    "s_chunqiu_a",
+    "s_chunqiu_b",
+    "s_chunqiu_c",
     "s_zhanguo_a",
     "s_qin_a",
     "s_zhanguo_b",

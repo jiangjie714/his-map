@@ -88,8 +88,8 @@ async function runApiSearchSuite(ctx) {
   );
 
   // CUJ 9d: Timeline Clamping & No-Year-Zero Contract
-  const mingtiaoClamped = ctrl.inspect({ year: -1600, place: '鸣条' });
-  assert.strictEqual(mingtiaoClamped.year, -403, 'Years before -403 must clamp to -403 (Warring States start)');
+  const mingtiaoClamped = ctrl.inspect({ year: -2500, place: '鸣条' });
+  assert.strictEqual(mingtiaoClamped.year, -2070, 'Years before -2070 must clamp to -2070 (Xia start)');
   assert(mingtiaoClamped.modernProvince.includes('山西'), `Expected 鸣条 in 山西, got ${mingtiaoClamped.modernProvince}`);
   const yearZeroNorm = ctrl.inspect({ year: 0, place: '长安' });
   assert.strictEqual(yearZeroNorm.year, 1, 'Year 0 must normalize to 1 CE');
@@ -531,7 +531,7 @@ async function runApiSearchSuite(ctx) {
     for (const st of j.stops) {
       totalJourneyStops++;
       assert(
-        typeof st.year === 'number' && st.year >= -403 && st.year <= 2026 && st.year !== 0,
+        typeof st.year === 'number' && st.year >= -2070 && st.year <= 2026 && st.year !== 0,
         `Invalid stop year ${st.year} in journey ${j.key}`
       );
       assert(
@@ -1110,11 +1110,11 @@ async function runApiSearchSuite(ctx) {
       !readmeZhSrc.includes('青史行迹 ▾') &&
       readmeZhSrc.includes('点人溯事') &&
       readmeZhSrc.includes('舆图寻址 · 古地名小试') &&
-      readmeZhSrc.includes('href="README.md"') &&
+      readmeZhSrc.includes('href="README_EN.md"') &&
       !readmeSrc.includes('Journeys ▾') &&
       readmeSrc.includes('Person Chronicles') &&
       readmeSrc.includes('Map Pinpoint · Ancient Place Quiz') &&
-      readmeSrc.includes('href="README_ZH.md"') &&
+      readmeSrc.includes('href="README.md"') &&
       contributingSrc.includes('href="CONTRIBUTING_ZH.md"') &&
       contributingSrc.includes('lore_core.js') &&
       contributingSrc.includes('lore_detail.js') &&
@@ -1125,7 +1125,7 @@ async function runApiSearchSuite(ctx) {
       !readmeZhSrc.includes('&event=') &&
       appCode.includes("q.has('event')") &&
       !/\b\d{3}\s*(幅|座|处|条|桩|段)/.test(readmeZhSrc),
-    'README.md, README_ZH.md, CONTRIBUTING.md, CONTRIBUTING_ZH.md, and app.js must cross-link between English and Chinese docs, reference lore_core.js & lore_detail.js, document unified Person Chronicles & search-box Quiz entry point, avoid redundant &event= query params, and avoid hardcoded 3-digit entity counts'
+    'README.md (Simplified Chinese) and README_EN.md (English), CONTRIBUTING.md, CONTRIBUTING_ZH.md, and app.js must cross-link between the Chinese and English docs, reference lore_core.js & lore_detail.js, document unified Person Chronicles & search-box Quiz entry point, avoid redundant &event= query params, and avoid hardcoded 3-digit entity counts'
   );
   for (const d of dynasties) {
     assert(
@@ -1504,13 +1504,13 @@ async function runApiSearchSuite(ctx) {
 
   // CUJ 18: UX Friction Polish — same-effective-year milestone stepping, balloon nav, genealogy camera preservation, and pre-rendered HTML sync
   assert(
-    indexHtml.includes('value="-403"') &&
-      indexHtml.includes('公元前403年 · 周威烈王二十三年') &&
+    indexHtml.includes('value="-2070"') &&
+      indexHtml.includes('约公元前2070年 · 夏禹') &&
       indexHtml.includes(dynasties[0].summary) &&
       indexHtml.includes(dynasties[0].milestones[0].headline) &&
       appCode.includes('fromYearSync: true') &&
       appCode.includes('preserveGenealogyScroll'),
-    'Expected index.html pre-rendered initial state to match -403 Warring States opening milestone and app.js to preserve genealogy camera/scroll'
+    'Expected index.html pre-rendered initial state to match -2070 Xia opening milestone and app.js to preserve genealogy camera/scroll'
   );
   ctrl.milestoneBalloon = {
     innerHTML: '',
@@ -1733,8 +1733,13 @@ async function runApiSearchSuite(ctx) {
   }
 
   // CUJ 19: Complete Region/Prefecture Hydration & Transition Era Snapshots (Chu-Han, Gengshi/Chimei, Huang Chao & Late Tang Warlords)
+  // Pre-Xia/Shang/Zhou frames are prefecture-free by design: CHGIS begins in 221 BCE and
+  // pre-imperial geography knew no commanderies or provinces, so those snapshots carry
+  // polity/people outlines only. Every snapshot from the Warring States on keeps the full
+  // region + prefecture contract below.
+  const PREFECTURE_FREE_SNAPS = new Set(['s_xia_a', 's_shang_a', 's_shang_b', 's_xizhou_a', 's_chunqiu_a', 's_chunqiu_b', 's_chunqiu_c']);
   for (const [sk, snap] of Object.entries(snapshots)) {
-    if (!snap || Array.isArray(snap) || sk === 's_prc') continue;
+    if (!snap || Array.isArray(snap) || sk === 's_prc' || PREFECTURE_FREE_SNAPS.has(sk)) continue;
     assert(
       Array.isArray(snap.regions) && snap.regions.length > 0,
       `Snapshot ${sk} must have non-empty regions after _hydrateSnapshots(), got ${(snap.regions || []).length}`
@@ -2236,10 +2241,16 @@ async function runApiSearchSuite(ctx) {
       }
     }
   }
+  // The first-paint seed follows data/atlas/index.json -> boot[1] (currently s_xia_a).
+  const bootSeedKey = Object.keys(bootSnaps).find((k) => k !== 'neighbors' && bootSnaps[k] && !Array.isArray(bootSnaps[k]) && bootSnaps[k].polities);
+  assert(
+    bootSeedKey && snapshots[bootSeedKey],
+    `atlas_boot.js must seed one real first-paint snapshot besides neighbors, got ${bootSeedKey}`
+  );
   assert.strictEqual(
-    bootSnaps.s_zhanguo_a.prefectures.length,
-    snapshots.s_zhanguo_a.prefectures.length,
-    `atlas_boot.js s_zhanguo_a prefecture count (${bootSnaps.s_zhanguo_a.prefectures.length}) must match atlas_snapshots.js (${snapshots.s_zhanguo_a.prefectures.length})`
+    (bootSnaps[bootSeedKey].prefectures || []).length,
+    (snapshots[bootSeedKey].prefectures || []).length,
+    `atlas_boot.js ${bootSeedKey} prefecture count (${(bootSnaps[bootSeedKey].prefectures || []).length}) must match atlas_snapshots.js (${(snapshots[bootSeedKey].prefectures || []).length})`
   );
 
 
@@ -2282,7 +2293,7 @@ async function runApiSearchSuite(ctx) {
     }
 
     let readmeHoverLinks = 0;
-    for (const file of ['README.md', 'README_ZH.md', 'README_JA.md', 'README_ZH_HANT.md']) {
+    for (const file of ['README.md', 'README_EN.md', 'README_JA.md', 'README_ZH_HANT.md']) {
       const src = fs.readFileSync(path.join(ROOT, file), 'utf8');
       for (const m of src.matchAll(/\?year=(-?\d+)[^)\s"]*?[&?]hover=([^&)\s"]+)/g)) {
         readmeHoverLinks++;

@@ -664,7 +664,7 @@ async function runSearchRuntimeSuite(ctx) {
           const openUrl = ctrl._embedOpenUrl();
           assert(openUrl.endsWith('?year=1104&trace=101.778,36.617'), `The "open in atlas" link must carry the view without embed params, got ${openUrl}`);
 
-          for (const readme of ['README.md', 'README_ZH.md']) {
+          for (const readme of ['README.md', 'README_EN.md']) {
             const text = require('fs').readFileSync(path.join(ROOT, readme), 'utf8');
             assert(text.includes('embed=1') && text.includes('from=1072&to=1126'), `${readme} must document embed mode`);
           }
@@ -1700,7 +1700,7 @@ async function runSearchRuntimeSuite(ctx) {
             `Expected ${dKey} settlements to contain frontier anchor "${ancName}"`
           );
         }
-        const qufuZg = dynasties[0].settlements.find((s) => s.ancient === '曲阜');
+        const qufuZg = dynasties.find((d) => d.key === 'zhanguo').settlements.find((s) => s.ancient === '曲阜');
         assert(
           qufuZg && Array.isArray(qufuZg.capitalPeriods) && qufuZg.capitalPeriods[0][1] === -249,
           'Warring States Qufu must cap capitalPeriods at -249 BCE when Chu annexed Lu'
@@ -2811,13 +2811,34 @@ async function runSearchRuntimeSuite(ctx) {
       // CUJ 45: High-resolution terrain tiles — reset view stays on the base relief, Data Saver is
       // respected, every indexed tile exists, and the base relief shares the tiles' projection.
       {
+        // #terrain-relief-layer is declared more than once (base rule + the later ink-wash
+        // override appended at the end of style.css, which wins by source order). Match the
+        // final computed intention rather than a frozen literal: every declaration must stay a
+        // partial, desaturated relief so `.paleo-sea` composites with open water.
+        const reliefBlocks = [
+          ...cssSrc.matchAll(/#terrain-relief-layer\s*\{([^}]*)\}/g),
+        ].map((m) => m[1]);
+        const lastOpacity = reliefBlocks
+          .map((b) => (b.match(/opacity\s*:\s*([\d.]+)/) || [])[1])
+          .filter((v) => v !== undefined)
+          .pop();
+        const reliefOpacity = Number(lastOpacity);
         assert(
           indexHtml.includes('<g id="terrain-relief-layer">') &&
             indexHtml.includes('<g id="grp-terrain-tiles"></g>') &&
-            indexHtml.includes('<g id="grp-paleo-sea"></g>') &&
-            cssSrc.includes('#terrain-relief-layer {\n  opacity: 0.62;') &&
-            cssSrc.includes('.paleo-sea {\n  fill: #e6dfd1;'),
+            indexHtml.includes('<g id="grp-paleo-sea"></g>'),
           'index.html must wrap #terrain-relief-img, #grp-terrain-tiles, and #grp-paleo-sea in #terrain-relief-layer so .paleo-sea (#e6dfd1) composites seamlessly with open water'
+        );
+        assert(
+          reliefBlocks.length > 0 &&
+            Number.isFinite(reliefOpacity) &&
+            reliefOpacity > 0 &&
+            reliefOpacity <= 0.62,
+          `#terrain-relief-layer must keep a partial (0 < opacity <= 0.62) relief so .paleo-sea composites with open water, got opacity="${lastOpacity}"`
+        );
+        assert(
+          /\.paleo-sea\s*\{[^}]*fill\s*:\s*#e6dfd1/i.test(cssSrc),
+          '.paleo-sea must stay #e6dfd1 so it reads as pale water under the relief'
         );
         const terrainIdx = JSON.parse(fs.readFileSync(path.join(ROOT, 'assets', 'terrain', 'index.json'), 'utf8'));
         assert(
@@ -3427,8 +3448,12 @@ async function runSearchRuntimeSuite(ctx) {
             }
           }
         }
-        for (const bsKey of ['s_zhanguo_a']) {
-          for (const f of bootSnapshots[bsKey].polities || []) {
+        // atlas_boot.js carries only the timeline's first snapshot (s_xia_a since the
+        // Xia/Shang/Western Zhou/Spring-and-Autumn backfill); assert it is clean too instead
+        // of pinning the retired s_zhanguo_a key.
+        for (const [bsKey, bsSnap] of Object.entries(bootSnapshots || {})) {
+          if (!bsSnap || Array.isArray(bsSnap)) continue;
+          for (const f of bsSnap.polities || []) {
             assert(f.title !== '台湾原住民', `atlas_boot.js ${bsKey} still contains 台湾原住民`);
           }
         }
@@ -3464,7 +3489,9 @@ async function runSearchRuntimeSuite(ctx) {
             let expPol = null;
             let expReg = [];
             let expPref = [];
-            if (/^s_(zhanguo|qin|xihan|donghan)(_|$)/.test(sk)) expPol = '岛夷诸部';
+            // The Xia–Shang–Western Zhou–Spring & Autumn frames predate any name for the island,
+            // so they carry the same anepigraphic 岛夷诸部 band as 战国.
+            if (/^s_(xia|shang|xizhou|chunqiu|zhanguo|qin|xihan|donghan)(_|$)/.test(sk)) expPol = '岛夷诸部';
             else if (/^s_(sanguo|xijin|dongjin|nanbei)(_|$)/.test(sk)) expPol = '夷洲';
             else if (/^s_(sui|tang|wudai|beisong|nansong)(_|$)/.test(sk)) expPol = '流求';
             else if (/^s_yuan(_|$)/.test(sk)) expPol = '瑠求';

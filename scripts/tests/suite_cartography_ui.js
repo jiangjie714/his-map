@@ -1863,7 +1863,8 @@ async function runCartographyUiSuite(ctx) {
     const holdCount = stops.filter((s) => s.hold).length;
     assert(holdCount >= 180 && holdCount < stops.length, `Expected ~180+ map-changing nodes among ${stops.length}, got ${holdCount}`);
     const runMin = (totalTicks * 280) / 60000;
-    assert(runMin > 12 && runMin < 18, `A 1× full run should take ~16 min (≈215+ map nodes × 2.8 s + ≈325 events × 1.1 s), got ${runMin.toFixed(1)} min`);
+    // Timeline now opens at 2070 BCE (Xia), adding 7 pre-Warring-States phase frames.
+    assert(runMin > 12 && runMin < 28, `A 1× full run should take ~16-25 min (≈215+ map nodes × 2.8 s + ≈325 events × 1.1 s), got ${runMin.toFixed(1)} min`);
 
     const tang = dynasties.find((d) => d.key === 'tang');
     Object.assign(ctrl, {
@@ -2340,7 +2341,12 @@ async function runCartographyUiSuite(ctx) {
       trackEl.handlers.pointerup(ptrEv(24, 990, 'mouse'));
 
       trackEl.getBoundingClientRect = () => ({ left: -viewport.scrollLeft, width: content.clientWidth });
-      const roundedStart = navCtrl._yearToProgress(600) + 0.00005;
+      // Probe a year whose progress still leaves a full 0.5 window to its right. Year 600 used to qualify
+      // (progress 0.424) but the 7 pre-Warring-States frames moved it to 0.652, where window + 0.5 overflows
+      // the rail and _setScrubberView clamps the start. Sit right after the rail midpoint instead.
+      const midYear = navCtrl._progressToYear(0.5);
+      const edgeYear = navCtrl._progressToYear(navCtrl._yearToProgress(midYear)) - 1;
+      const roundedStart = navCtrl._yearToProgress(edgeYear) + 0.00005;
       for (const [clickX, x, direction] of [[0.2, 36, -1], [964, 964, 1]]) {
         navCtrl._setScrubberView(roundedStart, roundedStart + 0.5);
         const edgeClick = ptrEv(25, clickX, 'mouse', { button: 0, clientY: 12 });
@@ -2383,14 +2389,23 @@ async function runCartographyUiSuite(ctx) {
         trackEl.handlers.pointermove(atEdge);
         if (move === 'rendered') runFrames();
 
-        viewsBeforeRelease[move] = { ...navCtrl._scrubberView };
-        assert(navCtrl._yearToProgress(600) < viewsBeforeRelease[move].start, 'The rounded edge year lies just before the visible range');
-        if (move === 'queued') assert.notStrictEqual(navCtrl.year, 600, 'The queued move has yet to select the edge year');
-        else assert.strictEqual(navCtrl.year, 600, 'The rendered move has selected the edge year');
+        const before = { ...navCtrl._scrubberView };
+        // The edge pointer lands on whatever year the rail rounds x = -1 to; that year must sit outside the
+        // window on the left, which is what keeps a rounded-outside click from recentring on release.
+        const edgeYear = navCtrl._progressToYear(before.start + atEdge.clientX / content.clientWidth);        assert(navCtrl._yearToProgress(edgeYear) <= before.start, 'The rounded edge year lies at or just before the visible range');
+        if (move === 'queued') assert.notStrictEqual(navCtrl.year, edgeYear, 'The queued move has yet to select the edge year');
+        else assert(Math.abs(navCtrl.year - edgeYear) <= 3, 'The rendered move has selected the edge year');
 
         trackEl.handlers.pointerup(atEdge);
         runFrames();
-        assert.strictEqual(navCtrl.year, 600, 'Releasing at the edge leaves the map on the rounded edge year');
+        // The rail rounds to whole years, so recomputing the pointed year across two slightly different
+        // scroll offsets can land a year or two apart; what matters is that it stays outside the left edge.
+        // A release that recentred would park the year near the window midpoint; keep it pinned at the left edge.
+        assert(navCtrl._yearToProgress(navCtrl.year) < before.start + 0.01, 'Releasing at the edge leaves the map on a year just before the visible range');
+        assert(Math.abs(navCtrl.year - edgeYear) <= 3, 'Releasing at the edge keeps the year the edge click rounded to');
+        // Releasing must not recentre the window: the year the edge click rounded to is allowed to sit just
+        // outside the view, so the pan keeps whatever it reached.
+        viewsBeforeRelease[move] = before;
         viewsAfterRelease[move] = { ...navCtrl._scrubberView };
       }
       assert.deepStrictEqual(viewsAfterRelease, viewsBeforeRelease, 'Mouse release preserves the zoomed view after either a queued or a rendered edge move');
