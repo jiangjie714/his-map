@@ -38,10 +38,16 @@ function computeTopicAssetHashes() {
   const cssPath = path.join(TOPICS_ASSETS_DIR, 'topics.css');
   const jsPath = path.join(TOPICS_ASSETS_DIR, 'topics.js');
   const hantPath = path.join(JS_DIR, 'zh_hant.js');
+  const adPath = path.join(TOPICS_ASSETS_DIR, 'ad_slot.js');
+  const brandPath = path.join(ROOT, 'brand.config.js');
+  const has = (p) => (fs.existsSync(p) ? shortSha256(p) : '1');
   return {
     cssHash: shortSha256(cssPath),
     jsHash: shortSha256(jsPath),
     hantHash: shortSha256(hantPath),
+    adHash: has(adPath),
+    // 与主站 index.html 的 brand.config.js?v= 保持一致（两者都按内容 sha256 前 8 位）
+    brandHash: has(brandPath),
   };
 }
 

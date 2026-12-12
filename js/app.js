@@ -2501,7 +2501,7 @@
       const guideLink = this._id('lnk-more-guide');
       if (guideLink) guideLink.href = aboutHrefBase;
       setMoreCopy('lbl-more-contact', 'Feedback', '留言勘误');
-      setMoreCopy('sub-more-contact', 'Report via GitHub Issues', '在 GitHub 提交 Issue · 纠错与建议');
+      setMoreCopy('sub-more-contact', 'Send corrections & suggestions', '留言勘误 · 纠错与建议');
       if (typeof this._updateFeedbackUi === 'function') this._updateFeedbackUi();
       this._syncAnnotateTriggerUi();
       if (typeof this._updateAnnotateUi === 'function') this._updateAnnotateUi();

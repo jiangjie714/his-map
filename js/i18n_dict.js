@@ -46,7 +46,7 @@ window.EN_LOCALE = {
     "title_400": "Prefectural Aide · Conversant Past & Present",
     "title_0": "Wandering Traveler · Keep Exploring",
     "quiz_again_msg": "Play another round, or close to return to free exploration.",
-    "quiz_star_cta": "Enjoyed the quiz? Star us on GitHub ★",
+    "quiz_star_cta": "Found an error? Send a correction →",
     "quiz_again": "Play Again",
     "quiz_share_btn": "Scorecard Poster",
     "share_view": "Share",
@@ -72,6 +72,30 @@ window.EN_LOCALE = {
     "now_prov": "Today: "
   },
   "dynasties": {
+    "xia": {
+      "name": "Xia",
+      "short": "Xia",
+      "capital": "Zhenxun (Erlitou, Yanshi) · Yangcheng · Zhenquan",
+      "desc": "Traditionally dated c. 2070–1600 BCE and reckoned the first hereditary dynasty, founded by Yu the Great after he mastered the floods and received the abdication of Shun; his son Qi made the succession hereditary. The received king list names seventeen rulers from Yu to the tyrant Jie, whose excesses let Tang of Shang overthrow him at Mingtiao. No contemporary writing survives; the dynasty is known from later texts and from the Erlitou culture of the Yi-Luo basin, whose palace foundations, bronze foundry and turquoise-inlaid dragon are widely — though not universally — identified with Xia. Dates before 841 BCE are traditional reconstructions."
+    },
+    "shang": {
+      "name": "Shang",
+      "short": "Shang",
+      "capital": "Bo · Ao · Xiang · Xing · Yin (Anyang) · Chaoge",
+      "desc": "c. 1600–1046 BCE, founded by Tang after the fall of Xia and ended when King Wu of Zhou won at Muye. The capital moved repeatedly until Pan Geng settled at Yin (modern Anyang) around 1300 BCE, and the last 270 years are therefore also called Yin. The dynasty is the earliest in China with contemporary written records: more than a hundred thousand oracle-bone inscriptions from Yinxu, plus bronze vessels cast with ancestral dedications. Under Wu Ding the realm reached its widest extent, campaigning against the Guifang, Tufang and Qiang; his consort Fu Hao commanded armies. Society was organised around lineage service to the royal ancestors, with chariot warfare, human sacrifice and a fully developed bronze industry."
+    },
+    "xizhou": {
+      "name": "Western Zhou",
+      "short": "W. Zhou",
+      "capital": "Haojing & Fengjing (near modern Xi'an) · Chengzhou (Luoyang)",
+      "desc": "1046–771 BCE, from King Wu's conquest at Muye to the killing of King You by the Quanrong at the foot of Mount Li. The Duke of Zhou put down the eastern rebellion, built Luoyi as a second capital and carried out the great enfeoffments that planted Ji and allied lineages across the plain; the resulting order of rites, lineage law and bronze ritual vessels set the template later ages called \"the Zhou.\" The realm was never a centralised state but a ranked network of lords bound by kinship and investiture. The Gonghe interregnum of 841 BCE is the first firmly dated year in Chinese history."
+    },
+    "chunqiu": {
+      "name": "Spring and Autumn",
+      "short": "Spring & Autumn",
+      "capital": "Luoyi (Zhou) · Linzi (Qi) · Jiang & Xintian (Jin) · Ying (Chu)",
+      "desc": "771–403 BCE, named after the Lu chronicle Spring and Autumn Annals, whose entries begin in 722 BCE. After King Ping moved the capital east to Luoyi the royal house kept only a token domain, and leadership passed among the regional lords — first Duke Huan of Qi, then Duke Wen of Jin, then kings of Chu, with Qin rising in the west and Wu and Yue on the lower Yangtze. The period saw the waning of chariot aristocracy, the spread of iron and of coined money, the growth of standing armies and new administrative counties, and the careers of Confucius and Laozi, whose ideas defined the classical age that followed."
+    },
     "zhanguo": {
       "name": "Warring States",
       "short": "Warring States",
@@ -182,6 +206,406 @@ window.EN_LOCALE = {
     }
   },
   "milestones": {
+    "xia:-1880": [
+      "Shao Kang takes the throne at Xiayi and restores Yu's achievements with the ancient rites",
+      "Xiayi (Dengfeng)"
+    ],
+    "shang:-1370": [
+      "After the move to Yin, Pan Geng writes the three speeches to admonish the stubborn people",
+      "Yin (Anyang)"
+    ],
+    "shang:-1260": [
+      "Fu Yue takes charge of all hundred offices, and every Shang policy passes through him",
+      "Yin (Anyang)"
+    ],
+    "shang:-1205": [
+      "Fu Hao's shrine keeps its sacrifices, and divinations repeatedly invoke her intercession",
+      "Yin (Anyang)"
+    ],
+    "xizhou:-1043": [
+      "King Wu dies two years after the conquest and is buried at Bi; the Duke of Zhou builds his tomb",
+      "Bi (Xianyang)"
+    ],
+    "chunqiu:-510": [
+      "Sun Wu and Wu Zixu help Helv of Wu wear down Chu for six years before the great campaign",
+      "Gusu"
+    ],
+    "chunqiu:-505": [
+      "Laozi keeps the Zhou archives; Confucius visits Luoyi to read the books and ask about rites",
+      "Luoyi"
+    ],
+    "xia:-2060": [
+      "Yu gathers the lords at Mount Tu, where the tradition counts ten thousand with jade and silk",
+      "Mount Tu (Bengbu)"
+    ],
+    "xia:-2050": [
+      "Yu casts the nine tripods, fixes the nine provinces' tribute and meets the lords at Kuaiji",
+      "Kuaiji · Yangcheng"
+    ],
+    "xia:-1940": [
+      "Hou Yi seizes the Xia government; King Xiang flees Zhenxun and takes refuge with the two Zhen",
+      "Zhenxun · Chu"
+    ],
+    "xia:-1875": [
+      "Shao Kang sends the woman Ai and his son Jizhu to destroy Han Zhuo and restore the Xia",
+      "Lun · Guo"
+    ],
+    "xia:-1700": [
+      "Jie summons Tang and jails him at the Xia terrace, then frees him; the lords defect further",
+      "Xia Terrace (Yangdi)"
+    ],
+    "shang:-1595": [
+      "After Tang dies Yi Yin sets up Wai Bing and Zhong Ren, later exiling Tai Jia to Tong",
+      "Bo (Yanshi)"
+    ],
+    "shang:-1345": [
+      "After the move to Yin, Pan Geng restates the law and the people murmur against him",
+      "Yin (Anyang)"
+    ],
+    "shang:-1320": [
+      "Xiao Xin and Xiao Yi succeed in turn and Shang declines; Wu Ding grows up among the people",
+      "Yin (Anyang)"
+    ],
+    "shang:-1230": [
+      "Wu Ding campaigns against the Guifang for three years and pushes west to the Wei",
+      "Guifang (north Shaanxi)"
+    ],
+    "shang:-1215": [
+      "Fu Hao dies before Wu Ding, who divines whether she is wed to the high god",
+      "Yin (Anyang)"
+    ],
+    "shang:-1220": [
+      "Fu Yue serves as minister and the Charge to Yue urges daily counsel to support the king's virtue",
+      "Yin (Anyang)"
+    ],
+    "shang:-1265": [
+      "Wu Ding finds Fu Yue among the rammed-earth builders of Fuyan and makes him minister",
+      "Fuyan (Pinglu)"
+    ],
+    "shang:-1090": [
+      "Di Yi takes the throne as Shang declines; the Zhou move east from Qi and Jili is killed",
+      "Chaoge · Zhouyuan"
+    ],
+    "xizhou:-1044": [
+      "King Wu dies at Hao and King Cheng succeeds; the Duke of Zhou takes the throne as regent",
+      "Haojing"
+    ],
+    "xizhou:-1035": [
+      "The Duke of Zhou returns power to King Cheng and takes his place among the ministers",
+      "Haojing"
+    ],
+    "xizhou:-1010": [
+      "Tai Gong takes up his fief in Qi, follows local custom and prospers on fish and salt",
+      "Yingqiu (Linzi)"
+    ],
+    "xizhou:-980": [
+      "Jiang Shang dies in Qi and is buried in Zhou; his descendants keep the sacrifices",
+      "Yingqiu (Linzi)"
+    ],
+    "xizhou:-950": [
+      "King Mu campaigns west against the Quanrong, takes five chiefs and moves the Rong to Taiyuan",
+      "Quanrong · Taiyuan"
+    ],
+    "xizhou:-920": [
+      "King Mu issues the Lu Penalty, fixing three thousand mutilating offences and a scale of fines",
+      "Haojing"
+    ],
+    "xizhou:-870": [
+      "King Li makes the lord of Rongyi minister and monopolises hills, woods, rivers and marshes",
+      "Haojing"
+    ],
+    "xizhou:-845": [
+      "The Duke of Shao warns King Li that stopping mouths is worse than stopping a river",
+      "Haojing"
+    ],
+    "xizhou:-815": [
+      "King Xuan sends Yin Jifu against the Xianyun as far as Taiyuan, the theme of the ode Sixth Month",
+      "Taiyuan (Guyuan)"
+    ],
+    "xizhou:-805": [
+      "King Xuan sends Fangshu and the Duke of Shao against the Jing and Huai, and the Jiang-Han submit",
+      "Jiang-Han · Huai Yi"
+    ],
+    "xizhou:-780": [
+      "King You employs the lord of Guoshi and taxes heavily; the people resent him and the Rong revolt",
+      "Haojing · Quanqiu"
+    ],
+    "chunqiu:-760": [
+      "King Ping grants the land west of Qi to Duke Xiang of Qin, who becomes a feudal lord",
+      "Luoyi · Xichui"
+    ],
+    "xizhou:-720": [
+      "King Ping dies and King Huan succeeds; Zhou and Zheng fall out and exchange hostages",
+      "Luoyi"
+    ],
+    "chunqiu:-708": [
+      "Guan Zhong and Bao Shuya back rival princes; Guan Zhong's arrow strikes Xiaobai's buckle",
+      "Linzi · Ju"
+    ],
+    "chunqiu:-648": [
+      "Guan Zhong dies; Duke Huan loses his counsellor and the favourites Shu Diao and Yi Ya rise",
+      "Linzi"
+    ],
+    "chunqiu:-643": [
+      "Duke Huan of Qi dies and five sons fight for the throne, his body left unburied for weeks",
+      "Linzi"
+    ],
+    "chunqiu:-655": [
+      "Duke Xian of Jin believes Lady Li, kills the heir Shensheng and Chong'er flees to Pu",
+      "Jiang · Pu"
+    ],
+    "chunqiu:-622": [
+      "Duke Mu of Qin dies with a hundred and seventy-seven followers, the three worthies among them",
+      "Yongcheng"
+    ],
+    "chunqiu:-590": [
+      "King Zhuang of Chu lifts the siege of Zheng and breaks Jin, and the lords turn from Jin to Chu",
+      "Ying · Zheng"
+    ],
+    "chunqiu:-512": [
+      "Sun Wu presents his thirteen chapters to King Helv of Wu and drills the palace women",
+      "Gusu"
+    ],
+    "chunqiu:-490": [
+      "Wu Zixu urges Fuchai not to accept Yue's peace; refused, the consequences follow",
+      "Gusu"
+    ],
+    "chunqiu:-490b": [
+      "Goujian holds out at Kuaiji and takes Wen Zhong's and Fan Li's counsel to restore Yue",
+      "Kuaiji (Shaoxing)"
+    ],
+    "chunqiu:-470": [
+      "Fan Li leaves Yue, warning Wen Zhong that when the birds are gone the good bow is put away",
+      "Kuaiji · Gusu"
+    ],
+    "chunqiu:-636": [
+      "Qin restores Chong'er to the Jin throne as Duke Wen, aged sixty-two",
+      "Jiang · Qin"
+    ],
+    "chunqiu:-606": [
+      "King Zhuang of Chu reviews his army on the Zhou frontier and asks the tripods' weight",
+      "Luoyi · Luhun"
+    ],
+    "chunqiu:-551": [
+      "Confucius is born at Zou in Lu, founding the Confucian school",
+      "Zou (Qufu)"
+    ],
+    "chunqiu:-500": [
+      "Confucius becomes chief justice of Lu and acts as chancellor at the Jiagu meeting",
+      "Qufu · Jiagu"
+    ],
+    "chunqiu:-479": [
+      "Confucius dies in Lu; his disciples gather his sayings as the Analects",
+      "Qufu"
+    ],
+    "chunqiu:-516": [
+      "Confucius asks Laozi about the rites at Luoyi and is told to drop pride and desire",
+      "Luoyi · Qufu"
+    ],
+    "chunqiu:-485": [
+      "Laozi leaves Zhou for the pass and writes the Daodejing at Yin Xi's request",
+      "Hangu Pass"
+    ],
+    "xia:-2070": [
+      "Yu accepts Shun's abdication and founds the Xia, ruling from Yangcheng",
+      "Yangcheng · Zhenxun"
+    ],
+    "xia:-1980": [
+      "Tai Kang loses the realm; the archer Hou Yi seizes power and is in turn killed by Han Zhuo",
+      "Zhenxun"
+    ],
+    "xia:-1900": [
+      "Shao Kang destroys Han Zhuo and restores Xia; the Erlitou palace city is built",
+      "Zhenxun"
+    ],
+    "xia:-1810": [
+      "King Kong Jia dabbles in spirits and rites, royal virtue decays, and the lords begin to defect",
+      "Zhenxun"
+    ],
+    "xia:-1680": [
+      "King Jie misgoverns and the Kunwu clan rebels; Tang leads the lords against him",
+      "Zhenxun · Kunwu"
+    ],
+    "xia:-1650": [
+      "Tang destroys Kunwu and Sanzong, routs the Xia army; Jie flees to Nanchao and the Xia fall",
+      "Mingtiao · Nanchao"
+    ],
+    "xia:-1660": [
+      "Tang rules Bo as a lord of Xia with Yi Yin as minister, winning eleven campaigns",
+      "Bo (Zhengzhou)"
+    ],
+    "shang:-1600": [
+      "Tang takes the throne after the fall of Xia, fixes the calendar and founds Shang",
+      "Bo (Yanshi)"
+    ],
+    "shang:-1520": [
+      "Zhong Ding moves the capital from Bo to Ao and campaigns against the raiding Lan Yi of the east",
+      "Ao"
+    ],
+    "shang:-1450": [
+      "He Dan Jia settles at Xiang and Zu Yi at Xing as the court shifts and the royal line quarrels",
+      "Xiang · Xing"
+    ],
+    "shang:-1384": [
+      "Pan Geng crosses the river to Yin and renames the dynasty; the capital stays there for 270 years",
+      "Yin (Anyang)"
+    ],
+    "shang:-1250": [
+      "Wu Ding takes the throne, dreams of Fu Yue and makes him minister; the Shang revival begins",
+      "Yin (Anyang)"
+    ],
+    "shang:-1240": [
+      "Fu Hao leads campaigns against the Qiang and Tufang, opening vast lands on the western frontier",
+      "Yin (Anyang)"
+    ],
+    "shang:-1200": [
+      "Zu Jia reforms the cult and fixes the ancestral sacrifice cycle of the oracle bones",
+      "Yin (Anyang)"
+    ],
+    "shang:-1100": [
+      "Wu Yi hunts between the Yellow River and the Wei; Jili of Zhou serves as pastor",
+      "River Wei · Zhouyuan"
+    ],
+    "shang:-1075": [
+      "Di Xin (King Zhou) succeeds, quick-witted but boastful, and taxes heavily to fill the Lu Terrace",
+      "Chaoge"
+    ],
+    "shang:-1050": [
+      "Zhou jails the Lord of the West at Youli; the Zhou ransom him and cede land",
+      "Youli · Chaoge"
+    ],
+    "shang:-1046": [
+      "The Shang host turns its spears at Muye; King Zhou burns on the Lu Terrace",
+      "Muye"
+    ],
+    "xizhou:-1046": [
+      "King Wu leads the Yong, Shu, Qiang and Mao against Zhou and wins at Muye; the Shang fall",
+      "Muye · Haojing"
+    ],
+    "xizhou:-1042": [
+      "King Cheng is a child; the Duke of Zhou rules as regent, Shao and Tai Gong divide the land",
+      "Haojing · Luoyi"
+    ],
+    "xizhou:-1041": [
+      "Wugeng, Guan, Cai and the eastern Yi rebel; three years of eastern campaigns follow",
+      "Yan · Pugu"
+    ],
+    "xizhou:-1037": [
+      "The Duke of Zhou builds Luoyi as Chengzhou, moves the Shang diehards and casts the tripods",
+      "Luoyi"
+    ],
+    "xizhou:-1030": [
+      "The great enfeoffments: Shu Yu at Tang, Kang Shu at Wei, Bo Qin at Lu, Tai Gong at Qi",
+      "Jinyang · Wei · Lu · Qi · Ji"
+    ],
+    "xizhou:-1000": [
+      "King Kang succeeds; in the Cheng-Kang age punishments go unused for forty years",
+      "Haojing"
+    ],
+    "xizhou:-960": [
+      "King Zhao campaigns south and loses six armies in the Han; royal prestige never recovers",
+      "Han River · Jing-Chu"
+    ],
+    "xizhou:-900": [
+      "King Mu campaigns west and north and issues the Lu Penalty; the realm is at its widest",
+      "Haojing · Quanrong"
+    ],
+    "xizhou:-899": [
+      "After King Gong the royal house declines; the Rong press in and the court moves to Quanqiu",
+      "Haojing · Quanqiu"
+    ],
+    "xizhou:-841": [
+      "King Li silences critics; the townsmen drive him to Zhi and the two dukes govern jointly",
+      "Haojing · Zhi"
+    ],
+    "xizhou:-828": [
+      "King Xuan reforms the government and campaigns against the Xianyun and Jing; a revival",
+      "Haojing · Taiyuan"
+    ],
+    "xizhou:-789": [
+      "King You makes the lord of Guoshi minister, repudiates Queen Shen and raises Bao Si in her place",
+      "Haojing"
+    ],
+    "xizhou:-771": [
+      "Shen and the Quanrong storm Haojing; King You is killed below Mount Li, the west falls",
+      "Haojing · Mount Li"
+    ],
+    "chunqiu:-771": [
+      "King Ping moves east to Luoyi; the lord of Qin, who escorted him, becomes a feudal lord",
+      "Luoyi"
+    ],
+    "chunqiu:-722": [
+      "The Spring and Autumn Annals begin with Duke Yin of Lu; Zheng quarrels with the court",
+      "Lu · Zheng"
+    ],
+    "chunqiu:-707": [
+      "At Xuge Zhu Dan shoots the king in the shoulder; the royal army never again commands the lords",
+      "Xuge"
+    ],
+    "chunqiu:-685": [
+      "Duke Huan of Qi takes the throne and hands power to Guan Zhong, who enriches state and army",
+      "Linzi"
+    ],
+    "chunqiu:-664": [
+      "The mountain Rong attack Yan; Duke Huan of Qi marches north to relieve them",
+      "Ji (Yan) · Gushu"
+    ],
+    "chunqiu:-656": [
+      "Duke Huan of Qi leads eight lords against Chu and swears a pact at Zhaoling",
+      "Zhaoling"
+    ],
+    "chunqiu:-651": [
+      "At Kuiqiu King Xiang sends sacrificial meat to Duke Huan of Qi; the hegemony peaks",
+      "Kuiqiu"
+    ],
+    "chunqiu:-645": [
+      "At Hanyuan Qin takes Duke Hui of Jin prisoner, frees him and pushes east to the river",
+      "Hanyuan"
+    ],
+    "chunqiu:-632": [
+      "At Chengpu Duke Wen of Jin keeps his word, retires three marches and breaks Chu",
+      "Chengpu · Jiantu"
+    ],
+    "chunqiu:-627": [
+      "Jin destroys the Qin army at Yao; Qin turns west instead and becomes hegemon over the Rong",
+      "Yao"
+    ],
+    "chunqiu:-597": [
+      "At Bi King Zhuang of Chu routs Jin and asks the weight of the Zhou tripods",
+      "Bi"
+    ],
+    "chunqiu:-575": [
+      "At Yanling Duke Li of Jin defeats King Gong of Chu and Jin again leads the lords",
+      "Yanling"
+    ],
+    "chunqiu:-546": [
+      "Xiang Xu of Song brings Jin, Chu and a dozen states to a peace pact at Song",
+      "Song"
+    ],
+    "chunqiu:-506": [
+      "King Helü of Wu, with Wu Zixu and Sun Wu, enters Ying; King Zhao of Chu flees",
+      "Ying"
+    ],
+    "chunqiu:-496": [
+      "Goujian of Yue beats Wu at Zuili; King Helü dies of a foot wound and charges his son",
+      "Zuili"
+    ],
+    "chunqiu:-494": [
+      "Fuchai of Wu crushes Yue at Fujiao; Goujian holds Kuaiji and sues for peace",
+      "Fujiao · Kuaiji"
+    ],
+    "chunqiu:-484": [
+      "Fuchai sends Wu Zixu a sword to die by and turns north to fight for the centre",
+      "Gusu"
+    ],
+    "chunqiu:-482": [
+      "At Huangchi Wu and Jin contest precedence; Yue strikes the Wu capital behind him",
+      "Huangchi (Fengqiu)"
+    ],
+    "chunqiu:-473": [
+      "Goujian of Yue destroys Wu, meets Qi and Jin at Xu, and the Zhou king names him chief",
+      "Gusu · Xu"
+    ],
     "qin:-221": [
       "Wang Ben takes Qi's surrender; First Emperor unifies China with commanderies and one script",
       "Xianyang"
@@ -2586,6 +3010,135 @@ window.EN_LOCALE = {
     ]
   },
   "dict": {
+    "太康至桀之夏都，今偃师二里头遗址": "Late Xia capital from Tai Kang to Jie; the Erlitou site at Yanshi today",
+    "禹都阳城，告成镇王城岗遗址": "Yu's capital at Yangcheng; the Wangchenggang site at Gaocheng town",
+    "禹都安邑；东下冯遗址在其南": "Yu's capital at Anyi; the Dongxiafeng site lies to its south",
+    "少康自纶归夏、迁于原": "Shao Kang moved here from Lun to restore the Xia",
+    "帝杼迁都老丘": "King Zhu moved the capital to Laoqiu",
+    "孔甲田于东阳萯山，居西河": "Kong Jia hunted at Mt. Fu in Dongyang and dwelt at Xihe",
+    "商汤所都，郑州商城": "Capital of Tang of Shang; the Zhengzhou Shang city site",
+    "相土之商丘，商先公旧居": "Shangqiu of Xiangtu, an old seat of the pre-dynastic Shang lords",
+    "少康为有仍牧正后奔有虞，邑于纶": "Shao Kang fled to the Yu clan and was enfeoffed at Lun",
+    "汤败夏师之鸣条，一说在封丘东": "Where Tang routed the Xia army; one tradition places it east of Fengqiu",
+    "偃师商城，西亳，早商西都": "The Yanshi Shang city, Western Bo, the early Shang western capital",
+    "仲丁所迁，一说即郑州小双桥遗址": "Zhong Ding's new capital; some identify it with the Xiaoshuangqiao site",
+    "河亶甲居相": "He Dan Jia resided at Xiang",
+    "祖乙迁邢，邢台葛家庄遗址": "Zu Yi moved the capital to Xing; the Gejiazhuang site at Xingtai",
+    "盘庚迁殷至帝辛之都，今安阳殷墟": "Capital from Pan Geng to Di Xin; the Yinxu site at Anyang today",
+    "帝辛离宫别都，鹿台所在": "Di Xin's detached palace, site of the Lu Terrace",
+    "古公亶父迁岐，周人肇基于此，岐山凤雏甲骨出于此": "Where Danfu of Gu moved the Zhou to Qi; the Fengchu oracle bones were found here",
+    "文王伐崇后作丰邑，自岐下徙都": "King Wen built Feng after defeating Chong and moved the capital from Qi",
+    "纣囚西伯昌之处": "Where King Zhou imprisoned the Lord of the West, Chang",
+    "赣中吴城遗址，商代南方青铜文明": "The Wucheng site in central Jiangxi, a southern Bronze Age Shang culture",
+    "商代东方重镇，出土卜辞": "A major Shang stronghold in the east; oracle inscriptions were found here",
+    "古蜀国祭祀坑，与商文明并行": "Sacrificial pits of ancient Shu, contemporary with the Shang civilisation",
+    "宗周，武王所都，丰镐遗址": "Zongzhou, capital of King Wu; the Fenghao site",
+    "文王作丰，与镐隔沣水相望": "Feng, built by King Wen, facing Hao across the Feng river",
+    "成周，周公所营，王城与成周二城并用": "Chengzhou, built by the Duke of Zhou; the Wangcheng and Chengzhou twin cities",
+    "岐周，周人故都，宗庙与窖藏青铜器所在": "Qizhou, the Zhou ancestral seat, with its temples and bronze hoards",
+    "唐叔虞始封之唐，至燮父改称晋": "Tang, the first fief of Shu Yu; his son Xiefu renamed the state Jin",
+    "伯禽封于少昊之虚，鲁国之都": "Bo Qin was enfeoffed on the ruins of Shaohao; capital of Lu",
+    "太公望封于营丘，齐国之都，齐故城遗址": "Tai Gong was enfeoffed at Yingqiu; capital of Qi, the ancient Qi city site",
+    "召公奭封于北燕，琉璃河遗址": "Shao Gong Shi was enfeoffed in northern Yan; the Liulihe site",
+    "康叔封于卫，都朝歌": "Kang Shu was enfeoffed at Wei with its capital at Chaoge",
+    "西垂，秦之先世所居": "Xichui, seat of the Qin ancestors",
+    "厉王出奔于彘": "Where King Li fled and died in exile",
+    "鄂侯驭方之地，禹鼎记伐鄂之役": "Domain of the Marquis of E, Yufang; the Yu ding records the campaign against E",
+    "宜侯夨簋出土地，周初江南封国": "Find-spot of the Yi Hou Ze gui, an early Zhou fief south of the Yangtze",
+    "东周王城，敬王后王城与成周分立": "The Eastern Zhou royal city; after King Jing, Wangcheng and Chengzhou were separate",
+    "晋献公迁都于绛，晋国旧都": "Duke Xian of Jin moved the capital to Jiang, an old Jin seat",
+    "晋景公迁都新田，侯马盟书出于此": "Duke Jing of Jin moved to Xintian; the Houma covenant texts were found here",
+    "齐国之都，管仲治齐、稷下学风所自": "Capital of Qi, where Guan Zhong governed and the Jixia academy flourished",
+    "楚文王始都郢，前506年吴师入郢": "King Wen of Chu first made Ying his capital; Wu took it in 506 BCE",
+    "秦德公迁雍，秦之旧都，雍城遗址": "Duke De of Qin moved to Yong, an old Qin capital; the Yongcheng site",
+    "燕国之都": "Capital of Yan",
+    "鲁国之都，孔子所生": "Capital of Lu and birthplace of Confucius",
+    "宋国之都，弭兵之会在此": "Capital of Song, where the disarmament covenants were sworn",
+    "郑国之都，子产铸刑书": "Capital of Zheng, where Zichan cast the penal code on bronze",
+    "卫国之都，懿公好鹤而亡于狄，后迁楚丘": "Capital of Wei; Duke Yi's fondness for cranes preceded its fall to the Di",
+    "吴王阖闾筑阖闾城，吴之都": "Helü's city, capital of Wu",
+    "越王勾践栖于会稽，越之都": "Where Goujian of Yue held out; capital of Yue",
+    "周公东征所践之奄，商奄故地": "Yan, crushed in the Duke of Zhou's eastern campaign; old Shang-Yan land",
+    "汉阳诸姬之郧，楚灭之": "Yun, a Ji-clan state north of the Han, destroyed by Chu",
+    "莒国之都，齐桓公曾奔莒": "Capital of Ju, where Duke Huan of Qi once took refuge",
+    "薛国，孟尝君先世所封": "The state of Xue, fief of Lord Mengchang's forebears",
+    "吴太伯所奔之句吴，梅里遗址": "Gouwu, where Taibo of Wu fled; the Meili site",
+    "洛阳·偃师": "Yanshi, Luoyang",
+    "郑州·登封": "Dengfeng, Zhengzhou",
+    "开封·陈留": "Chenliu, Kaifeng",
+    "安阳·汤阴": "Tangyin, Anyang",
+    "商丘·虞城": "Yucheng, Shangqiu",
+    "运城·盐湖": "Yanhu, Yuncheng",
+    "安阳·内黄": "Neihuang, Anyang",
+    "鹤壁·淇县": "Qixian, Hebi",
+    "宝鸡·岐山": "Qishan, Baoji",
+    "西安·长安": "Chang'an, Xi'an",
+    "宜春·樟树": "Zhangshu, Yichun",
+    "德阳·广汉": "Guanghan, Deyang",
+    "运城·闻喜": "Wenxi, Yuncheng",
+    "天水·礼县": "Lixian, Tianshui",
+    "临汾·霍州": "Huozhou, Linfen",
+    "南阳·淅川": "Xichuan, Nanyang",
+    "镇江·丹徒": "Dantu, Zhenjiang",
+    "临汾·曲沃": "Quwo, Linfen",
+    "临汾·侯马": "Houma, Linfen",
+    "郑州·新郑": "Xinzheng, Zhengzhou",
+    "湖北·安陆": "Anlu, Hubei",
+    "日照·莒县": "Juxian, Rizhao",
+    "枣庄·滕州": "Tengzhou, Zaozhuang",
+    "无锡·梅村": "Meicun, Wuxi",
+    "斟鄩": "Zhenxun",
+    "阳城": "Yangcheng",
+    "原": "Yuan",
+    "老丘": "Laoqiu",
+    "西河": "Xihe",
+    "亳": "Bo",
+    "纶": "Lun",
+    "偃师": "Yanshi",
+    "隞": "Ao",
+    "相": "Xiang",
+    "邢": "Xing",
+    "殷": "Yin",
+    "周原": "Zhouyuan",
+    "丰": "Feng",
+    "羑里": "Youli",
+    "吴城": "Wucheng",
+    "大辛庄": "Daxinzhuang",
+    "三星堆": "Sanxingdui",
+    "镐京": "Haojing",
+    "犬丘": "Quanqiu",
+    "彘": "Zhi",
+    "鄂": "E",
+    "宜": "Yi",
+    "绛": "Jiang",
+    "新田": "Xintian",
+    "姑苏": "Gusu",
+    "奄": "Yan",
+    "郧": "Yun",
+    "莒": "Ju",
+    "薛": "Xue",
+    "夏": "Xia",
+    "商": "Shang",
+    "西周": "Western Zhou",
+    "春秋": "Spring and Autumn",
+    "东周": "Eastern Zhou",
+    "巴蜀诸部": "Ba-Shu peoples",
+    "荆蛮": "Jingman (Chu peoples)",
+    "扬越": "Yangyue",
+    "东夷": "Eastern Yi",
+    "莱夷": "Lai Yi",
+    "孤竹": "Guzhu",
+    "肃慎": "Sushen",
+    "古朝鲜": "Gojoseon",
+    "环渤海诸部": "Bohai Rim peoples",
+    "江淮诸部": "Jiang-Huai peoples",
+    "江汉诸部": "Jiang-Han peoples",
+    "湘赣诸部": "Xiang-Gan peoples",
+    "闽越诸部": "Minyue peoples",
+    "桂粤诸部": "Gui-Yue peoples",
+    "犬戎": "Quanrong",
+    "昆吾": "Kunwu",
+    "寒浞": "Han Zhuo",
     "安徽安庆潜山": "Qianshan, Anqing, Anhui",
     "安徽铜陵": "Tongling, Anhui",
     "铜官山": "Mount Tongguan",
@@ -7035,6 +7588,20 @@ window.EN_LOCALE = {
     "定陶": "Dingtao",
     "少梁": "Shaoliang",
     "郑": "Zheng",
+    "约前 2070 — 约前 1800 · 夏后氏都斟鄩：二里头文化的豫西晋南核心与淮颍上游据点": "c. 2070 – 1800 BCE · Xia Capital at Zhenxun: Erlitou Core in Western Henan & Southern Shanxi, with Outposts on the Upper Huai",
+    "夏代的疆域没有可信的边界记载，这里只按二里头文化的聚落分布画出豫西、晋南的直辖区与淮颍上游的据点，其余地区皆属无考的诸部。传世文献把夏都系于斟鄩（今河南偃师二里头）、阳城一带；二里头遗址的宫城、青铜器作坊与绿松石龙形器，是这一时期最集中的物证。": "No trustworthy record fixes the Xia frontier, so the direct domain in western Henan and southern Shanxi, plus the outposts on the upper Huai and Ying, simply follow Erlitou-culture settlement density; all other lands belong to unrecorded chiefdoms. Transmitted texts place the Xia capital at Zhenxun (Erlitou, Yanshi, Henan) and the Yangcheng area. The palace enclosure, bronze workshops, and turquoise-inlaid dragon from Erlitou are the densest material evidence for the period.",
+    "约前 1600 — 约前 1300 · 商汤代夏与亳都早商：二里岗文化的北中国大扩张": "c. 1600 – 1300 BCE · Tang Overthrows Xia & the Bo Capital: Erligang Culture Expands Across North China",
+    "二里岗期的商文化以郑州商城、偃师商城为中心，向北伸入河北平原，向东抵达泰沂山麓，向南越过淮河进入江汉；这一层「商文化圈」多为殖民据点与盟国，并非编户齐民的郡县。传世文献以「汤始居亳，从先王居」记商汤灭夏，郑州商城与偃师商城的年代恰与之相合。": "Erligang-phase Shang culture radiated from the walled cities at Zhengzhou and Yanshi: north into the Hebei plain, east to the Taiyi foothills, and south across the Huai into the Han River basin. This \"Shang cultural sphere\" consisted mostly of colonial outposts and allied polities, not registered counties. Transmitted texts record Tang's conquest of Xia with \"Tang first dwelt at Bo, following the former kings,\" and the Zhengzhou and Yanshi cities date to exactly that horizon.",
+    "约前 1300 — 约前 1046 · 殷墟晚商：武丁中兴至帝辛，王畿西及关中而南结吴城": "c. 1300 – 1046 BCE · Late Shang at Yinxu: From Wu Ding's Revival to Di Xin, with the Royal Domain Reaching Guanzhong and Wucheng in the South",
+    "盘庚迁殷后商都以安阳殷墟为二百七十余年之王畿，甲骨卜辞所见的「四土」与多方，是研究商代政治地理最直接的材料。武丁伐鬼方、妇好征羌方，势力西抵关中、北入河北、南结江西吴城—新干青铜文明；末帝帝辛（纣）在牧野一战中为周所败。": "After Pan Geng moved the capital to Yin, Anyang served as the royal domain for more than 270 years; the \"four lands\" and the many polities named in oracle-bone inscriptions are the most direct evidence for Shang political geography. Wu Ding campaigned against the Guifang and Fu Hao against the Qiangfang, pushing Shang influence west to Guanzhong, north into Hebei, and south into alliance with the Wucheng–Xingan bronze civilization of Jiangxi. The last king, Di Xin (Zhou), was defeated by Zhou at Muye.",
+    "约前 1046 — 约前 771 · 宗周与成周：封建诸侯、礼乐征伐自天子出": "c. 1046 – 771 BCE · Zongzhou and Chengzhou: Enfeoffed Lords, with Ritual and Campaigning Issued by the Son of Heaven",
+    "武王克商后营镐京（宗周），成王时周公营洛邑（成周），并以「授民授疆土」的方式分封同姓与异姓诸侯——晋、卫、齐、鲁、燕即此期所立。青铜器铭文（大盂鼎、宜侯夨簋、何尊）比传世文献更直接地记录了分封与征伐；图为周室声威最盛时的示意范围，犬戎入镐、平王东迁后即收缩为春秋局面。": "After defeating Shang, King Wu built Haojing (Zongzhou); under King Cheng, the Duke of Zhou built Luoyi (Chengzhou). Together they enfeoffed kinsmen and non-kinsmen alike by \"granting people and granting land\" — Jin, Wei, Qi, Lu, and Yan all date to this period. Bronze inscriptions (the Da Yu Ding, Yi Hou Ze Gui, and He Zun) record enfeoffment and campaigns more directly than transmitted texts. The map shows an approximate extent at the height of Zhou prestige; after the Quanrong sacked Haojing and King Ping moved east, it contracted into the Spring and Autumn configuration.",
+    "前 722 — 前 643 · 王室东迁与齐桓公首霸：周郑交质、尊王攘夷": "722 – 643 BCE · The Court Moves East & Duke Huan of Qi Takes the First Hegemony: Zhou–Zheng Hostage Exchange and \"Honor the King, Expel the Barbarians\"",
+    "平王东迁洛邑后，王畿仅余伊洛一隅，《春秋》记事自鲁隐公元年始，是东亚最早的系统年代记录。齐桓公任管仲，尊王攘夷、九合诸侯，救燕、存邢卫、伐楚至召陵；葵丘之会（前651）成为霸主秩序的原型。晋、楚、秦、齐四强与宋、鲁、郑、卫等中原诸侯并立，周王仅为名义共主。": "After King Ping moved the court to Luoyi, the royal domain shrank to the Yi and Luo valleys. The Chunqiu annals begin in the first year of Duke Yin of Lu and form East Asia's earliest systematic chronological record. Duke Huan of Qi, advised by Guan Zhong, \"honored the king and expelled the barbarians\", convened the lords nine times, rescued Yan, preserved Xing and Wei, and campaigned against Chu as far as Zhaoling; the meeting at Kuiqiu (651 BCE) became the model of hegemonic order. Jin, Chu, Qin, and Qi stood alongside central states such as Song, Lu, Zheng, and Wei, while the Zhou king reigned in name only.",
+    "前 642 — 前 546 · 晋楚争霸与弭兵之会：城濮、邲、鄢陵三战，诸侯介于两强": "642 – 546 BCE · Jin–Chu Rivalry and the Peace Conference: Chengyu, Bi, and Yanling Leave the Lords between Two Powers",
+    "晋文公城濮之战（前632）胜楚而称霸，楚庄王邲之战（前597）复振而「问鼎中原」，晋厉公鄢陵之战（前575）再胜；宋国向戌（前546）合晋楚及十余国于宋，约定「晋楚之从交相见」，弭兵之会标志着两强并霸的均势。中原小国由此负担双份朝贡，弭兵之约维持了约四十年。": "Duke Wen of Jin defeated Chu at Chengyu (632 BCE) and took the hegemony; King Zhuang of Chu revived his power at Bi (597 BCE) and \"asked the weight of the cauldrons\"; Duke Li of Jin won again at Yanling (575 BCE). In 546 BCE Xiang Xu of Song gathered Jin, Chu, and more than ten other states, agreeing that \"the followers of Jin and Chu shall exchange visits\" — the peace conference marked a balance of two co-hegemons. The small central states now paid tribute twice over, and the agreement held for roughly forty years.",
+    "前 545 — 前 473 · 吴越争衡与越灭吴：阖闾、夫差北进，勾践卧薪而至琅琊称霸": "545 – 473 BCE · Wu and Yue Contend and Yue Destroys Wu: Helü and Fuchai Push North, Goujian Endures and Takes the Hegemony at Langya",
+    "吴王阖闾用伍子胥、孙武，五战入郢（前506）；其子夫差败越于夫椒（前494）、开邗沟北会诸侯于黄池（前482），一时争为霸主。越王勾践屈辱求和、十年生聚，前473年灭吴，并吴地而北渡淮，与齐、晋会于徐州，周元王命为伯。春秋至此转入战国，晋国六卿亦已坐大。": "King Helü of Wu, with Wu Zixu and Sun Wu, entered Ying after five battles (506 BCE). His son Fuchai defeated Yue at Fujiao (494 BCE), dug the Hangou canal, and met the lords at Huangchi (482 BCE), briefly contending for the hegemony. King Goujian of Yue sued for peace in humiliation, spent ten years rebuilding, destroyed Wu in 473 BCE, annexed its lands, crossed the Huai north, met Qi and Jin at Xuzhou, and was confirmed as hegemon by King Yuan of Zhou. The Spring and Autumn period ends here as the Warring States begin, and the six ministers of Jin had already grown dominant.",
     "战国初期前叶（前403—前376年 · 三家分晋、田氏代齐与郑国尚存）": "Early Warring States I (403–376 BCE: Partition of Jin, Tian Qi & State of Zheng)",
     "前403年周威烈王册命韩、赵、魏为诸侯（《资治通鉴》开篇），前386年田氏代齐，七雄格局确立；此时郑国（都新郑）尚未为韩所灭，宋、巴、蜀、越、中山、义渠与东周王畿并存。": "In 403 BCE King Weilie of Zhou recognized Han, Zhao, and Wei as marquises (opening Zizhi Tongjian), and in 386 BCE the Tian clan took Qi. The State of Zheng (capital Xinzheng) still stood before Han's 375 BCE conquest, alongside Song, Ba, Shu, Yue, Zhongshan, Yiqu, and Eastern Zhou.",
     "战国初期后叶（前375—前331年 · 韩灭郑迁新郑与商鞅变法）": "Early Warring States II (375–331 BCE: Han Conquers Zheng & Shang Yang's Reforms)",

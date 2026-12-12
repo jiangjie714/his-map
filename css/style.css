@@ -1,17 +1,25 @@
 /* =========================================================================
-   山河志 · 宣纸水墨 —— 设计令牌
+   山河志 · 水墨写意 —— 设计令牌（v2）
    判分规则见 docs/design/xuan-paper-direction.md：
    · 圆角只有 0 / 2 / 3 / 4 四档（--r-*）
    · 投影只有两类（--press 阴刻线内凹、--wash 淡墨围），无体积投影
    · 强调色只有朱（--cinnabar），金降级为地图图层色，不进壳层
+
+   v2 写意改造新增契约：
+   · 墨分五色（焦/浓/重/淡/清）—— 层级靠"墨的浓淡"表达，不靠投影
+   · 边缘一律"飞白"—— 所有容器边缘用不规则墨迹渐变收口，不用完整描边
+   · 远山渐隐 —— 视口四周叠墨色晕散，让纸与图之间没有硬边界
+   · 界栏 —— 双线界框（外粗内细）用于册页天头地脚，朱丝栏用于分栏
+   · 广告位 = "刊记"—— 仿古籍牌记/书耳形制，与正文同纸同墨，不破风格
    ========================================================================= */
 :root {
-  /* 纸 —— 三阶，全部偏黄褐，不用纯白做底 */
-  --bg-parchment: #f5f1e8;
-  --paper: #f5f1e8;
-  --paper-raise: #f9f6ee;
-  --paper-deep: #eae4d6;
-  --paper-edge: #dcd4c2;
+  /* 纸 —— 明亮宣纸：清爽版不再用深黄褐做旧，改近白的米白宣纸，
+     保留一丝暖调（不是纯白），让"中国风"仍在而整体亮起来 */
+  --bg-parchment: #faf7f0;
+  --paper: #f8f4ea;
+  --paper-raise: #fdfaf3;
+  --paper-deep: #ece4d4;
+  --paper-edge: #e2dbcb;
 
   /* 墨 —— 四阶 */
   --text-main: #241d17;
@@ -27,9 +35,9 @@
   /* 金保留为图层色，壳层禁用 */
   --amber-gold: #c6952b;
 
-  /* 线 */
-  --hairline: rgba(36, 29, 23, 0.13);
-  --hairline-strong: rgba(36, 29, 23, 0.26);
+  /* 线 —— 清爽版整体减淡一档：细线更轻，不压纸面 */
+  --hairline: rgba(36, 29, 23, 0.11);
+  --hairline-strong: rgba(36, 29, 23, 0.22);
 
   /* 唯一两类"高度" */
   --press: inset 0 1px 0 rgba(255, 253, 247, 0.75), inset 0 -1px 0 rgba(36, 29, 23, 0.11);
@@ -45,14 +53,90 @@
   --r-3: 4px;
   --corner-radius: 3px;
 
-  /* 地图底 */
-  --water-fill: #d5ded9;
-  --province-fill: #eae3d3;
+  /* 地图底 —— 提亮一档，配合明亮纸面 */
+  --water-fill: #dde3dc;
+  --province-fill: #f0e9da;
 
   --serif-stack: 'Noto Serif SC', 'Songti SC', 'SimSun', serif;
   --sans-stack: 'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif;
   --calligraphy-stack: 'Ma Shan Zheng', 'STKaiti', 'KaiTi', var(--serif-stack);
   --dynasty-accent: #2f2822;
+
+  /* ---------- v2 水墨写意 · 墨分五色 ----------
+   * 唐张彦远「运墨而五色具」：焦、浓、重、淡、清。
+   * 层级 = 墨的浓淡，而非投影的远近。任何"浮起来"的需求都用降一级墨色解决。
+   */
+  --ink-1-jiao: #14100d; /* 焦墨：题签、印章压边 */
+  --ink-2-nong: #241d17; /* 浓墨：正文、标题 */
+  --ink-3-zhong: #4a4036; /* 重墨：次级正文 */
+  --ink-4-dan: #7a6d5c; /* 淡墨：注释、元信息 */
+  --ink-5-qing: #a89a86; /* 清墨：界栏、分隔、禁用 */
+
+  /* 墨晕：写意的"洇"。用极低透明度的径向渐变模拟墨在生宣上的扩散。 */
+  --ink-bloom-strong: rgba(36, 29, 23, 0.15);
+  --ink-bloom: rgba(36, 29, 23, 0.085);
+  --ink-bloom-soft: rgba(36, 29, 23, 0.042);
+
+  /* ---------- 飞白 ----------
+   * 枯笔擦过纸面时笔毫分叉留下的丝缕。用于容器"收口"：边缘不是一条完整的线，
+   * 而是断续的墨迹 —— 这是写意与工笔的分水岭。
+   * 透明度给到 0.5 以上，因为 1.5px 高的细小条纹在 1x 屏上会被浏览器平滑掉，
+   * 太低就等于没画。
+   */
+  --feibai-h: repeating-linear-gradient(
+      90deg,
+      rgba(36, 29, 23, 0.66) 0 14px,
+      rgba(36, 29, 23, 0.2) 14px 19px,
+      rgba(36, 29, 23, 0.55) 19px 33px,
+      transparent 33px 41px,
+      rgba(36, 29, 23, 0.42) 41px 52px,
+      transparent 52px 63px,
+      rgba(36, 29, 23, 0.3) 63px 70px,
+      transparent 70px 88px
+    );
+  --feibai-v: repeating-linear-gradient(
+      180deg,
+      rgba(36, 29, 23, 0.66) 0 14px,
+      rgba(36, 29, 23, 0.2) 14px 19px,
+      rgba(36, 29, 23, 0.55) 19px 33px,
+      transparent 33px 41px,
+      rgba(36, 29, 23, 0.42) 41px 52px,
+      transparent 52px 63px,
+      rgba(36, 29, 23, 0.3) 63px 70px,
+      transparent 70px 88px
+    );
+
+  /* ---------- 远山渐隐 ----------
+   * 视口四周的墨色晕散。关键约束：只能"提醒边界存在"，不能盖住政区。
+   * 峰值透明度控制在 0.09 以下 —— 超过这个值，朱色政区和地名就开始发灰。
+   */
+  --distant-hills:
+    radial-gradient(54% 30% at 50% 100%, rgba(36, 29, 23, 0.04), transparent 74%),
+    radial-gradient(66% 24% at 50% 0%, rgba(36, 29, 23, 0.028), transparent 72%),
+    radial-gradient(16% 70% at 0% 50%, rgba(36, 29, 23, 0.022), transparent 78%),
+    radial-gradient(16% 70% at 100% 50%, rgba(36, 29, 23, 0.022), transparent 78%);
+
+  /* ---------- 界栏尺寸 ----------
+   * 古籍版式：外框粗、内框细，两线间距 = 版心留白 = 8px（宋版书常见比例）。
+   * 印章 26×40、书耳 22px 宽，都由这两个数推导，不允许出现第三个尺寸。
+   */
+  --frame-gap: 8px;
+  --frame-outer: 1.5px;
+  --frame-inner: 1px;
+  --ear-w: 22px; /* 书耳宽度 */
+  --tail-h: 5px; /* 鱼尾高度 */
+
+  /* ---------- 广告位（刊记）尺寸契约 ----------
+   * 所有刊记位显式声明高度，避免广告异步注入时把地图顶跳（CLS）。
+   * --ad-reserved 是"空态也要占住的高度"，由各插槽按自身刊位覆盖。
+   */
+  --ad-border: rgba(36, 29, 23, 0.18);
+  --ad-tone: rgba(36, 29, 23, 0.62);
+  --ad-surface: rgba(249, 246, 238, 0.55);
+  --ad-banner-h: 62px; /* 天内通栏：地图是本页主角，通栏只许占 62px */
+  --ad-rail-h: 236px; /* 侧栏方牌 */
+  --ad-ear-w: 76px; /* 地脚书耳 */
+  --ad-sheet-h: 104px; /* 浮层刊记 */
 }
 
 /* 纸纤维：两层极低频条纹 + 一层受光，无图片请求、无体积感 */
@@ -71,18 +155,35 @@
   --paper-grain:
     repeating-linear-gradient(
       0deg,
-      rgba(36, 29, 23, 0.016) 0 1px,
+      rgba(36, 29, 23, 0.026) 0 1px,
       transparent 1px 44px
     ),
     repeating-linear-gradient(
       96deg,
-      rgba(120, 96, 68, 0.014) 0 1px,
+      rgba(120, 96, 68, 0.02) 0 1px,
       transparent 1px 137px
     );
   --paper-light: radial-gradient(
     120% 90% at 18% -14%,
-    rgba(255, 253, 246, 0.72),
+    rgba(255, 253, 246, 0.8),
     rgba(255, 253, 246, 0) 62%
+  );
+
+  /* 写意第二层：墨晕。三处极淡的径向墨斑，模拟生宣吸墨后的不匀。
+     位置刻意不对称（偏左下、偏右上、居中偏下），避免看起来像规则的装饰。 */
+  --ink-wash-bloom:
+    radial-gradient(38% 26% at 12% 78%, rgba(36, 29, 23, 0.05), transparent 70%),
+    radial-gradient(30% 22% at 84% 14%, rgba(36, 29, 23, 0.04), transparent 72%),
+    radial-gradient(46% 18% at 52% 96%, rgba(36, 29, 23, 0.034), transparent 74%);
+
+  /* 写意第三层：飞白。整版极疏的斜向擦痕，只在纸质面（天头/地脚/侧栏）可见，
+     地图视口不叠，避免干扰政区辨识。角度取 102° 而非 90°，像手腕自然倾斜。 */
+  --feibai-wash: repeating-linear-gradient(
+    102deg,
+    rgba(36, 29, 23, 0.026) 0 1px,
+    transparent 1px 6px,
+    rgba(36, 29, 23, 0.016) 6px 7px,
+    transparent 7px 23px
   );
 }
 
@@ -101,7 +202,8 @@ body {
   font-family: var(--serif-stack);
   color: var(--text-main);
   background-color: var(--paper);
-  background-image: var(--paper-light), var(--paper-grain);
+  /* 写意四层叠印：受光 → 墨晕 → 纸纤维 → 飞白擦痕 */
+  background-image: var(--paper-light), var(--ink-wash-bloom), var(--paper-grain), var(--feibai-wash);
   background-attachment: fixed;
   overflow: hidden;
   -webkit-font-smoothing: antialiased;
@@ -131,11 +233,44 @@ h2 {
   height: 100dvh;
   display: grid;
   grid-template-columns: minmax(0, 1fr);
-  grid-template-rows: auto minmax(0, 1fr) auto;
+  /* 语义化行绑定：不靠 DOM 顺序数行数，而是把每个区域显式命名。
+     这样任何一个刊位被移除（关闭/关停/嵌入模式），其余区域都不会错位 ——
+     早先用 4 个 auto/1fr 的位置顺序写法，关掉通栏后地脚会被挤成 0 高。 */
+  grid-template-rows: auto auto minmax(0, 1fr) auto;
+  grid-template-areas:
+    'head'
+    'adhead'
+    'body'
+    'foot';
   overflow: hidden;
 }
 
-/* Navigation Header —— 书页天头：不透明纸、下缘一道阴刻线，无毛玻璃 */
+#nav-bar {
+  grid-area: head;
+}
+
+#atlas-shell > .ad-slot--banner {
+  grid-area: adhead;
+}
+
+#workspace-body {
+  grid-area: body;
+}
+
+#scrubber-dock {
+  grid-area: foot;
+}
+
+/* 刊记关闭后整个插槽 display:none：其所在行因 auto 自动收为 0，其余区域不受影响 */
+#atlas-shell > .ad-slot.is-dismissed {
+  display: none;
+}
+
+/* Navigation Header —— 册页天头
+ * 结构：外框一道粗线（--frame-outer）+ 内框一道细线（--frame-inner），两线之间是
+ * 8px 版心留白，底边用飞白收口 —— 像刻本的书口，不是网页的工具条。
+ * 上缘故意不做完整描边：写意的界面不让任何一条线"走满全场"。
+ */
 #nav-bar {
   position: relative;
   z-index: 30;
@@ -145,16 +280,85 @@ h2 {
   justify-content: space-between;
   gap: 10px;
   padding: 9px 16px 8px;
-  border-bottom: 1px solid var(--hairline-strong);
   background-color: var(--paper-raise);
-  background-image: var(--paper-grain);
-  box-shadow: var(--press);
+  /* 纸质三层：受光 → 纤维 → 飞白擦痕 */
+  background-image: var(--paper-light), var(--paper-grain), var(--feibai-wash);
+  /* 双线界框：外粗内细，用 box-shadow 叠出，不额外占位 */
+  box-shadow:
+    inset 0 calc(-1 * var(--frame-gap)) 0 calc(-1 * var(--frame-gap)) transparent,
+    var(--press);
+}
+
+/* 天头内框：一条距底 8px 的细线，与外框（底边飞白）构成界栏 */
+#nav-bar::after {
+  content: '';
+  position: absolute;
+  left: 12px;
+  right: 12px;
+  bottom: var(--frame-gap);
+  height: var(--frame-inner);
+  background: var(--hairline);
+  pointer-events: none;
+}
+
+/* 天头外框底边：飞白断线取代 1px 实线 */
+#nav-bar::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 1.5px;
+  background-image: var(--feibai-h);
+  opacity: 0.72;
+  pointer-events: none;
+}
+
+/* 书耳题签：贴在界框左上的竖排窄条。
+ * 古籍书耳在版心之外，所以这里让它"咬"住天头左缘、向下垂出一截，
+ * 而不是一个居中的装饰块 —— 位置正确才像书，位置错了就只是块色块。
+ * 宽度 28px：竖排 13px 字 + 左右各 7px 留白，小于这个值字会被压扁。 */
+.page-title-tab {
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 28px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--cinnabar);
+  /* 右缘压一道淡墨，模拟朱印拓在纸上的边缘沉积 */
+  box-shadow:
+    inset -1px 0 0 rgba(150, 46, 30, 0.55),
+    inset 0 0 6px rgba(150, 46, 30, 0.22);
+  pointer-events: none;
+}
+
+.page-title-tab .ptt-inner {
+  writing-mode: vertical-rl;
+  text-orientation: upright;
+  font-family: var(--calligraphy-stack);
+  font-size: 13px;
+  font-weight: 400;
+  line-height: 1;
+  letter-spacing: 0.3em;
+  /* 竖排的 letter-spacing 加在字与字之间，末字后会多出一段，用 margin 抵消居中偏移 */
+  margin-bottom: 0.3em;
+  color: #fbf6ec;
+  /* 留白字要有细微的"没印实"的不匀 */
+  text-shadow: 0 0 1px rgba(150, 46, 30, 0.5);
+}
+
+/* 天头内容不需要给任何装饰让位：卷首印本身就在 .brand-group 里 */
+#nav-bar > .brand-group {
+  margin-left: 0;
 }
 
 .brand-group h1 {
   display: flex;
   align-items: center;
-  gap: 9px;
+  gap: 10px;
   font-size: 1rem;
   line-height: 1;
   letter-spacing: 0.04em;
@@ -175,30 +379,32 @@ h2 {
   border-radius: var(--r-0);
 }
 
-/* 朱文方印：朱底挖出留白字（而不是朱色字漂在纸上）。
-   三字竖排成"印面"比例 —— 每个字一行，行距压紧，读起来才像一方印。 */
+/* 卷首朱印：天头左端这一方印就是"册页"的全部证据。
+ * 不用额外加装饰条 —— 一方放大的印本身就有足够的体量去做视觉锚点，
+ * 两块朱色并排反而会互相削弱（第一次改造就是这么失败的）。
+ * 尺寸 30×46，印章比例沿用篆刻的「竖长方印」而非正方形。 */
 .brand-group .seal-mark {
   display: inline-flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
   flex-shrink: 0;
-  width: 26px;
-  height: 40px;
-  padding: 2px 0;
-  border-radius: var(--r-1);
+  padding: 3px 3px;
+  border-radius: 1px;
   background: var(--cinnabar);
   color: #fbf6ec;
   font-family: var(--calligraphy-stack);
-  font-size: 11.5px;
+  font-size: 13px;
   font-weight: 400;
-  line-height: 1.16;
+  line-height: 1.1;
   letter-spacing: 0;
   text-align: center;
-  /* 印泥不是纯色：边缘略深，模拟蘸朱后拓印 */
+  /* 印泥不是纯色：边缘略深，模拟蘸朱后拓印；再加一道极细的外描边，
+     让朱块与纸之间有"压下去"的实感，而不是浮着的色块。 */
   box-shadow:
-    inset 0 0 0 1px rgba(150, 46, 30, 0.5),
-    inset 0 0 5px rgba(150, 46, 30, 0.3);
+    inset 0 0 0 1px rgba(150, 46, 30, 0.55),
+    inset 0 0 8px rgba(150, 46, 30, 0.32),
+    0 0 0 1px rgba(184, 67, 44, 0.18);
 }
 
 /* 竖排后每个字是一行 —— 让书法字体里本没有换行的三字各自成行 */
@@ -206,18 +412,19 @@ h2 {
 html[lang="en"] .brand-group .seal-mark {
   writing-mode: vertical-rl;
   text-orientation: upright;
-  width: 26px;
+  width: 30px;
   height: auto;
-  min-height: 38px;
-  max-height: 44px;
-  padding: 3px 2px;
+  min-height: 44px;
+  max-height: 50px;
+  margin-top: -2px;
+  letter-spacing: 0.06em;
 }
 
 /* 英文站点仍用"山河志"三字印，尺寸与中文一致（不缩印避免三字挤迫） */
 html[lang="en"] .brand-group .seal-mark {
-  min-height: 38px;
-  max-height: 44px;
-  font-size: 11.5px;
+  min-height: 44px;
+  max-height: 50px;
+  font-size: 13px;
 }
 
 .brand-group .subtitle-mark {
@@ -400,9 +607,16 @@ html[lang="en"] .brand-group .seal-mark {
   border-color: var(--hairline);
 }
 
-/* hover：极淡墨渍 + 左侧起一道朱栏线（栏线是签名动作，不用投影） */
+/* hover：墨晕从左边洇开 —— 写意的"洇"不是描边，是墨在纸里扩散。
+   用 radial-gradient 从左缘向外淡出，配合一道极淡的朱丝栏落在左沿，
+   既有写意的软，又保留了"这里是可点的"的方向性。 */
 .action-btn.subtle:hover {
-  background: var(--ink-ghost);
+  background-color: var(--ink-ghost);
+  background-image: radial-gradient(
+    120% 140% at 0% 50%,
+    rgba(36, 29, 23, 0.075),
+    transparent 68%
+  );
   border-color: var(--hairline-strong);
   box-shadow: inset 2px 0 0 var(--cinnabar);
 }
@@ -698,6 +912,34 @@ html.is-embed .share-view-btn {
   border-right: 1px solid var(--hairline);
 }
 
+/* 远山渐隐：视口四周叠一层墨晕，让地图边缘"化"进纸里。
+ * 这一层必须 pointer-events:none，且不参与命中测试 —— 它只是氛围。
+ * 用 ::after 而非 ::before，因为 #viewport-frame 内部已有大量绝对定位浮层。 */
+#viewport-frame::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 4;
+  pointer-events: none;
+  background-image: var(--distant-hills);
+  opacity: 1;
+  mix-blend-mode: multiply;
+}
+
+/* 视口右缘：竖向飞白，替代原来的 1px 实线分栏 */
+#viewport-frame::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  right: 0;
+  width: 1.5px;
+  z-index: 5;
+  pointer-events: none;
+  background-image: var(--feibai-v);
+  opacity: 0.6;
+}
+
 #svg-stage-wrap {
   position: absolute;
   inset: 0;
@@ -819,6 +1061,9 @@ html.deeplink-boot #inp-year {
   filter: saturate(0.55) contrast(0.92) sepia(0.18);
   pointer-events: none;
 }
+
+/* 水墨写意 · 地图着色统一处理见文件末尾「水墨写意 · 地图着色统一（v2 增补）」
+   —— 必须置于 .polity-shape 基础规则之后才能覆盖其 fill-opacity（同优先级后写者胜）。 */
 
 #terrain-relief-img {
   pointer-events: none;
@@ -2984,13 +3229,48 @@ html[lang="en"] #gesture-guide {
   padding: 18px 20px 20px 23px;
   overflow-y: auto;
   background-color: var(--paper-raise);
-  background-image: var(--paper-grain);
+  background-image: var(--paper-light), var(--paper-grain), var(--feibai-wash);
   display: flex;
   flex-direction: column;
   gap: 14px;
   /* 左侧朱丝栏：2px 朱线 + 一条 1px 墨线，像书页的界行 */
   border-left: 1px solid var(--hairline-strong);
   box-shadow: inset 3px 0 0 -1px var(--cinnabar);
+  /* 侧栏是"书页"，左右内缘各留出一道版心留白 */
+  scrollbar-width: thin;
+  scrollbar-color: var(--ink-5-qing) transparent;
+}
+
+/* 侧栏右侧内框：距边 8px 的一条淡墨细线，与天头内框同高对齐，
+ * 让天头/侧栏/地脚三块共用同一套界栏尺度。 */
+#chronicle-pane::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  right: var(--frame-gap);
+  width: var(--frame-inner);
+  background: var(--hairline);
+  pointer-events: none;
+  opacity: 0.6;
+}
+
+/* 侧栏滚动条：写成一道细朱栏，而不是系统滑块 */
+#chronicle-pane::-webkit-scrollbar {
+  width: 6px;
+}
+
+#chronicle-pane::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+#chronicle-pane::-webkit-scrollbar-thumb {
+  background: rgba(36, 29, 23, 0.16);
+  border-radius: 0;
+}
+
+#chronicle-pane::-webkit-scrollbar-thumb:hover {
+  background: rgba(184, 67, 44, 0.42);
 }
 
 /* 栏线在滚动内容之下常驻，因此给 #chronicle-pane 的伪元素设定 */
@@ -3371,23 +3651,64 @@ html[lang="en"] .topic-inline-link {
 }
 
 /* Bottom Scrubber Timeline */
-/* 时间轴 = 书页"地脚"。不透明纸 + 上缘阴刻线，代替毛玻璃底栏。 */
+/* 时间轴 = 书页"地脚"。不透明纸 + 双线界框 + 鱼尾。
+ * 鱼尾是古籍版心的记号：居于书口正中，上下相向的两枚尖角。
+ * 这里用它标记时间轴的"阅读位置"—— 用户看它就知道自己在整本书的哪一折。 */
 #scrubber-dock {
   --scrubber-surface: var(--paper-raise);
   position: relative;
   display: grid;
-  grid-template-columns: auto minmax(0, 1fr) auto;
+  /* 四列：播放控制 / 时间轴 / 年份步进 / 书耳刊位 */
+  grid-template-columns: auto minmax(0, 1fr) auto auto;
   align-items: center;
   gap: 16px;
   padding: 11px 20px 15px;
-  border-top: 1px solid var(--hairline-strong);
   background-color: var(--scrubber-surface);
-  background-image: var(--paper-grain);
+  background-image: var(--paper-light), var(--paper-grain), var(--feibai-wash);
   box-shadow: inset 0 1px 0 rgba(255, 253, 247, 0.7);
   transition: opacity 0.2s ease;
 }
 
-/* Keep the frosted surface separate from the changing timeline content. */
+/* 地脚上缘：外框飞白 + 内框细线（与天头下缘镜像对称） */
+#scrubber-dock::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  height: 1.5px;
+  background-image: var(--feibai-h);
+  opacity: 0.72;
+  pointer-events: none;
+}
+
+#scrubber-dock::after {
+  content: '';
+  position: absolute;
+  left: 12px;
+  right: 12px;
+  top: var(--frame-gap);
+  height: var(--frame-inner);
+  background: var(--hairline);
+  pointer-events: none;
+}
+
+/* 上缘飞白在自动播放态下同色叠印，视口右缘用 --feibai-v（见 #viewport-frame::before） */
+#scrubber-dock.is-autoplaying::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  height: 1.5px;
+  z-index: 2;
+  pointer-events: none;
+  background-image: var(--feibai-h);
+  opacity: 0.72;
+}
+
+/* 自动播放的背景面单独用一层，避免与上面的飞白伪元素抢 ::before。
+ * 用 isolation + 内层描边，让时间轴自身保持不透明的纸。 */
 #scrubber-dock.is-autoplaying {
   position: relative;
   isolation: isolate;
@@ -3395,14 +3716,9 @@ html[lang="en"] .topic-inline-link {
   backdrop-filter: none;
 }
 
-#scrubber-dock.is-autoplaying::before {
-  content: '';
-  position: absolute;
-  inset: 0;
-  z-index: -1;
-  pointer-events: none;
-  background-color: var(--scrubber-surface);
-  background-image: var(--paper-grain);
+#scrubber-dock.is-autoplaying > * {
+  position: relative;
+  z-index: 3;
 }
 
 #scrubber-dock.is-challenge-locked {
@@ -8363,3 +8679,892 @@ html.has-mirror-banner #atlas-shell {
   pointer-events: none;
 }
 
+
+/* =========================================================================
+   刊记 · 广告位系统（Ad Slots as Publisher's Colophons）
+   -------------------------------------------------------------------------
+   设计前提：广告是"委托人刊刻的牌记"，不是浮在书页上的横幅。
+   · 形制取自古籍牌记：双线细框 + 竖排标签 + 底注一行小字
+   · 与正文同纸同墨，只有"朱"一处标记出处
+   · 所有尺寸显式预留，广告未加载 / 被关闭时不发生布局跳动（CLS = 0）
+   · 提供真实关闭能力：关闭后写入 localStorage，同一 slot 不再渲染
+
+   插槽契约（HTML 侧）：
+     <aside class="ad-slot" data-ad-slot="headline" data-ad-format="banner">
+   运行时由 js/ad_slot.js 负责：接管填充、记录关闭、上报曝光。
+   未接入广告脚本时自动显示"待刊"空态，不报错、不塌陷。
+   ========================================================================= */
+
+.ad-slot {
+  /* 每个插槽必须声明自己的预留高度，避免异步内容挤压正文 */
+  --ad-h: var(--ad-banner-h);
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  min-height: var(--ad-h);
+  background-color: var(--ad-surface);
+  /* 纸面质感延续：与所在容器同一套纤维纹理 */
+  background-image: var(--paper-grain);
+  color: var(--ad-tone);
+  font-family: var(--serif-stack);
+  /* 双线界框：外粗内细，与天头/地脚同一套界栏尺度 */
+  border: 1px solid var(--ad-border);
+  border-radius: 0;
+  overflow: hidden;
+  /* 写意收口：四角不做圆角，改用极淡的墨晕让边缘"化"进纸里 */
+  box-shadow: inset 0 0 24px rgba(36, 29, 23, 0.022);
+}
+
+/* 刊记的内框线：距边 3px 的一条淡线，与外框构成双线 */
+.ad-slot::before {
+  content: '';
+  position: absolute;
+  inset: 3px;
+  border: 1px solid rgba(36, 29, 23, 0.07);
+  pointer-events: none;
+}
+
+/* 刊记标签：竖排小字，贴在左上角，像牌记的"某某堂刊" */
+.ad-slot-label {
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 2;
+  padding: 3px 6px;
+  font-size: 9.5px;
+  line-height: 1;
+  letter-spacing: 0.16em;
+  color: var(--ad-tone);
+  background: rgba(245, 241, 232, 0.92);
+  border-right: 1px solid var(--ad-border);
+  border-bottom: 1px solid var(--ad-border);
+  /* 标签文字用朱色，是全站唯一允许在广告位出现的强调色 */
+  opacity: 0.78;
+}
+
+.ad-slot-label .ad-slot-mark {
+  color: var(--cinnabar);
+  letter-spacing: 0.06em;
+}
+
+/* 关闭按钮：真人可用的 24×24 触控目标。
+ * 必须常显，不能 hover 才出现 —— 广告合规要求"可随时关闭"，
+ * 藏起来的关闭按钮等于没有。用低对比度让它安静，但不隐藏。 */
+.ad-slot-close {
+  position: absolute;
+  top: 0;
+  right: 0;
+  z-index: 3;
+  width: 24px;
+  height: 24px;
+  padding: 0;
+  display: grid;
+  place-items: center;
+  appearance: none;
+  border: none;
+  border-left: 1px solid var(--ad-border);
+  border-bottom: 1px solid var(--ad-border);
+  background: rgba(245, 241, 232, 0.92);
+  color: var(--ink-5-qing);
+  font-size: 13px;
+  line-height: 1;
+  cursor: pointer;
+  opacity: 0.72;
+  transition: opacity 0.15s, color 0.15s, background 0.15s;
+}
+
+.ad-slot:hover .ad-slot-close,
+.ad-slot-close:focus-visible {
+  opacity: 1;
+}
+
+.ad-slot-close:hover {
+  background: var(--cinnabar-wash);
+  color: var(--cinnabar);
+}
+
+.ad-slot-close:focus-visible {
+  outline: 2px solid var(--cinnabar);
+  outline-offset: -2px;
+}
+
+/* 触控目标扩展：视觉上仍是 24×24，但热区通过伪元素扩到 44×44。
+ * WCAG 2.5.5 建议交互目标不小于 44×44；广告关闭按钮尤其不能"点不准"。 */
+.ad-slot-close::before {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 44px;
+  height: 44px;
+  transform: translate(-50%, -50%);
+}
+
+/* 刊记内容区：填满预留高度，内容居中 */
+.ad-slot-body {
+  position: relative;
+  z-index: 1;
+  flex: 1 1 auto;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 0;
+  padding: 6px;
+}
+
+.ad-slot-body > * {
+  max-width: 100%;
+}
+
+/* ---------- 空态：未接入广告时显示"待刊" ----------
+ * 空态必须"看起来是刻意的"，否则会被当成加载失败。
+ * 用一道极淡的斜纹 + 一行小字，像书里预留的空白版心。
+ * 通栏额外加一层"牌记"装饰：左右各一道竖向界格 + 中间的双字款，
+ * 让 62px 的横条读作"书页上预留的一行批注"，而不是一条空色带。
+ */
+.ad-slot--empty .ad-slot-body {
+  flex-direction: column;
+  gap: 3px;
+  background-image: repeating-linear-gradient(
+    135deg,
+    rgba(36, 29, 23, 0.014) 0 1px,
+    transparent 1px 7px
+  );
+}
+
+/* 通栏空态的牌记装饰：两道竖界格把横条切成"三栏"，中间放款识 */
+.ad-slot--banner.ad-slot--empty .ad-slot-hint {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.ad-slot--banner.ad-slot--empty .ad-slot-hint::before,
+.ad-slot--banner.ad-slot--empty .ad-slot-hint::after {
+  content: '';
+  display: block;
+  width: 1px;
+  height: 22px;
+  background: linear-gradient(
+    to bottom,
+    transparent,
+    var(--hairline) 22%,
+    var(--hairline) 78%,
+    transparent
+  );
+}
+
+.ad-slot-hint {
+  font-size: 10.5px;
+  letter-spacing: 0.2em;
+  color: var(--ink-5-qing);
+  text-align: center;
+  line-height: 1.4;
+}
+
+.ad-slot-hint strong {
+  display: block;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.24em;
+  color: var(--ink-4-dan);
+}
+
+/* 通栏里 strong 与说明并排，不换行 */
+.ad-slot--banner .ad-slot-hint strong {
+  display: inline;
+  font-size: 12px;
+}
+
+/* ---------- 形制 × 天内通栏 ----------
+ * 横跨整个天头，压在界框之下。高度 78px 是"不抢地图又能放下一行文案"的折中。
+ */
+.ad-slot--banner {
+  --ad-h: var(--ad-banner-h);
+  margin: 0;
+  border-left: none;
+  border-right: none;
+  border-top: none;
+  border-bottom: 1px solid var(--ad-border);
+  box-shadow: none;
+}
+
+.ad-slot--banner::before {
+  inset: 3px 3px 3px 3px;
+}
+
+/* ---------- 形制 × 侧栏方牌 ----------
+ * 插在编年栏的条目之间，宽度跟随侧栏，高度 236px ≈ 16:9 视频位。
+ */
+.ad-slot--rail {
+  --ad-h: var(--ad-rail-h);
+  margin: 2px 0;
+  flex-shrink: 0;
+}
+
+/* ---------- 形制 × 地脚书耳 ----------
+ * 贴在时间轴右端的窄竖条，书上"书耳"的位置。
+ * 76px 宽刚好够 300×250 的一半宽度的品牌卡，不好卖，所以定位为"站内推广位"。
+ */
+.ad-slot--ear {
+  --ad-h: auto;
+  width: var(--ad-ear-w);
+  align-self: stretch;
+  flex-shrink: 0;
+  min-height: 64px;
+}
+
+.ad-slot--ear .ad-slot-body {
+  flex-direction: column;
+  gap: 2px;
+  padding: 16px 4px 4px;
+  writing-mode: vertical-rl;
+  text-orientation: upright;
+}
+
+/* 书耳里的标签：横排会撑破 76px，竖排两个字又会被压扁到不可读。
+ * 解决方案是让标签退回横排，只显示"刊"一个字 —— 牌记的落款本来就是单字款。 */
+.ad-slot--ear .ad-slot-label {
+  padding: 2px 5px;
+  font-size: 9px;
+  letter-spacing: 0;
+  writing-mode: horizontal-tb;
+  text-orientation: mixed;
+}
+
+.ad-slot--ear .ad-slot-label .ad-slot-mark {
+  font-size: 9px;
+  letter-spacing: 0;
+}
+
+.ad-slot--ear .ad-slot-hint {
+  font-size: 9.5px;
+  letter-spacing: 0.16em;
+}
+
+/* ---------- 形制 × 浮层刊记 ----------
+ * 出现在详情卡（沿革/人物/事件）的底部，随卡片一起浮动。
+ */
+.ad-slot--sheet {
+  --ad-h: var(--ad-sheet-h);
+  margin: 8px 0 0;
+}
+
+/* ---------- 形制 × 文内刊记 ----------
+ * 专题页正文段落之间，与正文同栏宽，高度 96px。
+ */
+.ad-slot--inline {
+  --ad-h: 96px;
+  margin: 1.6rem 0;
+}
+
+.ad-slot--inline .ad-slot-hint {
+  font-size: 11px;
+}
+
+/* ---------- 形制 × 文末刊记（牌记） ----------
+ * 古籍卷末的牌记位：一整块"某某堂藏板"的方框。
+ * 这里给广告留出最完整的舞台 —— 高度 240px，居中，双线框加重。
+ */
+.ad-slot--colophon {
+  --ad-h: 240px;
+  margin: 2rem 0 1.2rem;
+  border: 1px solid var(--hairline-strong);
+  box-shadow:
+    inset 0 0 0 3px var(--paper-raise),
+    inset 0 0 0 4px rgba(36, 29, 23, 0.12);
+}
+
+.ad-slot--colophon::before {
+  inset: 5px;
+  border-color: rgba(36, 29, 23, 0.1);
+}
+
+.ad-slot--colophon .ad-slot-hint strong {
+  font-size: 13px;
+  letter-spacing: 0.3em;
+}
+
+/* ---------- 已关闭态 ----------
+ * 关闭后整个插槽从布局中移除，不给残留的空框留空隙。
+ */
+.ad-slot.is-dismissed {
+  display: none !important;
+}
+
+/* ---------- 响应式 ----------
+ * 窄屏（≤900px）：手机屏幕上每一像素都珍贵，策略是"只保留最必要的一处刊位"。
+ *   · 天内通栏：压到 50px，够放一条文字链
+ *   · 侧栏方牌：手机上侧栏是可开合抽屉，塞 236px 方牌会把正文挤没 —— 直接移除
+ *   · 地脚书耳：76px 竖条在 390px 屏上抢走时间轴宽度 —— 移除
+ *   · 浮层刊记：详情卡已是全屏抽屉 —— 移除
+ * 结论：手机上只留一条通栏，其余全部让位给内容。
+ */
+@media (max-width: 900px) {
+  .ad-slot--banner {
+    --ad-h: 50px;
+  }
+
+  /* 侧栏方牌在窄屏不渲染：抽屉里的正文比广告重要得多 */
+  .ad-slot--rail {
+    display: none !important;
+  }
+
+  /* 地脚书耳在窄屏让位给时间轴 */
+  .ad-slot--ear {
+    display: none !important;
+  }
+
+  .ad-slot--colophon {
+    --ad-h: 200px;
+  }
+
+  .ad-slot--inline {
+    --ad-h: 88px;
+  }
+}
+
+/* 尊重用户的减少动效偏好 */
+@media (prefers-reduced-motion: reduce) {
+  .ad-slot-close {
+    transition: none;
+  }
+}
+
+/* =========================================================================
+   浮层刊记的定位
+   -------------------------------------------------------------------------
+   不改 #genealogy-card 的尺寸或 JS 行为，而是把详情卡的最高高度收紧，
+   在它下方留出一条固定的"页脚栏"，刊记就住在这条栏里。
+   · 卡片：top 14px，max-height 收到 calc(100% - 64px - 104px - 12px)
+   · 刊记：贴视口底 14px，高 104px，与卡片同宽同右距
+   这样无论卡片内容多长，刊记永远在它正下方，不会压在卡片上。
+   ========================================================================= */
+:root {
+  --ad-sheet-h: 104px;
+  --sheet-gutter: 14px;
+}
+
+.ad-sheet-slot {
+  position: absolute;
+  right: var(--sheet-gutter);
+  bottom: var(--sheet-gutter);
+  width: 360px;
+  z-index: 6;
+  display: none;
+}
+
+/* 沿革卡打开 → 刊记出现；卡片收起 → 刊记一起走 */
+#viewport-frame.has-active-genealogy .ad-sheet-slot:not(.is-dismissed) {
+  display: flex;
+}
+
+/* 详情卡让出底部刊记栏：只在刊记实际显示时才收紧高度 */
+#viewport-frame.has-active-genealogy #genealogy-card {
+  max-height: calc(100% - var(--sheet-gutter) - var(--ad-sheet-h) - 12px);
+}
+
+/* 比例尺与复位按钮同在右下角，刊记出现时把它们抬到刊记之上，
+   避免"广告压住地图比例尺"这种既难看又影响判读的问题。 */
+#viewport-frame.has-active-genealogy #canvas-br-dock {
+  bottom: calc(var(--ad-sheet-h) + var(--sheet-gutter) + 8px);
+}
+
+/* 窄屏：详情卡变成底部半屏抽屉，刊记随之让位（那里没有多余空间） */
+@media (max-width: 900px) {
+  .ad-sheet-slot {
+    display: none !important;
+  }
+
+  #viewport-frame.has-active-genealogy #genealogy-card {
+    max-height: calc(100% - 64px);
+  }
+}
+
+/* 嵌入模式兜底：iframe 视口通常只有 300-400px 高，任何刊位都会挤掉地图。
+ * 这里用 html.embed-mode 做 CSS 层保险 —— 即使 ad_slot.js 未加载或报错，
+ * 嵌在别人页面里的舆图也不会出现广告。
+ * （js/ad_slot.js 同时会在 ?embed=1 时跳过所有刊位。） */
+html.embed-mode .ad-slot,
+html.embed-mode .ad-sheet-slot {
+  display: none !important;
+}
+
+/* =========================================================================
+   水墨写意 · 地图着色统一（v2 增补）
+   -------------------------------------------------------------------------
+   政权/省域填色与时间轴分段原本沿用现代 GIS 鲜艳色板（亮绿/亮蓝/亮红），
+   这是「看着不像水墨」的最大来源。实测（像素采样）发现：填色 fill-opacity
+   仅 0.3，叠在已去饱和的晕渲上只贡献约 30% 像素色，再强的去饱和滤镜
+   感知差异也近零（像素差 ≈2/255）。故本块把填色**做实**（提高不透明度）
+   并统一压向「矿物颜料」：保留色相可辨性（楚偏绿、齐偏蓝、秦偏朱），
+   只大幅去饱和 + 暖墨/赭调，使整幅图像是矿物色在宣纸上晕开。
+   置于文件末尾以覆盖 .polity-shape 基础规则的 fill-opacity（同优先级后写者胜）。
+   ========================================================================= */
+:root {
+  /* 政权色饱和度 0.34→0.58：实测政权间色彩距离 78→87，区分更强，
+     仍保留 sepia 暖墨调（不回到鲜艳现代色） */
+  /* 政权色：清爽版提亮去褐 —— 降低 sepia 暖褐调、抬高 brightness，
+     政区从"做旧矿物色"转"明亮矿物色"，保留饱和以维持政权对比 */
+  --ink-map-color: saturate(0.6) contrast(0.9) sepia(0.15) brightness(1.08);
+  --ink-map-soft: saturate(0.6) contrast(0.9) sepia(0.15) brightness(1.07);
+  --ink-strip-color: saturate(0.46) contrast(0.86) sepia(0.2) brightness(1.1);
+}
+
+/* 政权填色：做实并去饱和，视觉主锚点 */
+#grp-polities .polity-shape:not(.neighbor) {
+  fill-opacity: 0.55;
+  filter: var(--ink-map-color);
+}
+/* 属国/附庸：略浅，保留层级差 */
+#grp-polities .polity-shape.rival:not(.neighbor) {
+  fill-opacity: 0.48;
+}
+#grp-polities .polity-shape.protectorate {
+  fill-opacity: 0.36;
+}
+/* 省域/县域填色：做实一档并同调 */
+#grp-prefectures .prefecture-shape {
+  fill-opacity: 0.52;
+  filter: var(--ink-map-soft);
+}
+/* 时间轴朝代分段：装饰性条带，再压一档 */
+#dynasty-bands .band-cell {
+  filter: var(--ink-strip-color);
+}
+/* 图例色块（HTML 面板，SVG 滤镜覆盖不到）：同步压暗 */
+.swatch {
+  filter: var(--ink-map-color);
+}
+/* 晕渲再让一层：纸面透上来，山像墨在纸里洇出来 */
+#terrain-relief-layer {
+  opacity: 0.34;
+  filter: saturate(0.5) contrast(0.9) sepia(0.2);
+}
+
+/* =========================================================================
+   水墨写意 · chrome 墨化 + 朱色提强（v2 终章）
+   -------------------------------------------------------------------------
+   地图/纸面/侧栏/广告位水墨化后，残余的"现代扁平感"集中在交互 chrome：
+   顶栏按钮、搜索框、播放控件、右下重置按钮 —— 它们底色透明、描边太淡，
+   浮在纸上像"幽灵按钮"。此块：
+   1) 朱色提强：把全站朱砂主色从闷砖红提到更明艳的印泥朱，让卷首印、
+      书耳题签、顶栏激活态、地图事件针/国都点、事件年份整体"亮"起来；
+   2) chrome 墨化：给交互控件一层极淡墨底 + 实墨描边，去掉玻璃拟态
+      （backdrop blur），使控件读作"纸上的墨痕/印钮"而非现代扁平按钮。
+   置于文件末尾，同优先级后写者胜。
+   ========================================================================= */
+:root {
+  /* 闷砖红 #b8432c → 印泥朱：更饱和、更明亮，红痕在全站更醒目 */
+  --cinnabar: #c33d1f;
+  --vermilion: #c33d1f;
+  /* 用于最强调的激活态描边/内线 */
+  --cinnabar-hot: #d03417;
+}
+
+/* --- 顶栏按钮：幽灵按钮 → 墨痕印钮 ---
+   极淡墨底 + 实墨描边，让它读作纸上一枚墨印，而非浮着的透明块。 */
+.action-btn.subtle {
+  background-color: rgba(36, 29, 23, 0.03);
+  border-color: var(--hairline-strong);
+  letter-spacing: 0.05em;
+}
+.action-btn.subtle:hover {
+  background-color: var(--ink-ghost);
+  border-color: rgba(195, 61, 31, 0.5);
+}
+/* 激活态：墨底朱字，左缘一道朱栏更醒 */
+.action-btn.subtle.is-active {
+  background: #1d1712;
+  color: #fbf3e6;
+  border-color: #1d1712;
+  box-shadow: inset 2px 0 0 var(--cinnabar-hot);
+}
+.action-btn.subtle.is-active:hover {
+  background: #1d1712;
+  box-shadow: inset 2px 0 0 var(--cinnabar-hot);
+}
+
+/* 分隔线：两端化开的朱丝线，替代灰线 */
+.toolbar-divider {
+  background: linear-gradient(
+    to bottom,
+    transparent,
+    rgba(195, 61, 31, 0.42) 28%,
+    rgba(195, 61, 31, 0.42) 72%,
+    transparent
+  );
+  height: 18px;
+}
+
+/* --- 搜索框：直角朱丝栏，默认即带左侧朱线（不只在聚焦时） --- */
+.search-input-wrap {
+  border-radius: 0;
+  box-shadow: 2px 2px 0 rgba(36, 29, 23, 0.06), inset 2px 0 0 var(--cinnabar);
+}
+#map-search-box:focus-within .search-input-wrap {
+  border-color: rgba(195, 61, 31, 0.55);
+  box-shadow: 2px 2px 0 rgba(36, 29, 23, 0.06), inset 2px 0 0 var(--cinnabar-hot);
+}
+
+/* --- 播放控件：墨痕印钮 --- */
+.play-speed-btn,
+.step-nav-btn {
+  background-color: rgba(36, 29, 23, 0.03);
+  border-color: var(--hairline-strong);
+}
+.play-speed-btn:hover:not(:disabled),
+.step-nav-btn:hover {
+  background-color: var(--cinnabar-wash);
+  border-color: rgba(195, 61, 31, 0.5);
+  color: var(--cinnabar);
+}
+.step-nav-btn:active {
+  background-color: rgba(36, 29, 23, 0.12);
+}
+
+/* 年份步进框：墨底纸面 */
+.year-stepper {
+  background-color: rgba(36, 29, 23, 0.04);
+  border-color: var(--hairline-strong);
+}
+
+/* --- 右下重置按钮：去玻璃拟态，改纸面墨框 --- */
+.canvas-reset-btn {
+  background-color: var(--paper-raise);
+  background-image: var(--paper-grain);
+  border: 1px solid var(--hairline-strong);
+  border-radius: 0;
+  box-shadow: 2px 2px 0 rgba(36, 29, 23, 0.07);
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+  font-family: var(--serif-stack);
+  letter-spacing: 0.05em;
+}
+.canvas-reset-btn:hover {
+  background-color: var(--ink-ghost);
+  border-color: rgba(195, 61, 31, 0.5);
+  color: var(--cinnabar);
+}
+
+/* =========================================================================
+   水墨写意 · 地图水系：现代 GIS 蓝 → 青绿花青（v3）
+   -------------------------------------------------------------------------
+   河流/湖泊用的是亮钢蓝（rgba(68,128,156,…) 等），是地图上最后一处
+   "现代地图蓝"。把它们压向传统山水设色的花青/石绿：色相保留为偏青，
+   但大幅去饱和、加深、加暖，使水系读作"青绿山水里的一道水痕"，
+   而不是电子地图的蓝色线条。同样置于文件末尾，后写者胜。
+   ========================================================================= */
+.hydro-river {
+  stroke: rgba(74, 118, 130, 0.6);
+}
+.hydro-river.rank-trunk {
+  stroke: rgba(48, 92, 108, 0.8);
+}
+.hydro-river.rank-major {
+  stroke: rgba(56, 104, 118, 0.74);
+}
+.hydro-lake {
+  fill: rgba(88, 126, 136, 0.48);
+  stroke: rgba(54, 92, 104, 0.66);
+}
+.hydro-lake.rank-major {
+  fill: rgba(78, 118, 128, 0.52);
+  stroke: rgba(46, 84, 96, 0.76);
+}
+/* 河槽衬线：从亮白纸色压成与水面同调的淡青，不再是一道白描边 */
+.hydro-river-casing {
+  stroke: rgba(240, 233, 219, 0.4);
+}
+
+/* =========================================================================
+   暗黑系 · 夜墨中国风（theme-dark · 预览可切换）
+   -------------------------------------------------------------------------
+   用户要"暗黑系色调看看"。设计：玄色夜墨底 + 米白留白字 + 更亮一档的
+   朱砂印 + 政区提亮发光（暗底上政区必须更亮才可辨，故 brightness 抬高）。
+   通过 <html class="theme-dark"> 一键切换；默认（无该类）仍为明亮宣纸版，
+   两者互不影响。若后续要上线，只需在 app 里按开关/URL 加类即可。
+   ========================================================================= */
+html.theme-dark {
+  /* 纸 → 夜墨（玄青，不用纯黑） */
+  --bg-parchment: #13100d;
+  --paper: #181410;
+  --paper-raise: #201b15;
+  --paper-deep: #2a231a;
+  --paper-edge: #33291e;
+  --paper-light: radial-gradient(120% 90% at 18% -14%, rgba(255, 240, 210, 0.05), transparent 62%);
+
+  /* 墨分五色 → 反转成"留白五阶"（暗底上文字用亮墨） */
+  --text-main: #ece2cd;
+  --text-secondary: #c7bba3;
+  --text-muted: #93876f;
+  --ink-ghost: rgba(236, 226, 205, 0.055);
+  --ink-1-jiao: #f2ead6;
+  --ink-2-nong: #ece2cd;
+  --ink-3-zhong: #c7bba3;
+  --ink-4-dan: #9a8d74;
+  --ink-5-qing: #6d6452;
+  --ink-bloom-strong: rgba(0, 0, 0, 0.45);
+  --ink-bloom: rgba(0, 0, 0, 0.28);
+  --ink-bloom-soft: rgba(0, 0, 0, 0.12);
+
+  /* 朱 → 暗底更亮一档的朱砂 */
+  --cinnabar: #d94b2b;
+  --vermilion: #d94b2b;
+  --cinnabar-wash: rgba(217, 75, 43, 0.16);
+  --cinnabar-hot: #e85a33;
+
+  /* 线 → 亮墨（反转） */
+  --hairline: rgba(236, 226, 205, 0.13);
+  --hairline-strong: rgba(236, 226, 205, 0.27);
+  --press: inset 0 1px 0 rgba(255, 240, 210, 0.06), inset 0 -1px 0 rgba(0, 0, 0, 0.5);
+  --wash: 0 0 0 1px rgba(236, 226, 205, 0.05);
+  --card-shadow: 0 0 0 1px rgba(236, 226, 205, 0.05);
+
+  /* 纹理 → 暗底版 */
+  --paper-grain:
+    repeating-linear-gradient(0deg, rgba(236, 226, 205, 0.022) 0 1px, transparent 1px 44px),
+    repeating-linear-gradient(96deg, rgba(236, 226, 205, 0.016) 0 1px, transparent 1px 137px);
+  --ink-wash-bloom:
+    radial-gradient(38% 26% at 12% 78%, rgba(0, 0, 0, 0.32), transparent 70%),
+    radial-gradient(30% 22% at 84% 14%, rgba(0, 0, 0, 0.26), transparent 72%),
+    radial-gradient(46% 18% at 52% 96%, rgba(0, 0, 0, 0.22), transparent 74%);
+  --feibai-wash: repeating-linear-gradient(
+    102deg,
+    rgba(236, 226, 205, 0.018) 0 1px,
+    transparent 1px 6px,
+    rgba(236, 226, 205, 0.01) 6px 7px,
+    transparent 7px 23px
+  );
+  --distant-hills:
+    radial-gradient(54% 30% at 50% 100%, rgba(0, 0, 0, 0.35), transparent 74%),
+    radial-gradient(66% 24% at 50% 0%, rgba(0, 0, 0, 0.28), transparent 72%),
+    radial-gradient(16% 70% at 0% 50%, rgba(0, 0, 0, 0.22), transparent 78%),
+    radial-gradient(16% 70% at 100% 50%, rgba(0, 0, 0, 0.22), transparent 78%);
+
+  /* 地图底 → 暗 */
+  --water-fill: #101618;
+  --province-fill: #221d15;
+
+  /* 地图政区 → 暗底提亮发光 */
+  --ink-map-color: saturate(0.78) contrast(1.0) sepia(0.04) brightness(1.2);
+  --ink-map-soft: saturate(0.78) contrast(1.0) sepia(0.04) brightness(1.18);
+  --ink-strip-color: saturate(0.55) contrast(0.94) sepia(0.06) brightness(1.24);
+
+  /* 刊记（广告位）→ 暗 */
+  --ad-border: rgba(236, 226, 205, 0.2);
+  --ad-tone: rgba(236, 226, 205, 0.66);
+  --ad-surface: rgba(32, 27, 21, 0.55);
+}
+
+/* 暗底：晕渲再让一层（更透，夜墨透上来） */
+html.theme-dark #terrain-relief-layer {
+  opacity: 0.2;
+}
+/* 暗底：正文色随 token 反转 */
+html.theme-dark body {
+  color: var(--text-main);
+}
+/* 暗底：chrome 按钮用亮墨痕（原硬编码深墨在暗底不可见） */
+html.theme-dark .action-btn.subtle,
+html.theme-dark .play-speed-btn,
+html.theme-dark .step-nav-btn {
+  background-color: rgba(236, 226, 205, 0.045);
+}
+html.theme-dark .action-btn.subtle.is-active {
+  background: #ece2cd;
+  color: #181410;
+  border-color: #ece2cd;
+}
+html.theme-dark .action-btn.subtle:hover {
+  background-color: rgba(236, 226, 205, 0.08);
+}
+html.theme-dark .canvas-reset-btn {
+  background-color: var(--paper-raise);
+  color: var(--text-main);
+}
+html.theme-dark .step-nav-btn:active {
+  background-color: rgba(236, 226, 205, 0.1);
+}
+html.theme-dark .toolbar-divider {
+  background: linear-gradient(
+    to bottom,
+    transparent,
+    rgba(217, 75, 43, 0.42) 28%,
+    rgba(217, 75, 43, 0.42) 72%,
+    transparent
+  );
+}
+/* 暗底：浮签/浮层文字亮色 */
+html.theme-dark #milestone-balloon,
+html.theme-dark #hover-tip,
+html.theme-dark #challenge-card {
+  color: var(--text-main);
+}
+html.theme-dark #milestone-balloon .ep-text {
+  color: var(--text-main);
+}
+
+/* =========================================================================
+   浅色系 · 竹影水墨中国风（theme-bamboo · 预览可切换）
+   -------------------------------------------------------------------------
+   用户要"浅色系：水墨背景动效风格，带青色竹子背景，明亮色调"。
+   设计：明亮宣纸（微染青绿）为底；竹影由 body::before 固定竹竿层承载，
+   位于壳层之下，借三处书页带（天头 / 侧栏 / 地脚）"半透明透纸"隐现；
+   地图水 / 省域填色染成青绿以呼应竹海；body::after 叠一层淡雾做呼吸动效。
+   默认（无类）仍为明亮宣纸版；html.theme-bamboo 与 html.theme-dark 互不影响。
+   ========================================================================= */
+html.theme-bamboo {
+  /* 纸 → 微染青绿的明亮宣纸（冷调，呼应竹） */
+  --bg-parchment: #f3f6ef;
+  --paper: #f2f6ef;
+  --paper-raise: #f6f9f3;
+  --paper-deep: #e6ede3;
+  --paper-edge: #d8e2d6;
+  --paper-light: radial-gradient(120% 90% at 18% -14%, rgba(255, 255, 250, 0.82), transparent 62%);
+
+  /* 墨 → 青墨（偏竹叶绿，非暖褐） */
+  --text-main: #212a23;
+  --text-secondary: #49544a;
+  --text-muted: #7d8a7c;
+  --ink-ghost: rgba(33, 42, 35, 0.05);
+  --ink-1-jiao: #2c372e;
+  --ink-2-nong: #212a23;
+  --ink-3-zhong: #49544a;
+  --ink-4-dan: #7d8a7c;
+  --ink-5-qing: #97a394;
+
+  /* 朱 → 浅底可辨的朱砂（保留，稍沉一档） */
+  --cinnabar: #bf3a1c;
+  --vermilion: #bf3a1c;
+  --cinnabar-wash: rgba(191, 58, 28, 0.09);
+  --cinnabar-hot: #d04a26;
+
+  /* 线 → 青墨线 */
+  --hairline: rgba(33, 42, 35, 0.12);
+  --hairline-strong: rgba(33, 42, 35, 0.24);
+
+  /* 纹理 → 冷调纸面 */
+  --paper-grain:
+    repeating-linear-gradient(0deg, rgba(33, 42, 35, 0.02) 0 1px, transparent 1px 44px),
+    repeating-linear-gradient(96deg, rgba(33, 42, 35, 0.015) 0 1px, transparent 1px 137px);
+  --ink-wash-bloom:
+    radial-gradient(38% 26% at 12% 78%, rgba(40, 66, 52, 0.06), transparent 70%),
+    radial-gradient(30% 22% at 84% 14%, rgba(40, 66, 52, 0.05), transparent 72%),
+    radial-gradient(46% 18% at 52% 96%, rgba(40, 66, 52, 0.045), transparent 74%);
+  --feibai-wash: repeating-linear-gradient(
+    102deg,
+    rgba(255, 255, 250, 0.03) 0 1px,
+    transparent 1px 6px,
+    rgba(255, 255, 250, 0.02) 6px 7px,
+    transparent 7px 23px
+  );
+  --distant-hills:
+    radial-gradient(54% 30% at 50% 100%, rgba(40, 66, 52, 0.08), transparent 74%),
+    radial-gradient(66% 24% at 50% 0%, rgba(40, 66, 52, 0.06), transparent 72%),
+    radial-gradient(16% 70% at 0% 50%, rgba(40, 66, 52, 0.05), transparent 78%),
+    radial-gradient(16% 70% at 100% 50%, rgba(40, 66, 52, 0.05), transparent 78%);
+
+  /* 地图底 → 染青绿（竹海之海） */
+  --water-fill: #dde8da;
+  --province-fill: #eef3e9;
+
+  /* 地图政区 → 青绿写意（降 sepia、提 saturate，贴合竹调） */
+  --ink-map-color: saturate(0.68) contrast(0.92) sepia(0.05) brightness(1.06);
+  --ink-map-soft: saturate(0.68) contrast(0.92) sepia(0.05) brightness(1.05);
+  --ink-strip-color: saturate(0.6) contrast(0.9) sepia(0.06) brightness(1.08);
+
+  /* 刊记 → 竹调 */
+  --ad-border: rgba(33, 42, 35, 0.18);
+  --ad-tone: rgba(33, 42, 35, 0.62);
+  --ad-surface: rgba(246, 249, 243, 0.6);
+}
+
+/* 竹影层：固定于壳层之下（z-index:0），竹竿 + 竹叶平铺全屏 */
+html.theme-bamboo body::before {
+  content: '';
+  position: fixed;
+  top: -560px;
+  right: -80px;
+  bottom: -560px;
+  left: -80px;
+  z-index: 0;
+  pointer-events: none;
+  background-image: url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI0NDAiIGhlaWdodD0iNTYwIiB2aWV3Qm94PSIwIDAgNDQwIDU2MCI+CiAgPCEtLSDnq7nnq78gQSAtLT4KICA8cmVjdCB4PSI3NC41IiB5PSIwIiB3aWR0aD0iNyIgaGVpZ2h0PSI1NjAiIGZpbGw9IiMyZjU4NDciIG9wYWNpdHk9Ii4zMiIvPgogIDxyZWN0IHg9Ijc0LjUiIHk9IjYyIiB3aWR0aD0iNyIgaGVpZ2h0PSI0IiBmaWxsPSIjMmY1ODQ3IiBvcGFjaXR5PSIuNDQiLz4KICA8cmVjdCB4PSI3NC41IiB5PSIxNzQiIHdpZHRoPSI3IiBoZWlnaHQ9IjQiIGZpbGw9IiMyZjU4NDciIG9wYWNpdHk9Ii40NCIvPgogIDxyZWN0IHg9Ijc0LjUiIHk9IjI4NiIgd2lkdGg9IjciIGhlaWdodD0iNCIgZmlsbD0iIzJmNTg0NyIgb3BhY2l0eT0iLjQ0Ii8+CiAgPHJlY3QgeD0iNzQuNSIgeT0iMzk4IiB3aWR0aD0iNyIgaGVpZ2h0PSI0IiBmaWxsPSIjMmY1ODQ3IiBvcGFjaXR5PSIuNDQiLz4KICA8cmVjdCB4PSI3NC41IiB5PSI1MTAiIHdpZHRoPSI3IiBoZWlnaHQ9IjQiIGZpbGw9IiMyZjU4NDciIG9wYWNpdHk9Ii40NCIvPgogIDwhLS0g56u55Y+2IEEgLS0+CiAgPHBhdGggZD0iTTc4LDExOCBxMzAsLTI2IDYwLC0xNiBxLTI2LDI2IC02MCwxNiB6IiBmaWxsPSIjMmY1ODQ3IiBvcGFjaXR5PSIuMjYiLz4KICA8cGF0aCBkPSJNNzgsMTI2IHEyNiwtMjAgNTIsLTEzIHEtMjQsMjAgLTUyLDEzIHoiIGZpbGw9IiMyZjU4NDciIG9wYWNpdHk9Ii4yIi8+CiAgPHBhdGggZD0iTTc4LDI5NiBxLTMwLC0yNCAtNTgsLTE1IHEyNiwyNCA1OCwxNSB6IiBmaWxsPSIjMmY1ODQ3IiBvcGFjaXR5PSIuMjQiLz4KICA8IS0tIOerueervyBCIC0tPgogIDxyZWN0IHg9IjI0My41IiB5PSIwIiB3aWR0aD0iOSIgaGVpZ2h0PSI1NjAiIGZpbGw9IiMyZjU4NDciIG9wYWNpdHk9Ii4yNCIvPgogIDxyZWN0IHg9IjI0My41IiB5PSI5OCIgd2lkdGg9IjkiIGhlaWdodD0iNCIgZmlsbD0iIzJmNTg0NyIgb3BhY2l0eT0iLjM2Ii8+CiAgPHJlY3QgeD0iMjQzLjUiIHk9IjIzMCIgd2lkdGg9IjkiIGhlaWdodD0iNCIgZmlsbD0iIzJmNTg0NyIgb3BhY2l0eT0iLjM2Ii8+CiAgPHJlY3QgeD0iMjQzLjUiIHk9IjM2MiIgd2lkdGg9IjkiIGhlaWdodD0iNCIgZmlsbD0iIzJmNTg0NyIgb3BhY2l0eT0iLjM2Ii8+CiAgPHJlY3QgeD0iMjQzLjUiIHk9IjQ5NCIgd2lkdGg9IjkiIGhlaWdodD0iNCIgZmlsbD0iIzJmNTg0NyIgb3BhY2l0eT0iLjM2Ii8+CiAgPCEtLSDnq7nlj7YgQiAtLT4KICA8cGF0aCBkPSJNMjUyLDE5NiBxMzIsLTI4IDY0LC0xNyBxLTI4LDI4IC02NCwxNyB6IiBmaWxsPSIjMmY1ODQ3IiBvcGFjaXR5PSIuMjQiLz4KICA8cGF0aCBkPSJNMjUyLDIwNCBxMjYsLTIyIDU0LC0xNCBxLTI1LDIyIC01NCwxNCB6IiBmaWxsPSIjMmY1ODQ3IiBvcGFjaXR5PSIuMTkiLz4KICA8cGF0aCBkPSJNMjUyLDMyNiBxLTMwLC0yNiAtNjAsLTE2IHEyNiwyNiA2MCwxNiB6IiBmaWxsPSIjMmY1ODQ3IiBvcGFjaXR5PSIuMjIiLz4KICA8IS0tIOerueervyBDIC0tPgogIDxyZWN0IHg9IjM0Ny41IiB5PSIwIiB3aWR0aD0iNSIgaGVpZ2h0PSI1NjAiIGZpbGw9IiMyZjU4NDciIG9wYWNpdHk9Ii4xNyIvPgogIDxyZWN0IHg9IjM0Ny41IiB5PSI0MCIgd2lkdGg9IjUiIGhlaWdodD0iMyIgZmlsbD0iIzJmNTg0NyIgb3BhY2l0eT0iLjI4Ii8+CiAgPHJlY3QgeD0iMzQ3LjUiIHk9IjE1MCIgd2lkdGg9IjUiIGhlaWdodD0iMyIgZmlsbD0iIzJmNTg0NyIgb3BhY2l0eT0iLjI4Ii8+CiAgPHJlY3QgeD0iMzQ3LjUiIHk9IjI2MCIgd2lkdGg9IjUiIGhlaWdodD0iMyIgZmlsbD0iIzJmNTg0NyIgb3BhY2l0eT0iLjI4Ii8+CiAgPHJlY3QgeD0iMzQ3LjUiIHk9IjM3MCIgd2lkdGg9IjUiIGhlaWdodD0iMyIgZmlsbD0iIzJmNTg0NyIgb3BhY2l0eT0iLjI4Ii8+CiAgPHJlY3QgeD0iMzQ3LjUiIHk9IjQ4MCIgd2lkdGg9IjUiIGhlaWdodD0iMyIgZmlsbD0iIzJmNTg0NyIgb3BhY2l0eT0iLjI4Ii8+CiAgPCEtLSDnq7nlj7YgQyAtLT4KICA8cGF0aCBkPSJNMzUyLDg4IHEyNCwtMjAgNDgsLTEyIHEtMjIsMjAgLTQ4LDEyIHoiIGZpbGw9IiMyZjU4NDciIG9wYWNpdHk9Ii4yIi8+CiAgPHBhdGggZD0iTTM1MiwyNDggcS0yNCwtMjAgLTQ4LC0xMiBxMjIsMjAgNDgsMTIgeiIgZmlsbD0iIzJmNTg0NyIgb3BhY2l0eT0iLjE4Ii8+Cjwvc3ZnPgo=");
+  background-repeat: repeat;
+  background-size: 440px 560px;
+  opacity: 0.85;
+  will-change: transform;
+}
+
+/* 淡雾呼吸：柔和青绿雾，缓慢明暗起伏 */
+html.theme-bamboo body::after {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background-image:
+    radial-gradient(60% 40% at 50% 108%, rgba(64, 102, 82, 0.1), transparent 72%),
+    radial-gradient(46% 34% at 50% -8%, rgba(64, 102, 82, 0.07), transparent 74%);
+  opacity: 0.6;
+}
+
+/* 壳层提到竹影之上（纸带仍以半透明透出竹影） */
+html.theme-bamboo #atlas-shell {
+  position: relative;
+  z-index: 1;
+}
+
+/* 三处书页带 → 半透明纸（透出竹影），其余纸面仍实底（可读性优先） */
+html.theme-bamboo #nav-bar {
+  background-color: rgba(246, 249, 243, 0.78);
+}
+html.theme-bamboo #chronicle-pane {
+  background-color: rgba(246, 249, 243, 0.78);
+}
+html.theme-bamboo #scrubber-dock {
+  --scrubber-surface: rgba(246, 249, 243, 0.78);
+  background-color: rgba(246, 249, 243, 0.78);
+}
+
+/* 动效：竹影缓慢漂移（垂直平移一个瓦片周期 = 无缝循环）+ 淡雾明暗起伏 */
+@keyframes bamboo-drift {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(560px);
+  }
+}
+@keyframes bamboo-mist {
+  0%,
+  100% {
+    opacity: 0.55;
+  }
+  50% {
+    opacity: 0.82;
+  }
+}
+html.theme-bamboo body::before {
+  animation: bamboo-drift 90s ease-in-out infinite;
+}
+html.theme-bamboo body::after {
+  animation: bamboo-mist 30s ease-in-out infinite;
+}
+
+/* 嵌入态（iframe 内嵌地图）：关闭动效，避免干扰宿主页面 */
+html.theme-bamboo.is-embed body::before,
+html.theme-bamboo.is-embed body::after {
+  animation: none;
+  opacity: 0.5;
+}
+
+/* 尊重系统"减弱动效" */
+@media (prefers-reduced-motion: reduce) {
+  html.theme-bamboo body::before,
+  html.theme-bamboo body::after {
+    animation: none !important;
+  }
+}

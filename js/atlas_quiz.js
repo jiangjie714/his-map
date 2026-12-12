@@ -103,6 +103,33 @@
       return out;
     }
 
+    // Last line of defence: a partial lore record must never print "undefined"/"null"
+    // (or an orphaned separator) into the clue box.
+    _cleanClueText(text) {
+      return String(text == null ? '' : text)
+        .replace(/\b(?:undefined|null|NaN)\b/gi, '')
+        .replace(/[（(]\s*[）)]/g, '')
+        .replace(/\s*·\s*(?:·|\s*$)/g, ' · ')
+        .replace(/(?:\s*·\s*){2,}/g, ' · ')
+        .replace(/^\s*[·—–-]\s*/, '')
+        .replace(/\s*[·—–-]\s*$/, '')
+        .replace(/\s{2,}/g, ' ')
+        .trim();
+    }
+
+    // Pass prose (chokepointZh/En) lives only in the lazily loaded js/lore_detail.js.
+    // Before that bundle lands — or when it fails/never resolves — the deck is built
+    // from the lightweight js/lore_core.js records, so composing `${rangeZh} · ${chokepointZh}`
+    // blindly leaks "undefined" into the clue box. Join only the parts that exist, and
+    // fall back to the range (形胜所在) alone when the chokepoint prose is still missing.
+    _composePassRemark(p, locale) {
+      const isEn = locale === 'en';
+      const range = String((isEn ? p && p.rangeEn : p && p.rangeZh) || '').trim();
+      const prose = String((isEn ? p && p.chokepointEn : p && p.chokepointZh) || '').trim();
+      if (range && prose) return `${range}${isEn ? ' — ' : ' · '}${prose}`;
+      return range || prose;
+    }
+
     // A round climbs from household names to deep cuts: 2 entry questions
     // (capitals, passes, cities with a city chronicle), 2 places with recorded
     // events, then 1 prefecture known only by a remark. A short tier is topped
@@ -156,8 +183,8 @@
               focusYear: focusY,
               isPass: true,
               passKey: p.key,
-              remark: `${p.rangeZh} · ${p.chokepointZh}`,
-              remarkEn: `${p.rangeEn} — ${p.chokepointEn}`,
+              remark: this._composePassRemark(p, 'zh'),
+              remarkEn: this._composePassRemark(p, 'en'),
             },
           });
         }
@@ -364,6 +391,10 @@
               ? 'Strategic Prefecture & Hub'
               : '当朝重镇州府';
       let baseClue = this._sanitizeChallengeClue(rawBaseClue, cur.settlement, displayTarget);
+      if (!baseClue) {
+        baseClue =
+          this.locale === 'en' ? 'A strategic pass of this dynasty' : '当朝雄关形胜';
+      }
 
       const placeEvents = this._collectPlaceEventsForDynasty(
         cur.dynasty,
@@ -436,7 +467,7 @@
 
       this._id('challenge-question').innerHTML =
         `<div>${promptHtml}</div>` +
-        `<div class="challenge-clue-box"><span class="clue-tag">${clueTag}</span><span>${escHtml(baseClue + extraEventStr)}</span></div>`;
+        `<div class="challenge-clue-box"><span class="clue-tag">${clueTag}</span><span>${escHtml(this._cleanClueText(baseClue + extraEventStr))}</span></div>`;
       if (this.locale === 'zh-tw') this._applyZhHantDom(this._id('challenge-card'));
       this._syncChallengeMobileDock();
     }
@@ -966,11 +997,11 @@
           : `挑战结束！总分 <b>${q.score} / ${total}</b> —— 封号：<b>「${escHtml(rank)}」</b>`;
       const againMsg = escHtml(this._formatChallengeFinishSummary());
       const starCta = escHtml(
-        this.uiStr('quiz_star_cta', '喜欢这个小挑战？去 GitHub 点颗 ★ Star')
+        this.uiStr('quiz_star_cta', '发现错漏？欢迎留言勘误 →')
       );
       this._id('challenge-verdict').innerHTML =
         `<span class="challenge-finish-verdict"><span>${againMsg}</span>` +
-        `<a class="challenge-star-link" href="https://github.com/jiangjie714/his-map" target="_blank" rel="noopener noreferrer">${starCta}</a></span>`;
+        `<a class="challenge-star-link" href="topics/about.html#sec-disclaimer" target="_blank" rel="noopener">${starCta}</a></span>`;
       const shareBtn = this._id('act-share-quiz');
       if (shareBtn) {
         shareBtn.textContent = this.uiStr('quiz_share_btn', '生成战绩藏书票');
