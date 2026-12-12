@@ -14,8 +14,11 @@ const ALLOWED_ORIGINS = new Set([
 ]);
 const KINDS = new Set(['btn', 'feat', 'entry']);
 const NAME_RE = /^[a-z0-9_.:-]{1,48}$/i;
+const SOURCE_RE = /^[a-z0-9_.:-]{1,24}$/i;
 const LANGS = new Set(['zh', 'zh-tw', 'en']);
 const WIDTHS = new Set(['d', 't', 'm']);
+// entry kinds mirror entryKind() in js/atlas_track.js
+const ENTRIES = new Set(['home', 'year', 'person', 'multi', 'event', 'place', 'polity', 'quiz', 'search', 'embed']);
 const MAX_BODY_BYTES = 4096;
 const MAX_EVENTS = 60;
 const MAX_COUNT_PER_EVENT = 200;
@@ -60,6 +63,9 @@ export default {
     const lang = LANGS.has(body.l) ? body.l : 'other';
     const width = WIDTHS.has(body.w) ? body.w : 'other';
     const country = (request.cf && request.cf.country) || 'XX';
+    // Both fields are optional for backward compatibility with older cached tracker files.
+    const source = typeof body.s === 'string' && SOURCE_RE.test(body.s) ? body.s : 'unknown';
+    const entry = typeof body.e === 'string' && ENTRIES.has(body.e) ? body.e : 'unknown';
 
     for (const item of body.ev.slice(0, MAX_EVENTS)) {
       if (!Array.isArray(item) || item.length !== 3) continue;
@@ -68,7 +74,7 @@ export default {
       const n = Math.min(MAX_COUNT_PER_EVENT, Math.max(1, Math.floor(Number(count) || 1)));
       env.CLICKS.writeDataPoint({
         indexes: [name],
-        blobs: [kind, name, lang, width, country],
+        blobs: [kind, name, lang, width, country, source, entry],
         doubles: [n],
       });
     }

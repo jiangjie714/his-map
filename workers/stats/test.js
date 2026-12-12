@@ -9,6 +9,8 @@ const BATCH = {
   v: 1,
   l: 'en',
   w: 'm',
+  s: 'baidu',
+  e: 'person',
   ev: [
     ['btn', 'act-music', 3],
     ['feat', 'story:anshi', 1],
@@ -33,7 +35,7 @@ assert.strictEqual((await post()).status, 204);
 assert.strictEqual(points.length, 3, 'malformed names and unknown kinds are dropped');
 assert.deepStrictEqual(points[0], {
   indexes: ['act-music'],
-  blobs: ['btn', 'act-music', 'en', 'm', 'XX'],
+  blobs: ['btn', 'act-music', 'en', 'm', 'XX', 'baidu', 'person'],
   doubles: [3],
 });
 assert.deepStrictEqual(points[2].doubles, [200], 'one event is capped at 200');

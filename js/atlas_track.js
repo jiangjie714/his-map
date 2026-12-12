@@ -4,6 +4,8 @@
  * Counts clicks on named controls and how often a few features are opened, keeps the
  * tallies in memory and sends one small beacon when the page is hidden. Nothing
  * identifying is collected: no cookies, no storage, no search text, no coordinates.
+ * Traffic source is reduced to a fixed bucket (or a slug from utm_source); the raw
+ * referrer URL is never read out or sent.
  *
  * Disabled outside deanchen.me and when Do Not Track / Global Privacy Control is on.
  * The receiving end is workers/stats (Cloudflare Worker + Workers Analytics Engine).
@@ -16,6 +18,25 @@
   const FLUSH_INTERVAL_MS = 600000;
   const MAX_EVENTS_PER_BEACON = 60;
   const NAME_RE = /^[a-z0-9_.:-]{1,48}$/i;
+  const SOURCE_RE = /^[a-z0-9_.:-]{1,24}$/i;
+  // Coarse referrer buckets. No path, query string, or full hostname ever leaves the browser.
+  const SOURCE_HOSTS = [
+    [/(^|\.)baidu\.com$/, 'baidu'],
+    [/(^|\.)google\.[a-z.]+$/, 'google'],
+    [/(^|\.)bing\.com$/, 'bing'],
+    [/(^|\.)sogou\.com$/, 'sogou'],
+    [/(^|\.)so\.com$/, 'so360'],
+    [/(^|\.)yandex\.[a-z.]+$/, 'yandex'],
+    [/(^|\.)duckduckgo\.com$/, 'ddg'],
+    [/(^|\.)github\.com$/, 'github'],
+    [/mp\.weixin\.qq\.com/, 'wechat'],
+    [/(^|\.)weibo\.com$/, 'weibo'],
+    [/(^|\.)zhihu\.com$/, 'zhihu'],
+    [/(^|\.)xiaohongshu\.com$/, 'xhs'],
+    [/(^|\.)douyin\.com$/, 'douyin'],
+    [/(^|\.)bilibili\.com$/, 'bilibili'],
+    [/(^|\.)deanchen\.me$/, 'internal'],
+  ];
   const CLICK_SELECTOR =
     'button, a[id], input[id], [role="button"], [data-track], #milestone-list li, #genealogy-timeline li';
   const APP_ROOT_SELECTOR = '#atlas-shell, #quiz-poster-modal, #feedback-modal';
@@ -154,12 +175,39 @@
     return q.has('year') ? 'year' : 'home';
   }
 
+  // utm_source wins so campaign links are attributable; otherwise reduce document.referrer
+  // to one of the fixed buckets above. Nothing free-form is ever transmitted.
+  function trafficSource(search) {
+    let utm = '';
+    try {
+      utm = slug(new URLSearchParams(search).get('utm_source') || '').slice(0, 24);
+    } catch (_) {}
+    if (SOURCE_RE.test(utm)) return utm;
+    let ref = '';
+    try {
+      ref = String(document.referrer || '');
+    } catch (_) {}
+    if (!ref) return 'direct';
+    let host = '';
+    try {
+      host = new URL(ref).hostname.toLowerCase();
+    } catch (_) {
+      return 'other';
+    }
+    for (const [re, bucket] of SOURCE_HOSTS) {
+      if (re.test(host)) return bucket;
+    }
+    return 'other';
+  }
+
   function main() {
     if (HOSTS.indexOf(location.hostname) < 0) return;
     if (navigator.doNotTrack === '1' || navigator.globalPrivacyControl === true) return;
     if (typeof navigator.sendBeacon !== 'function') return;
 
     const counts = new Map();
+    const source = trafficSource(location.search);
+    const landing = entryKind(location.search);
     const bump = (kind, name) => {
       if (!name || !NAME_RE.test(name)) return;
       const key = kind + '\u0000' + name;
@@ -177,7 +225,14 @@
           const [kind, name] = key.split('\u0000');
           return [kind, name, n];
         });
-        const body = JSON.stringify({ v: 1, l: (app && app.locale) || 'zh', w, ev });
+        const body = JSON.stringify({
+          v: 1,
+          l: (app && app.locale) || 'zh',
+          w,
+          s: source,
+          e: landing,
+          ev,
+        });
         navigator.sendBeacon(ENDPOINT, new Blob([body], { type: 'text/plain' }));
       }
     };
@@ -270,7 +325,7 @@
       }
     };
 
-    bump('entry', entryKind(location.search));
+    bump('entry', landing);
 
     // A deferred script runs before DOMContentLoaded, which is when app.js creates the
     // controller. app.js listens on window and registered first, so listening on window

@@ -13,7 +13,11 @@ Each data point is one counter from one page view:
 | `blob3` | UI language | `zh`, `zh-tw`, `en` |
 | `blob4` | viewport bucket | `d` (> 900 px), `t` (≤ 900 px), `m` (≤ 640 px) |
 | `blob5` | country from Cloudflare (`request.cf.country`) | `CN` |
+| `blob6` | traffic source — a fixed referrer bucket, or a slug from `utm_source` (never a raw URL) | `baidu`, `wechat`, `direct`, `github` |
+| `blob7` | entry kind (what kind of link the visitor landed on) | `home`, `person`, `year`, `quiz` |
 | `double1` | count in that batch | `2` |
+
+`blob6` / `blob7` are optional in the request for backward compatibility with older cached tracker files; missing or malformed values are stored as `unknown`. `utm_source` takes precedence over the referrer bucket, so campaign links such as `?utm_source=xhs` are attributable.
 
 The three kinds:
 
@@ -21,7 +25,7 @@ The three kinds:
 - **`feat`** — a feature was opened: `person:<key>`, `multi:<keys>`, `story:<key>`, `relic:<key>`, `place_card`, `polity:<key>` / `polity:other` / `polity:era`, `timeline_zoom`, `dyn:<key>` (intentional timeline dynasty visit, deduplicated once per page session and ignoring landing default, autoplay, quiz jumps, and mid-drag pass-throughs), `quiz_start`, `quiz_finish`, `search:<result kind>`. Counted once per open, not per internal call: the app re-invokes these methods when lazy bundles finish loading and on every year change. Returning to a chronicle from a place card is not a new open. A view restored from a deep link counts as one open.
 - **`entry`** — what kind of link the visitor landed on: `home`, `year`, `person`, `multi`, `event`, `place`, `polity`, `quiz`, `search`, `embed`.
 
-No cookies, no local storage, no IP addresses, no search text, no coordinates. Tallies flush on `visibilitychange` (`hidden`) and `pagehide` (with a 10-minute safety timer) so long sessions do not split rows every minute. The tracker is off outside `deanchen.me` and when Do Not Track or Global Privacy Control is enabled. Visitors with a content blocker may not be counted.
+No cookies, no local storage, no IP addresses, no search text, no coordinates, no raw referrer URLs. Referrers are reduced to a fixed bucket list in the browser before transmission; anything unrecognised becomes `other`. Tallies flush on `visibilitychange` (`hidden`) and `pagehide` (with a 10-minute safety timer) so long sessions do not split rows every minute. The tracker is off outside `deanchen.me` and when Do Not Track or Global Privacy Control is enabled. Visitors with a content blocker may not be counted.
 
 ## Who can reach it
 
@@ -59,6 +63,16 @@ curl "https://api.cloudflare.com/client/v4/accounts/$CF_ACCOUNT_ID/analytics_eng
           FROM jiangshan_clicks
           WHERE timestamp > NOW() - INTERVAL '7' DAY
           GROUP BY kind, name ORDER BY clicks DESC LIMIT 50"
+
+# Which channels bring visitors, and what do they do?
+curl "https://api.cloudflare.com/client/v4/accounts/$CF_ACCOUNT_ID/analytics_engine/sql" \
+  -H "Authorization: Bearer $CF_API_TOKEN" \
+  --data "SELECT blob6 AS source, blob7 AS entry, blob1 AS kind, blob2 AS name,
+                 SUM(_sample_interval * double1) AS clicks
+          FROM jiangshan_clicks
+          WHERE timestamp > NOW() - INTERVAL '30' DAY
+          GROUP BY source, entry, kind, name
+          ORDER BY clicks DESC LIMIT 100"
 ```
 
 ## Limits
