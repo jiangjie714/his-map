@@ -2515,6 +2515,32 @@
           }
         });
       }
+      // 主题切换文案（中/英）
+      const themeBtn = this._id('act-theme-menu');
+      const themeLabel = this._id('lbl-theme-btn');
+      if (themeLabel) themeLabel.textContent = shareZh('Theme', '主题');
+      if (themeBtn) {
+        const themeTitle = shareZh('Switch theme · Light / Bamboo / Dark', '切换主题 · 明亮 / 竹影 / 暗黑');
+        themeBtn.title = themeTitle;
+        if (typeof themeBtn.setAttribute === 'function') themeBtn.setAttribute('aria-label', themeTitle);
+      }
+      const themeHead = this._id('txt-theme-head');
+      if (themeHead) themeHead.textContent = shareZh('Interface Theme', '界面主题');
+      const themeNameMap = {
+        light: ['Bright Paper', '明亮宣纸'],
+        bamboo: ['Bamboo Ink', '竹影水墨'],
+        dark: ['Dark Night', '暗黑夜墨'],
+      };
+      const themePop = this._id('theme-popover');
+      if (themePop && typeof themePop.querySelectorAll === 'function') {
+        themePop.querySelectorAll('.theme-pop-item').forEach((item) => {
+          const k = item.dataset && item.dataset.theme;
+          const pair = themeNameMap[k];
+          if (pair && item.querySelector('.theme-pop-name')) {
+            item.querySelector('.theme-pop-name').textContent = shareZh(pair[0], pair[1]);
+          }
+        });
+      }
       setMoreCopy('sub-more-copy-link', 'Current year, person, or event', '含当前年份、人物或事件定位');
       setMoreCopy('lbl-more-guide', 'About', '关于本站');
       setMoreCopy('sub-more-guide', 'Guide · Sources & notices', '玩法指南 · 数据来源与声明');
@@ -11319,6 +11345,7 @@
         this._closeLayersPopover();
         this._closeMorePopover();
         this._closeLocalePopover();
+        if (this._closeThemePopover) this._closeThemePopover();
         this._closeQuickSearch();
         const navEl = this._id('nav-bar');
         if (
@@ -11440,6 +11467,97 @@
       }
     }
 
+    _bindThemeSwitch() {
+      const btn = this._id('act-theme-menu');
+      if (!btn) return;
+      const popover = this._id('theme-popover');
+      if (!popover) return;
+      const root = document.documentElement;
+      const KEY = 'jiangshan-theme';
+      const readTheme = () => {
+        try { return localStorage.getItem(KEY) || 'light'; } catch (_) { return 'light'; }
+      };
+      const writeTheme = (t) => {
+        try { localStorage.setItem(KEY, t); } catch (_) {}
+      };
+      const applyTheme = (t) => {
+        root.classList.remove('theme-bamboo', 'theme-dark');
+        if (t === 'bamboo') root.classList.add('theme-bamboo');
+        else if (t === 'dark') root.classList.add('theme-dark');
+      };
+      const syncItems = () => {
+        const cur = readTheme();
+        popover.querySelectorAll('.theme-pop-item').forEach((item) => {
+          const sel = item.dataset.theme === cur;
+          item.classList.toggle('is-selected', sel);
+          item.setAttribute('aria-checked', sel ? 'true' : 'false');
+        });
+      };
+      const closePopover = () => {
+        if (popover.classList.contains('is-hidden')) return false;
+        popover.classList.add('is-hidden');
+        btn.classList.remove('is-active');
+        btn.setAttribute('aria-expanded', 'false');
+        return true;
+      };
+      this._closeThemePopover = closePopover;
+      const openPopover = () => {
+        this._closeLayersPopover();
+        this._closeMorePopover();
+        this._closeLocalePopover();
+        if (this._closeSharePopover) this._closeSharePopover();
+        if (this._closeQuickSearch) this._closeQuickSearch();
+        const navEl = this._id('nav-bar');
+        if (
+          navEl &&
+          typeof btn.getBoundingClientRect === 'function' &&
+          typeof navEl.getBoundingClientRect === 'function'
+        ) {
+          const btnRect = btn.getBoundingClientRect();
+          const navRect = navEl.getBoundingClientRect();
+          popover.style.right = `${Math.max(8, Math.round(navRect.right - btnRect.right))}px`;
+        }
+        syncItems();
+        popover.classList.remove('is-hidden');
+        btn.classList.add('is-active');
+        btn.setAttribute('aria-expanded', 'true');
+      };
+      this._openThemePopover = openPopover;
+
+      btn.addEventListener('click', (e) => {
+        e.preventDefault();
+        e.stopPropagation();
+        if (popover.classList.contains('is-hidden')) openPopover();
+        else closePopover();
+      });
+
+      document.addEventListener('pointerdown', (e) => {
+        if (
+          !popover.classList.contains('is-hidden') &&
+          !popover.contains(e.target) &&
+          !btn.contains(e.target)
+        ) {
+          closePopover();
+        }
+      });
+
+      popover.querySelectorAll('.theme-pop-item').forEach((item) => {
+        item.addEventListener('click', (e) => {
+          e.stopPropagation();
+          const t = item.dataset.theme;
+          if (!t) return;
+          applyTheme(t);
+          writeTheme(t);
+          syncItems();
+          closePopover();
+        });
+      });
+
+      // 初始应用持久化偏好（head 内联脚本已在首帧预置类，此处保证状态一致）
+      applyTheme(readTheme());
+      syncItems();
+    }
+
     _resetMoreCopyUi() {
       if (this._moreCopyTimer) {
         clearTimeout(this._moreCopyTimer);
@@ -11492,6 +11610,7 @@
       if (this._closeFeedbackModal && this._closeFeedbackModal()) return true;
       if (this._closeMobileYearEditor && this._closeMobileYearEditor()) return true;
       if (this._closeSharePopover && this._closeSharePopover()) return true;
+      if (this._closeThemePopover && this._closeThemePopover()) return true;
       if (this._closeLocalePopover && this._closeLocalePopover()) return true;
       if (this._closeMorePopover && this._closeMorePopover()) return true;
       if (this._closeLayersPopover()) return true;
@@ -11838,6 +11957,7 @@
           this._closeMorePopover();
           this._closeLocalePopover();
           if (this._closeSharePopover) this._closeSharePopover();
+          if (this._closeThemePopover) this._closeThemePopover();
         };
         if (searchBox) {
           searchBox.addEventListener('click', (e) => {
@@ -12191,6 +12311,7 @@
           });
         }
         this._bindShareViewButton();
+        this._bindThemeSwitch();
         const contactLink = this._id('lnk-more-contact');
         if (contactLink) {
           contactLink.addEventListener('click', (e) => {
