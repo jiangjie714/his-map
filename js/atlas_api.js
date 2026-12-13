@@ -1864,14 +1864,14 @@
         {
           name: 'jiangshan_locate',
           description:
-            `Locate a historical Chinese place, poem site, battle, or multi-stop route on the ${brandName} atlas (403 BCE – 2026 CE), move the map camera, open the 2,400-year administrative genealogy card, and return structured historical context.`,
+            `Locate a historical Chinese place, poem site, battle, or multi-stop route on the ${brandName} atlas (2070 BCE – 2026 CE), move the map camera, open the 3,500-year administrative genealogy card, and return structured historical context.`,
           inputSchema: {
             type: 'object',
             properties: {
               year: {
                 type: ['integer', 'string'],
                 description:
-                  'Historical year (-403 to 2026, negative for BCE, no year 0) or comma-separated years for multi-year routes.',
+                  'Historical year (-2070 to 2026, negative for BCE, no year 0) or comma-separated years for multi-year routes.',
               },
               place: {
                 type: 'string',
@@ -1916,13 +1916,13 @@
         {
           name: 'jiangshan_inspect',
           description:
-            'Read-only historical geography query returning reigning monarch/era, controlling regime (polity), macro-region (dao/lu/province), prefecture (jun/zhou/fu), modern province/city, 2,400-year city/pass lore, or person chronicle events without moving the camera.',
+            'Read-only historical geography query returning reigning monarch/era, controlling regime (polity), macro-region (dao/lu/province), prefecture (jun/zhou/fu), modern province/city, 3,500-year city/pass lore, or person chronicle events without moving the camera.',
           inputSchema: {
             type: 'object',
             properties: {
               year: {
                 type: ['integer', 'string'],
-                description: 'Historical year (-403 to 2026) or comma-separated years.',
+                description: 'Historical year (-2070 to 2026) or comma-separated years.',
               },
               place: {
                 type: 'string',

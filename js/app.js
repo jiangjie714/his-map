@@ -6983,11 +6983,11 @@
       const isEn = this.locale === 'en';
       const cur = this.dynasties && this.dynasties[this.dynastyIdx];
       let pageTitle = isEn
-        ? this.uiStr('title', `${this._brandName()} · Interactive Historical Atlas of China (403 BCE – Present)`)
-        : `${this._brandName()} · 中国历史地图时间轴（战国至现代历代疆域、州郡政区与古今地名沿革）`;
+        ? this.uiStr('title', `${this._brandName()} · Interactive Historical Atlas of China (2070 BCE – Present)`)
+        : `${this._brandName()} · 中国历史地图时间轴（公元前2070年 → 今）`;
       let pageDesc = isEn
-        ? 'Explore 2,400+ years of Chinese history from the Warring States (403 BCE) to the present across 18 eras, 200+ multi-stage territory snapshots, 500+ milestones, 700+ city landmarks, 20 strategic passes, and 130+ person chronicles.'
-        : '交互式中国历史地图时间轴（公元前403年战国三家分晋至现代）：浏览18个朝代、200+幅多阶段历史疆域与州道政区快照、500+条编年大事、700+处城池地标、20座天下名关与百余位青史人物行迹。';
+        ? 'Explore 3,500+ years of Chinese history from the Xia dynasty (2070 BCE) to the present across 22 eras, 200+ multi-stage territory snapshots, 500+ milestones, 700+ city landmarks, 20 strategic passes, and 130+ person chronicles.'
+        : '交互式中国历史地图时间轴（公元前2070年夏朝至现代）：浏览22个朝代、200+幅多阶段历史疆域与州道政区快照、500+条编年大事、700+处城池地标、20座天下名关与百余位青史人物行迹。';
       let canonicalUrl = baseSiteUrl;
 
       if (this.activePerson) {
@@ -7099,8 +7099,8 @@
         })
         .join('');
       nav.innerHTML =
-        `<h2>${this._brandName()}: Historical Maps of China, Prefectures, Ancient &amp; Modern Place Names, and Major Events (403 BCE – Present)</h2>` +
-        `<p>Interactive timeline atlas of Chinese history across 18 major eras—Warring States, Qin, Western Han, Eastern Han, Three Kingdoms, Western Jin, Eastern Jin &amp; Sixteen Kingdoms, Northern &amp; Southern Dynasties, Sui, Tang, Five Dynasties &amp; Ten Kingdoms, Northern Song (Liao &amp; Western Xia), Southern Song (Jin &amp; Mongol), Yuan, Ming, Qing, Republic of China, and People's Republic of China.</p>` +
+        `<h2>${this._brandName()}: Historical Maps of China, Prefectures, Ancient &amp; Modern Place Names, and Major Events (2070 BCE – Present)</h2>` +
+        `<p>Interactive timeline atlas of Chinese history across 22 major eras—Xia, Shang, Western Zhou, Spring &amp; Autumn, Warring States, Qin, Western Han, Eastern Han, Three Kingdoms, Western Jin, Eastern Jin &amp; Sixteen Kingdoms, Northern &amp; Southern Dynasties, Sui, Tang, Five Dynasties &amp; Ten Kingdoms, Northern Song (Liao &amp; Western Xia), Southern Song (Jin &amp; Mongol), Yuan, Ming, Qing, Republic of China, and People's Republic of China.</p>` +
         `<section><h3>1. Historical Dynasties &amp; Territories Directory</h3><ul>${dynItems}</ul></section>` +
         `<section><h3>2. Person Chronicles &amp; Life Routes</h3><ul>${journeyItems}</ul></section>` +
         `<section><h3>3. 20 Strategic Mountain &amp; River Passes</h3><ul>${passItems}</ul></section>`;
@@ -11547,7 +11547,7 @@
       const root = document.documentElement;
       const KEY = 'jiangshan-theme';
       const readTheme = () => {
-        try { return localStorage.getItem(KEY) || 'dark'; } catch (_) { return 'dark'; }
+        try { return localStorage.getItem(KEY) || 'light'; } catch (_) { return 'light'; }
       };
       const writeTheme = (t) => {
         try { localStorage.setItem(KEY, t); } catch (_) {}

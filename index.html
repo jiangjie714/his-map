@@ -302,7 +302,7 @@
         var api = document.createElement('link');
         api.rel = 'preload';
         api.as = 'script';
-        api.href = 'js/atlas_api.js?v=22170ef2';
+        api.href = 'js/atlas_api.js?v=a2d66831';
         document.head.appendChild(api);
       }
       if (!/[?&](year|place|lng|person|event|journey|trace|q)=/.test(location.search)) {
@@ -322,12 +322,12 @@
       setTimeout(function () { root.classList.remove('deeplink-boot'); }, 8000);
     })();
   </script>
-  <title>山河志 · 中国历史地图时间轴（战国至现代历代疆域、州郡政区与古今地名沿革）</title>
+  <title>山河志 · 中国历史地图时间轴（公元前2070年 → 今）</title>
   <script>
-    // 防闪白：在样式加载前预置主题类。默认暗黑夜墨；仅显式选过明亮/竹影时按所选应用。
+    // 防闪白：在样式加载前预置主题类。默认明亮宣纸；仅显式选过暗黑/竹影时按所选应用。
     (function () {
       try {
-        var t = localStorage.getItem('jiangshan-theme') || 'dark';
+        var t = localStorage.getItem('jiangshan-theme') || 'light';
         if (t === 'bamboo') document.documentElement.classList.add('theme-bamboo');
         else if (t === 'dark') document.documentElement.classList.add('theme-dark');
       } catch (e) {}
@@ -335,7 +335,7 @@
   </script>
   <link rel="stylesheet" href="css/style.css?v=dc6d07af" />
   <!-- Brand single source of truth: must load before any atlas script that reads window.BRAND. -->
-  <script src="brand.config.js?v=ab3d2728"></script>
+  <script src="brand.config.js?v=f7aa90f9"></script>
   <script defer src="js/china_geo_data.js?v=aa50363b"></script>
   <script defer src="js/atlas_boot.js?v=122126cf"></script>
   <!-- 手机竖屏强制横屏：必须排在 app.js 之前。defer 脚本按出现顺序执行，
@@ -344,7 +344,7 @@
   <script defer src="js/map_data.js?v=4a1ce168"></script>
   <script defer src="js/lore_core.js?v=04e4e758"></script>
   <script defer id="atlas-app-script"
-    src="js/app.js?v=3071c8b9"
+    src="js/app.js?v=1731afa7"
     data-v-hant="340062f4"
     data-v-snapshots="f7aefe29"
     data-v-quiz-poster="3e1de32c"
@@ -359,7 +359,7 @@
     data-v-feedback="deae35ed"
     data-v-pinyin="3e4194fb"
     data-v-quiz="92a80de4"
-    data-v-api="22170ef2"
+    data-v-api="a2d66831"
     data-v-qrcode="18ae399f"
   ></script>
   <script defer src="js/atlas_search.js?v=5d42ea3b"></script>
@@ -381,8 +381,8 @@
   <link rel="alternate" hreflang="x-default" href="https://map.c2b3.cc.cd/" />
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="山河志 · 中国历史地图时间轴" />
-  <meta property="og:title" id="og-title" content="山河志 · 中国历史地图时间轴（战国 → 现代）" />
-  <meta property="og:description" id="og-description" content="从战国三家分晋到现代：18个朝代、200+多阶段历史疆域与州道政区快照、点地溯源古今地名沿革、天下名关与历史人物时空行迹。" />
+  <meta property="og:title" id="og-title" content="山河志 · 中国历史地图时间轴（公元前2070年 → 今）" />
+  <meta property="og:description" id="og-description" content="从夏代（约公元前2070年）到现代：22个朝代、200+多阶段历史疆域与州道政区快照、点地溯源古今地名沿革、天下名关与历史人物时空行迹。" />
   <meta property="og:url" id="og-url" content="https://map.c2b3.cc.cd/" />
   <meta property="og:image" content="https://map.c2b3.cc.cd/assets/og_preview.png" />
   <meta property="og:image:width" content="1200" />
@@ -391,7 +391,7 @@
   <meta property="og:locale" content="zh_CN" />
   <meta property="og:locale:alternate" content="en_US" />
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" id="tw-title" content="山河志 · 中国历史地图时间轴（战国 → 现代）" />
+  <meta name="twitter:title" id="tw-title" content="山河志 · 中国历史地图时间轴（公元前2070年 → 今）" />
   <meta name="twitter:description" id="tw-description" content="交互式中国历史地图时间轴：历代疆域、州郡政区、古今地名沿革、20座名关雄隘与百余位青史人物行迹。" />
   <meta name="twitter:image" content="https://map.c2b3.cc.cd/assets/og_preview.png" />
   <script type="application/ld+json">
