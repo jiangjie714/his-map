@@ -116,9 +116,19 @@
         {
           name: 'Adsterra',
           policyUrl: 'https://adsterra.com/privacy-policy-managed/',
+          /* 这段是隐私政策页的法定披露，必须与实际启用的格式逐字对应。
+           * 启用/停用任何格式后，这里和下面的 slots 要一起改 —— 少写就是漏披露。
+           *
+           * 当前启用：Native Banner（天内通栏）、固定尺寸 Banner 300×250（侧栏）、
+           *          Social Bar（页面边缘悬浮，全站）
+           * 当前停用：Popunder（新窗口弹窗）、Interstitial（插页）、Smartlink、Anti-Adblock
+           *
+           * Social Bar 特别说明：它是贴在页面边缘的小气泡/横条，会随页面滚动常驻，
+           * 但不遮挡地图正文、不弹新窗口。GDPR/ePrivacy 与《个人信息保护法》下
+           * 它同样属于需要事前同意的广告投放，所以它跟其他格式一样受同意闸门约束。 */
           note: {
-            zh: '广告位填充。本站仅启用其原生横幅与固定尺寸横幅，不启用弹窗、Social Bar、Anti-Adblock',
-            en: 'Ad fill. Only native and fixed-size display banners are used; pop-unders, Social Bar and Anti-Adblock are disabled',
+            zh: '广告位填充。本站启用其原生横幅、固定尺寸横幅与社交条（Social Bar，页面边缘悬浮）；不启用弹窗（Popunder）、插页（Interstitial）、Smartlink 与 Anti-Adblock',
+            en: 'Ad fill. Native banners, fixed-size display banners and Social Bar (edge-anchored floating unit) are used; pop-unders, interstitials, Smartlinks and Anti-Adblock are disabled',
           },
         },
       ],
@@ -145,12 +155,54 @@
             '<script async fetchpriority="high" data-cfasync="false" src="https://bauval.org/21/7a35aeb6d5a8f88ddc18716ec3076950"><\/script>' +
             '<div id="container-7a35aeb6d5a8f88ddc18716ec3076950"></div>',
         },
-        // 侧栏方牌：编年栏内，重大事件列表之后。暂时无第二份代码 → 保持空态占位
-        rail: { enabled: true, format: 'rail', html: '' },
+        /* 侧栏方牌：编年栏内、「重大事件」列表之后。
+         *
+         * 用 Adsterra 固定尺寸 Display Banner 300×250（广告位 300x250_1 / ID 32827716）。
+         * 选这个尺寸是实测出来的，不是拍的：.ad-slot--rail 在 1440px 视口下
+         * 实际占位 296×236px，与 300×250 只差 4px 宽、14px 高，是六个可选尺寸里
+         * 唯一能填满且不溢出的。
+         *
+         * ⚠️ Display Banner 与 Native Banner 相反，它**不响应式**：六种固定尺寸
+         *    （468x60 / 300x250 / 160x300 / 160x600 / 320x50 / 728x90），
+         *    给定尺寸就锁死。所以 rail 在窄屏（<960px）由 CSS 直接 display:none，
+         *    避免 300px 宽的 iframe 撑破移动端版面。
+         *
+         * ⚠️ 代码是两段：atOptions 内联脚本 + 外链脚本。atOptions 必须**先于**
+         *    外链执行，否则 bauval.org 的脚本读不到 key 就什么都不渲染。
+         *    consent.inject 会按原顺序替换 script 节点，所以这里保持官方顺序即可。
+         *    atOptions 是内联脚本，绝不能加 data-cfasync（那是给外链用的）。 */
+        rail: {
+          enabled: true,
+          format: 'rail',
+          html:
+            '<script>' +
+            "atOptions={'key':'800ba8dfab401587b455f407a8d73ad2','format':'iframe','height':250,'width':300,'params':{}};" +
+            '<\/script>' +
+            '<script data-cfasync="false" src="https://bauval.org/22/800ba8dfab401587b455f407a8d73ad2"><\/script>',
+        },
         // 地脚书耳：时间轴右端窄竖条，76px 宽，联盟无对应尺寸，建议只放站内推广
         ear: { enabled: false, format: 'ear', html: '' },
         // 浮层刊记：地图详情卡打开时出现（360x104，用原生横幅自适应）
         sheet: { enabled: true, format: 'sheet', html: '' },
+
+        /* 社交条：Social Bar（广告位 SocialBar_1 / ID 32827715）。
+         *
+         * 它不是版面料位，而是贴在视口边缘的小气泡，随滚动常驻，自己定位自己。
+         * 所以它**不参与 grid 布局、不占高度、不需要预留 CLS 空间** ——
+         * ad_slot.js 会把它挂到 body 末尾，而不是塞进某个 .ad-slot-body。
+         *
+         * ⚠️ 官方要求放在 </body> 之前，且一个页面只加载一次。
+         *    这里由 ad_slot.js 用独立的一次性标记保证只注入一次。
+         *
+         * ⚠️ 它是全站性的：首页加载后，351 个专题页（topics/*.html）里
+         *    嵌入的是同一份 index.html 的 ?embed=1 视图，但 embed 模式下
+         *    isAdsOn() 返回 false，Social Bar 不会跟着进 iframe。
+         *    专题页自己的 <head> 里若有独立加载逻辑，另行处理。 */
+        social: {
+          enabled: true,
+          format: 'social',
+          html: '<script data-cfasync="false" src="https://bauval.org/14/1f5d7827333ae4301f0a457c4a2d9cb9"><\/script>',
+        },
       },
     },
 

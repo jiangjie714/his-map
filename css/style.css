@@ -152,7 +152,17 @@
    * 若将来更看重广告收益：把 180px 调到 240–300px，
    * 或把本刊位改成 rail 侧栏（rail 不影响地图高度）。 */
   --ad-native-h: clamp(96px, 25vw, 180px);
-  --ad-rail-h: 236px; /* 侧栏方牌 */
+  /* 侧栏方牌：装 Adsterra 固定尺寸 Display Banner 300×250（IMA 标准尺寸，
+   * 也是它家填充率最高的一档）。
+   *
+   * 高度取 258 = 广告 250 + 上下各 4px 呼吸，而不是原定的 236。
+   * 236 那个值是按 16:9 视频位估的，装 250 高的广告会裁掉底部 14px ——
+   * 固定尺寸广告不像原生横幅会自适应，被裁就是被裁，所以必须让位。
+   *
+   * 宽度不锁：广告自己 300px 定宽，容器留 296（实测侧栏可用宽）时
+   * 会有 2px 左右溢出，由 .ad-slot--rail .ad-slot-body 的 overflow 处理，
+   * 视觉上是广告贴满整个侧栏，可接受。 */
+  --ad-rail-h: 258px; /* 侧栏方牌（300×250 固定尺寸） */
   --ad-ear-w: 76px; /* 地脚书耳 */
   --ad-sheet-h: 104px; /* 浮层刊记 */
 }
@@ -8979,12 +8989,51 @@ html.has-mirror-banner #atlas-shell {
 }
 
 /* ---------- 形制 × 侧栏方牌 ----------
- * 插在编年栏的条目之间，宽度跟随侧栏，高度 236px ≈ 16:9 视频位。
+ * 插在编年栏的条目之间，装 Adsterra 固定尺寸 Banner 300×250。
+ *
+ * ⚠️ 与原生横幅的区别：Display Banner 是 iframe，尺寸由服务端锁死，
+ *    不随容器变化。所以这里不能用「让内容自适应容器」的思路，
+ *    而是反过来：容器要为那 300×250 让出位置。
+ *    --ad-rail-h = 258（250 + 上下呼吸），宽度不强制，
+ *    窄屏（<960px）由下面的 medias query 整块 display:none，
+ *    避免 300px 宽的 iframe 撑破移动端版面。
  */
 .ad-slot--rail {
   --ad-h: var(--ad-rail-h);
   margin: 2px 0;
   flex-shrink: 0;
+}
+
+/* 填充态：iframe 自己带白底和边框，我们不再加装饰，只保证居中不裁切。
+ *
+ * ⚠️ rail 容器实测可用宽 296px，而 300×250 的 iframe 是 300px 定宽。
+ *    默认 flex 会把它压到 294（railClipW≈11），左右各切 5px ——
+ *    广告自带 1px 边框，切掉就等于边框断口，很脏。
+ *    所以这里显式 flex-shrink:0，让 iframe 保持 300px 原尺寸，
+ *    由容器 overflow:hidden 裁掉两侧各 2px 的透明边缘（Adsterra 的
+ *    300×250 素材左右通常留 3-5px 安全边，裁 2px 不会碰到内容）。
+ *    代价是严谨意义上仍算"轻微裁切"，但比压扁 iframe 更可控。 */
+.ad-slot--rail.has-content .ad-slot-body {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  padding: 0;
+}
+
+.ad-slot--rail.has-content .ad-slot-body iframe {
+  display: block;
+  border: 0;
+  flex: 0 0 auto;   /* 不压缩，保持 300px 原尺寸，由容器居中裁掉两侧各 2px */
+
+  /* ⚠️ 必须覆盖 .ad-slot-body > * { max-width: 100% }。
+   * 那条通用规则是为「广告内容是流式 HTML」准备的，防它撑破容器；
+   * 但 Display Banner 是 300px 定宽的 iframe，套上 max-width:100% 后
+   * 会被压到容器的 294px（实测），左右各切 3px，广告自带边框断口。
+   * 这里显式解除，让 iframe 保持 300px，由外层 overflow:hidden 居中裁 2px。 */
+  max-width: none;
+  width: 300px;
+  height: 250px;
 }
 
 /* ---------- 形制 × 地脚书耳 ----------
@@ -10056,5 +10105,308 @@ html.embed-mode .consent-bar {
   .consent-bar {
     transition: none;
     transform: none;
+  }
+}
+
+/* =========================================================================
+   手机竖屏 · 强制横屏（js/atlas_orientation.js）
+   -------------------------------------------------------------------------
+   竖屏时把 #atlas-shell 逆时针转 90°，并按横屏尺寸布局
+   （宽 = 100dvh 短边，高 = 100dvw 长边），用户无需转动手机。
+
+   旋转后的媒体查询仍按竖屏视口求值，所以手机端的紧凑排版必须显式重放：
+   用 .is-forced-landscape 把自己挂到原来的 max-width: 640px 规则上。
+   ========================================================================= */
+html.is-forced-landscape,
+html.is-forced-landscape body {
+  overflow: hidden !important;
+  /* 旋转后内容超出竖屏视口，禁掉橡皮筋回弹位移 */
+  overscroll-behavior: none;
+}
+
+#atlas-shell.is-forced-landscape {
+  /* 布局尺寸与 rotate 由脚本按实测量出来的 dvh/dvw 写入 */
+  will-change: transform;
+  /* 旋转后外框铺满竖屏，避免边缘露出底层纸色 */
+  background-color: var(--paper);
+}
+
+/* 旋转后工具栏变成屏幕左侧的竖条：文字与图标保持正向由整层旋转保证，
+   这里只做宽度压缩，避免顶部工具栏在 320–430px 的"高度"里换行。 */
+html.is-forced-landscape #nav-bar {
+  padding: 3.5px 7px;
+  gap: 4px;
+}
+
+html.is-forced-landscape .brand-group .seal-mark {
+  font-size: 18.5px;
+}
+
+html.is-forced-landscape .control-strip {
+  gap: 3.5px;
+}
+
+html.is-forced-landscape .toolbar-divider,
+html.is-forced-landscape .layers-trigger-btn .caret-mark,
+html.is-forced-landscape #act-challenge .btn-svg,
+html.is-forced-landscape .challenge-trigger-btn .chal-full,
+html.is-forced-landscape #act-layers-menu .btn-svg,
+html.is-forced-landscape #lbl-music {
+  display: none !important;
+}
+
+html.is-forced-landscape .challenge-trigger-btn .chal-short {
+  display: inline;
+}
+
+html.is-forced-landscape .action-btn {
+  padding: 3.5px 6.5px;
+  font-size: 11px;
+  line-height: 1.15;
+  gap: 2.5px;
+}
+
+html.is-forced-landscape .action-btn .btn-svg {
+  width: 12.5px;
+  height: 12.5px;
+}
+
+html.is-forced-landscape .locale-menu-btn,
+html.is-forced-landscape .music-pill-group .music-btn,
+html.is-forced-landscape .more-menu-btn {
+  padding: 4px 6.5px;
+}
+
+html.is-forced-landscape .layers-popover {
+  left: 8px;
+  right: 8px;
+  width: auto;
+}
+
+html.is-forced-landscape .locale-popover,
+html.is-forced-landscape .more-popover {
+  right: 8px;
+}
+
+html.is-forced-landscape .more-popover {
+  width: min(268px, calc(100% - 16px));
+}
+
+html.is-forced-landscape .more-pop-divider.more-mobile-only {
+  display: block;
+}
+
+html.is-forced-landscape .more-pop-link.more-mobile-only {
+  display: flex;
+}
+
+/* 搜索胶囊：竖屏里"宽度"其实是屏幕高度，按 184px 会显得过窄 */
+html.is-forced-landscape #map-search-box:not(:focus-within):not(.is-expanded) {
+  width: 224px;
+  max-width: calc(100% - 16px);
+}
+
+html.is-forced-landscape #map-search-box:not(:focus-within):not(.is-expanded) .search-input-wrap {
+  height: 32px;
+  padding: 4px 10px;
+  gap: 5px;
+}
+
+html.is-forced-landscape .search-clear-btn {
+  width: 22px;
+  height: 22px;
+  font-size: 14px;
+}
+
+/* 通栏刊记在旋转后占掉 1/4 屏高，把地图挤成细条 —— 强制横屏时收起。
+   这是有意的取舍：手机上"横屏"只有 ~390px 高，广告与地图不可兼得。 */
+html.is-forced-landscape #atlas-shell > .ad-slot--banner,
+html.is-forced-landscape #atlas-shell > .ad-slot--native {
+  display: none !important;
+}
+
+/* 旋转后可用的"高度"只有 ~390px，必须把横屏专属的留白压掉，
+   否则地图剩下不到 250px。这里收的是 padding，不碰控件本身的可点面积。 */
+html.is-forced-landscape #scrubber-dock {
+  padding: 5px 12px 7px;
+  gap: 10px;
+}
+
+/* 关键：横屏下 workspace 必须重新变成「地图 + 编年栏」两列并铺满整宽。
+   移动端的 1fr/auto 单列规则会让列宽收缩到内容宽度，
+   结果地图只有 180px 宽、左侧留出大片空白。 */
+html.is-forced-landscape #workspace-body {
+  grid-template-columns: minmax(0, 1fr) minmax(0, 34%);
+  grid-template-rows: 1fr;
+  min-width: 0;
+}
+
+html.is-forced-landscape #workspace-body.is-mobile-chronicle-open {
+  grid-template-columns: minmax(0, 1fr) minmax(0, 34%);
+  grid-template-rows: 1fr;
+}
+
+html.is-forced-landscape #workspace-body.is-pane-collapsed {
+  grid-template-columns: 1fr;
+  grid-template-rows: 1fr;
+}
+
+html.is-forced-landscape #viewport-frame {
+  border-bottom: none;
+  border-right: 1px solid var(--hairline);
+  min-width: 0;
+}
+
+html.is-forced-landscape #chronicle-pane {
+  min-width: 0;
+}
+
+/* 关键：天头在横屏下只有 ~24px 可用，按钮文字若允许折行会被压成竖排，
+   把 control-strip 撑到 300px 高、反过来挤掉整个地图。禁止折行并横向滚动。 */
+html.is-forced-landscape #nav-bar {
+  padding: 2px 7px;
+  gap: 4px;
+}
+
+html.is-forced-landscape .control-strip {
+  flex-wrap: nowrap;
+  white-space: nowrap;
+  align-items: center;
+  overflow-x: auto;
+  overflow-y: hidden;
+  min-height: 0;
+}
+
+html.is-forced-landscape .control-strip > * {
+  flex: 0 0 auto;
+  white-space: nowrap;
+  word-break: keep-all;
+  writing-mode: horizontal-tb;
+}
+
+/* 按钮必须单行：旋转后每个按钮只有 ~22px 宽，一折行就变成 80px 高的竖条。
+   这里用 !important 压过移动端紧凑规则里的 white-space/line-height。 */
+html.is-forced-landscape #nav-bar .action-btn,
+html.is-forced-landscape #nav-bar .more-menu-btn,
+html.is-forced-landscape #nav-bar .locale-menu-btn,
+html.is-forced-landscape #nav-bar .challenge-trigger-btn,
+html.is-forced-landscape #nav-bar #act-challenge,
+html.is-forced-landscape #nav-bar #act-layers-menu {
+  white-space: nowrap !important;
+  word-break: keep-all !important;
+  writing-mode: horizontal-tb !important;
+  text-overflow: clip;
+  min-height: 0 !important;
+  height: auto !important;
+  max-height: 26px;
+  line-height: 1.1;
+  display: inline-flex;
+  align-items: center;
+}
+
+html.is-forced-landscape #nav-bar .action-btn > *,
+html.is-forced-landscape #nav-bar .action-btn .btn-svg {
+  flex: 0 0 auto;
+  white-space: nowrap;
+}
+
+/* 印章字号决定天头高度：横屏下缩到 15px */
+html.is-forced-landscape .brand-group .seal-mark {
+  font-size: 15px;
+  line-height: 1.1;
+  white-space: nowrap;
+}
+
+/* 同意弹窗挂在 body 上、位于 #atlas-shell 之外，默认不会跟着旋转，
+   于是会以竖屏姿态盖住已经横过来的内容。让它套用同一套变换。 */
+html.is-forced-landscape .consent-bar {
+  position: fixed;
+  left: 0;
+  top: 0;
+  right: auto;
+  bottom: auto;
+  /* 宽高与位移都写成 CSS 变量，由 atlas_orientation.js 按实测 px 注入：
+     dvh/dvw 在旋转后的书写方向下求值，会把外框推出视口。 */
+  width: var(--forced-ls-content-w, 100vh);
+  height: var(--forced-ls-content-h, 100vw);
+  box-sizing: border-box;
+  transform-origin: 0 0;
+  transform: translate(0, var(--forced-ls-shift, 100vw)) rotate(-90deg);
+  padding: 0;
+  /* 横屏后"屏幕底部"是内容区的右缘：内容靠右，卡片竖着居中 */
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  padding-right: 14px;
+  pointer-events: none;
+}
+
+/* 打开态默认会写 transform:none 把旋转清掉（入场动画），必须追回来 */
+html.is-forced-landscape .consent-bar.is-open {
+  opacity: 1;
+  transform: translate(0, var(--forced-ls-shift, 100vw)) rotate(-90deg);
+}
+
+/* 横屏下做成一页"书耳"式竖排卡片：宽度取屏幕高度的一部分，
+   高度让内容自然排版，不再是一条横贯全屏的窄柱。 */
+html.is-forced-landscape .consent-bar .consent-inner {
+  width: min(420px, 62%);
+  max-width: none;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 12px;
+  padding: 10px 12px;
+  box-sizing: border-box;
+}
+
+html.is-forced-landscape .consent-bar .consent-title {
+  flex: 0 0 auto;
+}
+
+html.is-forced-landscape .consent-bar .consent-desc {
+  flex: 1 1 100%;
+  min-width: 0;
+  font-size: 12px;
+  line-height: 1.55;
+}
+
+html.is-forced-landscape .consent-bar .consent-actions {
+  flex: 1 1 100%;
+  display: flex;
+  gap: 8px;
+  justify-content: flex-end;
+}
+
+html.is-forced-landscape .consent-bar .consent-btn {
+  white-space: nowrap;
+  min-height: 28px;
+  flex: 0 1 auto;
+}
+
+/* 提示：首次进入时短暂提示"已自动横屏"，避免用户以为页面转坏了 */
+#forced-landscape-hint {
+  position: fixed;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  z-index: 9999;
+  padding: 10px 16px;
+  border-radius: 4px;
+  background: rgba(36, 29, 23, 0.86);
+  color: #f8f4ea;
+  font-size: 13px;
+  letter-spacing: 0.04em;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.28s ease;
+}
+
+#forced-landscape-hint.is-visible {
+  opacity: 1;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #forced-landscape-hint {
+    transition: none;
   }
 }

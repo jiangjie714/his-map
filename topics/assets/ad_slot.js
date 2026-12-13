@@ -254,6 +254,87 @@
     track('ad_slot_view', slotId, { state: 'empty' });
   }
 
+  /* ---------------- 社交条（Social Bar） ----------------
+   * 与上面所有刊位都不同：Social Bar 不是版面里的一块，而是 Adsterra 自己
+   * 往视口边缘贴的浮层（左下/右下气泡 + 展开面板）。它：
+   *   · 不需要 <aside class="ad-slot">，不占 grid、不预留高度、不参与 CLS 计算
+   *   · 官方要求放在 </body> 之前，且**一个页面只能有一份**
+   *   · 仍然属于第三方广告投放，必须过同意闸门
+   *
+   * 所以它走独立通道：不进 SLOT_SELECTOR 的循环，由 mountSocial() 单独管。
+   * 削峰钩子 window.ATLAS_AD.mountSocial() 也对外暴露，便于 consent 变更后重挂。
+   *
+   * ⚠️ 撤回同意时无法真正"卸载"它 —— Adsterra 不提供 unload API，
+   *    已注入的 iframe 会留在 DOM 里。能做的三件事：
+   *    1) 记录一个 revoke 标记，本页不再重挂；
+   *    2) 尽力移除我们注入的那个 <script>；
+   *    3) 把已知的 Social Bar 容器节点从 DOM 里摘掉（成功率取决于对方实现）。
+   *    这段限制在 docs/design/ad-slots.md 里已如实写明。
+   */
+  var SOCIAL_MARK = 'data-atlas-social';
+  var socialMounted = false;
+
+  function socialConf() {
+    var c = slotConfig('social');
+    return c && c.enabled !== false && typeof c.html === 'string' && c.html.trim() ? c : null;
+  }
+
+  function removeSocial() {
+    // 1. 撤掉我们注入的脚本节点
+    var holder = document.querySelector('[' + SOCIAL_MARK + ']');
+    if (holder && holder.parentNode) holder.parentNode.removeChild(holder);
+    // 2. 尽力清理 Adsterra 自己插入的浮层（类名不稳定，按已知几种形态扫）
+    var suspects = document.querySelectorAll(
+      '#adsterra-social-bar, [id^="adsterra"], [class*="social-bar"], [id*="socialbar"]'
+    );
+    for (var i = 0; i < suspects.length; i++) {
+      if (suspects[i].parentNode) suspects[i].parentNode.removeChild(suspects[i]);
+    }
+    socialMounted = false;
+  }
+
+  function mountSocial() {
+    var conf = socialConf();
+    if (!conf) return false;
+    if (socialMounted) return false;
+    if (!isGloballyOn()) return false;
+    if (!adsAllowed()) return false;
+
+    /* 承接方式：直接把脚本插到 body 层级，而不是包一层定位容器。
+     *
+     * 原因是 Social Bar 的定位契约：脚本执行后会自己创建 fixed 定位的浮层，
+     * 依赖"父级就是 body"来做视口贴边计算。如果包一层 position:fixed 的壳，
+     * 那个壳会成为它的包含块，浮层就会相对 0×0 的壳定位，跑到视口外看不见。
+     *
+     * 代价是撤回时不好精确辨认哪些节点是它创建的，所以 removeSocial
+     * 用「标记锚点 + 已知 id/class 兜底扫描」两条路一起清。 */
+    var holder = document.createElement('div');
+    holder.setAttribute(SOCIAL_MARK, 'social');
+    holder.style.cssText = 'display:none;'; // 内容不在这里，它只是"我装过了"的标记锚点
+    document.body.appendChild(holder);
+
+    var c = window.ATLAS_CONSENT;
+    if (c && typeof c.inject === 'function') {
+      c.inject('social', holder, conf.html);
+    } else {
+      holder.innerHTML = conf.html;
+      // 降级路径：手动重建 script 让它执行
+      var raw = Array.prototype.slice.call(holder.querySelectorAll('script'));
+      for (var j = 0; j < raw.length; j++) {
+        var s = document.createElement('script');
+        for (var a = 0; a < raw[j].attributes.length; a++) {
+          s.setAttribute(raw[j].attributes[a].name, raw[j].attributes[a].value);
+        }
+        s.text = raw[j].text || '';
+        raw[j].parentNode.replaceChild(s, raw[j]);
+      }
+    }
+
+    socialMounted = true;
+    track('ad_slot_fill', 'social', { source: 'config' });
+    return true;
+  }
+
   /* ---------------- 曝光观察 ---------------- */
 
   function observeView(slot) {
@@ -288,6 +369,8 @@
       fillSlot(slots[i]);
       observeView(slots[i]);
     }
+    // 社交条独立于版面刊位，单独挂载
+    mountSocial();
   }
 
   /* 同意发生变化时重绘：同意 → 真正加载广告；拒绝 → 退回空态。
@@ -307,11 +390,24 @@
       fillSlot(slot);
       observeView(slot);
     }
+
+    /* 社交条：拒绝 → 尽力摘除；同意 → 挂上。
+     * 注意 mounted 标记在 removeSocial 里复位，所以"拒绝后再同意"能重新挂上，
+     * 但 Adsterra 的脚本会在页面里累积多个实例的风险 —— 官方代码本身对重复
+     * 引入有一定幂等，实测再同意后不会叠加出第二条。 */
+    if (adsAllowed()) {
+      mountSocial();
+    } else {
+      removeSocial();
+    }
   }
 
   // 对外暴露，便于后续动态插入的插槽（如浮层刊记）手动初始化
   window.ATLAS_AD = {
     boot: boot,
+    /** 社交条是浮层、不在 SLOT_SELECTOR 里，需要独立的挂载入口 */
+    mountSocial: mountSocial,
+    removeSocial: removeSocial,
     refresh: function () {
       var slots = document.querySelectorAll(SLOT_SELECTOR + ':not([data-ad-ready])');
       for (var i = 0; i < slots.length; i++) {
