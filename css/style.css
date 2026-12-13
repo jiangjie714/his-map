@@ -46,6 +46,11 @@
      避免任何旧选择器残留体积投影。 */
   --card-shadow: 0 0 0 1px rgba(36, 29, 23, 0.07);
 
+  /* 移动端书页带（天头 / 边栏 / 地脚）的不透明纸底。
+   * 小屏时为压住地图细节把这三处提到近不透明；必须随主题走，
+   * 硬编码浅色会让暗黑主题的字（也变浅）彻底看不见。 */
+  --chrome-surface: rgba(243, 238, 228, 0.96);
+
   /* 圆角 scale */
   --r-0: 0;
   --r-1: 2px;
@@ -136,22 +141,22 @@
   --ad-banner-h: 62px; /* 天内通栏（旧固定尺寸形制，保留以兼容） */
   /* 天内通栏 · 原生横幅：Adsterra Native Banner 是 4:1 响应式，高度随宽度走。
    *
-   * ⚠️ 这是一个刻意的妥协，改动前请读完整段。
+   * ⚠️ 改动前请读完整段。
    * 站点的 #atlas-shell 是 100dvh 的网格，广告撑多少、地图就让多少。
-   * 4:1 在 1440px 宽下应为 360px，等于占掉 900px 高屏的 40% —— 地图会没地方放。
-   * 所以宽屏封顶 180px，代价是 Adsterra 的 4 张原生卡只露出上部，图注被裁。
-   * 图注是原生广告点击率的关键，被裁等于 CPM 打折。
-   * 这是"地图优先"的选择，不是实现缺陷。
    *
-   * 换算：
-   *   320px → 96px（下限，比例 3.3:1）
-   *   390px → 98px（4:1，手机端完整）
-   *   720px → 180px（4:1 临界点，此处内容仍完整）
-   *   ≥720px → 180px（封顶，比例逐渐变扁）
+   * 历史：最早是**满宽 + 封顶 180px**，1440px 下 4:1 本该 360px 却被封到 180，
+   * 比例变成 8:1，原生卡的图注被裁、既难看又亏 CPM。
    *
-   * 若将来更看重广告收益：把 180px 调到 240–300px，
-   * 或把本刊位改成 rail 侧栏（rail 不影响地图高度）。 */
-  --ad-native-h: clamp(96px, 25vw, 180px);
+   * 现在：**宽度让位，比例守住，高度真的减半**。
+   * 广告位限宽 360（居中），aspect-ratio 4:1 自动得高 90 ——
+   * 正是旧版 180px 的一半，地图拿回 90px。比例仍是 4:1，内容不裁。
+   *   视口 >400px → 360×90
+   *   视口 ≤400px → 满宽（手机 390 → 98，与旧版持平，再窄就 25vw）
+   * 两侧露出纸面，读作一条居中的榜文条幅，而不是压在书页顶的一条色带。 */
+  --ad-native-w: 360px;
+  /* 地图区最小高度：广告出现时如果放不下，压缩广告而不是地图。
+     桌面 60vh、矮屏（<720px 高）退到 56vh，手机上给 62vh 保证横屏观感。 */
+  --map-min-h: 60vh;
   /* 侧栏方牌：装 Adsterra 固定尺寸 Display Banner 300×250（IMA 标准尺寸，
    * 也是它家填充率最高的一档）。
    *
@@ -263,8 +268,11 @@ h2 {
   grid-template-columns: minmax(0, 1fr);
   /* 语义化行绑定：不靠 DOM 顺序数行数，而是把每个区域显式命名。
      这样任何一个刊位被移除（关闭/关停/嵌入模式），其余区域都不会错位 ——
-     早先用 4 个 auto/1fr 的位置顺序写法，关掉通栏后地脚会被挤成 0 高。 */
-  grid-template-rows: auto auto minmax(0, 1fr) auto;
+     早先用 4 个 auto/1fr 的位置顺序写法，关掉通栏后地脚会被挤成 0 高。
+     adhead 用 minmax(0, auto)：广告要报到的是自身内容高，但可以被压到 0。
+     body 用 minmax(var(--map-min-h), 1fr)：地图保底不低于该高度，
+     空间不够时由上一行的 auto 先让步 —— 不能让广告决定地图还剩多少。 */
+  grid-template-rows: auto minmax(0, auto) minmax(var(--map-min-h), 1fr) auto;
   grid-template-areas:
     'head'
     'adhead'
@@ -937,7 +945,8 @@ html.is-embed .share-view-btn {
   position: relative;
   min-width: 0;
   overflow: hidden;
-  background: #e1e6e1;
+  /* 海面底色：跟随主题的 --water-fill，暗黑主题下不会在边缘闪出浅色 */
+  background: var(--water-fill);
   border-right: 1px solid var(--hairline);
 }
 
@@ -4550,6 +4559,13 @@ html[lang="en"] .genealogy-list li {
 }
 
 @media (max-width: 640px) {
+  /* 手机上"地图最小高度"不能按 60vh 算：屏高 844 时 60vh = 506，
+     加上天头/地脚/广告早就溢出，网格会把地图压回原样。
+     取 46vh（约 388px）—— 仍明显大于广告的 98px，用户一眼能看出地图是主体，
+     同时给天头（55）+ 地脚（91）+ 广告（98）留足 244px 空间。 */
+  #atlas-shell {
+    --map-min-h: 46vh;
+  }
   #nav-bar {
     padding: 3.5px 7px;
     gap: 4px;
@@ -6064,7 +6080,7 @@ html[lang="en"] #act-toggle-pane .tp-label {
   #workspace-body:not(.is-mobile-chronicle-open) #chronicle-pane.has-mobile-peek {
     padding: 6px 10px 7px;
     gap: 4px;
-    background: #faf5ea;
+    background: var(--chrome-surface);
     border-top: 1px solid rgba(184, 67, 44, 0.28);
   }
 
@@ -6638,13 +6654,15 @@ html[lang="en"] #act-toggle-pane .tp-label {
     stroke-width: 0.62;
   }
 
-  /* Boost UI surface contrast on mobile chrome */
+  /* Boost UI surface contrast on mobile chrome.
+   * 颜色必须走 --chrome-surface：小屏三处书页带在暗黑/竹影主题下也要
+   * 与主题字色成对，写死浅色会造成浅底浅字（强制横屏时尤其明显）。 */
   #nav-bar,
   #chronicle-pane {
-    background: rgba(243, 238, 228, 0.96);
+    background: var(--chrome-surface);
   }
   #scrubber-dock {
-    --scrubber-surface: rgba(243, 238, 228, 0.96);
+    --scrubber-surface: var(--chrome-surface);
   }
 }
 
@@ -8914,17 +8932,67 @@ html.has-mirror-banner #atlas-shell {
  * 这样它读起来是"书页顶部的界栏"，而不是一张贴上去的卡片。
  */
 .ad-slot--native {
-  --ad-h: var(--ad-native-h);
+  /* 高度交给 aspect-ratio 从限宽后的宽度推。
+   * 之前用 --ad-h(min-height) 是"满宽定高"的思路，限宽后它就变成
+   * 硬性高度，限宽的意义全废 —— 宽度收窄了、高度没跟着降。
+   * 这里把 min-height 让位给 aspect-ratio: 4/1，高 = 宽/4，
+   * 360 宽 → 90 高，正是旧版 180 的一半。 */
+  --ad-h: 0;
+  aspect-ratio: 4 / 1;
+  width: 100%;
+  /* 空态不吃限宽：没有内容撑着的窄条会读作"标签"而不是"版面"，
+     满宽 + 4:1 在 1440 下是 360px 高，太占地方。
+     所以空态改用固定 90px 的矮通栏（见下），有内容时才走 4:1 限宽。 */
   margin: 0;
-  border-left: none;
-  border-right: none;
-  border-top: none;
-  border-bottom: 1px solid var(--ad-border);
+  border: none;
   box-shadow: none;
+}
+
+/* 空态：满宽、固定 90px 矮通栏。没有广告内容时，"版面感"来自通栏本身，
+   缩成 360 宽的小方块只会显得漏排。90px 也正好是旧版的一半。 */
+.ad-slot--native.ad-slot--empty {
+  aspect-ratio: auto;
+  height: 90px;
+  border-bottom: 1px solid var(--ad-border);
+}
+
+/* 有内容：限宽 360 居中，4:1 保住 Adsterra 原生卡的完整图注，
+   高度随之落到 90。两侧露出纸面，读作一条居中的榜文。 */
+.ad-slot--native.has-content {
+  max-width: var(--ad-native-w);
+  margin-inline: auto;
+  /* 限宽后必须自带左右界框，否则悬在纸面上一片空白，读作"没渲染完"。 */
+  border: 1px solid var(--ad-border);
+  border-bottom: none;
+}
+
+/* 满宽的底界线：有内容时限宽居中，靠伪元素把界栏补回通栏宽度，
+   否则书页顶部的界栏会在广告两侧断掉，观感像漏了一截。
+   空态本来就是满宽，不需要补。 */
+.ad-slot--native.has-content::after {
+  content: '';
+  position: absolute;
+  left: 50%;
+  bottom: 0;
+  width: 100vw;
+  transform: translateX(-50%);
+  height: 1px;
+  background: var(--ad-border);
+  pointer-events: none;
 }
 
 .ad-slot--native::before {
   inset: 3px 3px 3px 3px;
+}
+
+/* 限宽（有内容）时广告位两侧露出纸面，而 .ad-slot 自带 --ad-surface 底色，
+ * 会在中间形成一个孤立的色块。只对有内容的态做两端淡出；
+ * 空态是满宽通栏，保持完整底色即可。 */
+.ad-slot--native.has-content {
+  background-color: transparent;
+  background-image:
+    linear-gradient(to right, transparent, var(--ad-surface) 8%, var(--ad-surface) 92%, transparent),
+    var(--paper-grain);
 }
 
 /* 原生横幅内部是 Adsterra 自己的网格，别让它被我们的 flex 居中规则压扁 */
@@ -8934,26 +9002,33 @@ html.has-mirror-banner #atlas-shell {
   overflow: hidden;
 }
 
-/* 空态：原生横幅的高度是 clamp 出来的，牌记装饰跟着变高。
- * 三条处理让 180px 的空白读作"版心留白"而不是"漏版"：
- *  1) 上下各一道淡界格，把它切成"一栏批注区"，有明确的边界感；
- *  2) 斜纹加密一档（原本只对 .ad-slot--empty 生效，这里叠一层）；
- *  3) 竖界格拉长到 44px，在 180px 高度里不至于像两根断掉的短线。 */
+/* 窄屏让广告位满宽：360px 在 320–400px 的手机上已无余量，
+   再硬撑定宽会溢出。满宽后由 aspect-ratio 自动得高 ≈ 屏宽/4。 */
+@media (max-width: 400px) {
+  .ad-slot--native {
+    max-width: 100%;
+  }
+}
+
+/* 空态：广告位限宽到 360×90 后，原先为 180px 高设计的装饰全部失配：
+ * 44px 的竖界格在一半高度里成了两根撑满的柱子，上下双界格线也挤在一起。
+ * 重做一版 90px 专用：单横界格居中、竖界格缩到 26px、斜纹再淡一档。
+ * 两侧露出的纸面本来就是留白，不另做装饰 —— 越描越像"没铺满"。 */
 .ad-slot--native.ad-slot--empty .ad-slot-body {
-  /* 上下双界格：用两条 1px 的渐变线，两端淡出，像书页的界栏 */
   background-image:
-    repeating-linear-gradient(135deg, rgba(36, 29, 23, 0.018) 0 1px, transparent 1px 7px),
-    linear-gradient(to right, transparent, var(--hairline) 18%, var(--hairline) 82%, transparent),
-    linear-gradient(to right, transparent, var(--hairline) 18%, var(--hairline) 82%, transparent);
-  background-size: 100% 100%, 100% 1px, 100% 1px;
-  background-position: 0 0, 0 22%, 0 78%;
-  background-repeat: no-repeat, no-repeat, no-repeat;
+    repeating-linear-gradient(135deg, rgba(36, 29, 23, 0.014) 0 1px, transparent 1px 8px),
+    linear-gradient(to right, transparent, var(--hairline) 22%, var(--hairline) 78%, transparent);
+  background-size: 100% 100%, 100% 1px;
+  background-position: 0 0, 0 50%;
+  background-repeat: no-repeat, no-repeat;
 }
 
 .ad-slot--native.ad-slot--empty .ad-slot-hint {
   display: flex;
   align-items: center;
-  gap: 14px;
+  gap: 10px;
+  font-size: 10.5px;
+  letter-spacing: 0.12em;
 }
 
 .ad-slot--native.ad-slot--empty .ad-slot-hint::before,
@@ -8961,7 +9036,7 @@ html.has-mirror-banner #atlas-shell {
   content: '';
   display: block;
   width: 1px;
-  height: 44px;
+  height: 26px;
   background: linear-gradient(
     to bottom,
     transparent,
@@ -9495,6 +9570,9 @@ html.theme-dark {
   --ad-border: rgba(236, 226, 205, 0.2);
   --ad-tone: rgba(236, 226, 205, 0.66);
   --ad-surface: rgba(32, 27, 21, 0.55);
+
+  /* 移动端书页带 → 夜墨（与浅色字成对，避免浅底浅字） */
+  --chrome-surface: rgba(32, 27, 21, 0.96);
 }
 
 /* 暗底：晕渲再让一层（更透，夜墨透上来） */
@@ -9534,6 +9612,18 @@ html.theme-dark .toolbar-divider {
     rgba(217, 75, 43, 0.42) 72%,
     transparent
   );
+}
+/* 暗底：⋯ / 分享按钮的 hover、按下态原本是白纸底，暗黑主题下会闪白 */
+html.theme-dark .more-menu-btn:hover,
+html.theme-dark .share-view-btn:hover,
+html.theme-dark .share-view-btn.is-shared {
+  background: rgba(236, 226, 205, 0.08);
+  color: var(--text-main);
+}
+html.theme-dark .more-menu-btn.is-active {
+  background: rgba(236, 226, 205, 0.1) !important;
+  color: var(--cinnabar) !important;
+  border-color: rgba(217, 75, 43, 0.4) !important;
 }
 /* 暗底：浮签/浮层文字亮色 */
 html.theme-dark #milestone-balloon,
@@ -9618,6 +9708,9 @@ html.theme-bamboo {
   --ad-border: rgba(33, 42, 35, 0.18);
   --ad-tone: rgba(33, 42, 35, 0.62);
   --ad-surface: rgba(246, 249, 243, 0.6);
+
+  /* 移动端书页带 → 竹纸 */
+  --chrome-surface: rgba(246, 249, 243, 0.96);
 }
 
 /* 竹影层：固定于壳层之下（z-index:0），竹竿 + 竹叶平铺全屏 */
@@ -10111,8 +10204,9 @@ html.embed-mode .consent-bar {
 /* =========================================================================
    手机竖屏 · 强制横屏（js/atlas_orientation.js）
    -------------------------------------------------------------------------
-   竖屏时把 #atlas-shell 逆时针转 90°，并按横屏尺寸布局
+   竖屏时把 #atlas-shell 顺时针转 90°，并按横屏尺寸布局
    （宽 = 100dvh 短边，高 = 100dvw 长边），用户无需转动手机。
+   顺时针是横屏的通行方向：用户逆时针转手机（右手侧朝上）即可正读。
 
    旋转后的媒体查询仍按竖屏视口求值，所以手机端的紧凑排版必须显式重放：
    用 .is-forced-landscape 把自己挂到原来的 max-width: 640px 规则上。
@@ -10129,9 +10223,14 @@ html.is-forced-landscape body {
   will-change: transform;
   /* 旋转后外框铺满竖屏，避免边缘露出底层纸色 */
   background-color: var(--paper);
+  /* 旋转后"高度"其实是竖屏宽度（约 390px），不能再按 100vh 系比例留白：
+     --map-min-h 的 46vh 在 844 竖屏上算得 388px，会把地脚时间轴挤出内容框。
+     地图行改由 1fr 吃剩余空间（约 243px），天头 + 地图 + 地脚正好铺满。 */
+  --map-min-h: 0px;
 }
 
-/* 旋转后工具栏变成屏幕左侧的竖条：文字与图标保持正向由整层旋转保证，
+/* 顺时针旋转后工具栏落在屏幕右缘（用户逆时针横握手机时正好在视觉顶部）：
+   文字与图标保持正向由整层旋转保证，
    这里只做宽度压缩，避免顶部工具栏在 320–430px 的"高度"里换行。 */
 html.is-forced-landscape #nav-bar {
   padding: 3.5px 7px;
@@ -10331,7 +10430,7 @@ html.is-forced-landscape .consent-bar {
   height: var(--forced-ls-content-h, 100vw);
   box-sizing: border-box;
   transform-origin: 0 0;
-  transform: translate(0, var(--forced-ls-shift, 100vw)) rotate(-90deg);
+  transform: translate(var(--forced-ls-shift-x, 100vw), 0) rotate(90deg);
   padding: 0;
   /* 横屏后"屏幕底部"是内容区的右缘：内容靠右，卡片竖着居中 */
   display: flex;
@@ -10344,7 +10443,7 @@ html.is-forced-landscape .consent-bar {
 /* 打开态默认会写 transform:none 把旋转清掉（入场动画），必须追回来 */
 html.is-forced-landscape .consent-bar.is-open {
   opacity: 1;
-  transform: translate(0, var(--forced-ls-shift, 100vw)) rotate(-90deg);
+  transform: translate(var(--forced-ls-shift-x, 100vw), 0) rotate(90deg);
 }
 
 /* 横屏下做成一页"书耳"式竖排卡片：宽度取屏幕高度的一部分，
@@ -10385,9 +10484,10 @@ html.is-forced-landscape .consent-bar .consent-btn {
 
 /* 提示：首次进入时短暂提示"已自动横屏"，避免用户以为页面转坏了 */
 #forced-landscape-hint {
+  /* 靠内容区左上，避开首次进入时停在右下的同意卡 */
   position: fixed;
-  left: 50%;
-  top: 50%;
+  left: 30%;
+  top: 26%;
   transform: translate(-50%, -50%);
   z-index: 9999;
   padding: 10px 16px;
@@ -10409,4 +10509,146 @@ html.is-forced-landscape .consent-bar .consent-btn {
   #forced-landscape-hint {
     transition: none;
   }
+}
+
+/* =========================================================================
+   站内导览（首页天头「导览」入口）
+   -------------------------------------------------------------------------
+   「关于本站」里的玩法、图志、声明等内容不再深埋，收进天头一个入口：
+   两列目录 + 分组标题，宽度可控，不给导航再塞一排按钮。
+   ========================================================================= */
+.guide-menu-btn .caret-mark {
+  font-size: 10px;
+  opacity: 0.75;
+  transition: transform 0.15s ease;
+}
+
+.guide-menu-btn.is-active .caret-mark {
+  transform: rotate(180deg);
+}
+
+.guide-popover {
+  /* 两列目录：约 460px 时每列 210px，标题单行放得下；
+     窄屏退成一列，宽度随视口收。 */
+  width: min(460px, calc(100vw - 24px));
+  padding: 8px 10px 10px;
+  gap: 0;
+}
+
+.guide-pop-head {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  padding: 2px 4px 8px;
+  margin-bottom: 4px;
+  border-bottom: 1px solid var(--hairline);
+}
+
+.guide-pop-title {
+  font-family: var(--serif-stack);
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  color: var(--text-main);
+  white-space: nowrap;
+}
+
+.guide-pop-sub {
+  font-size: 10.5px;
+  letter-spacing: 0.06em;
+  color: var(--text-muted);
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.guide-pop-groups {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 2px 10px;
+}
+
+.guide-pop-group {
+  min-width: 0;
+}
+
+.guide-pop-group + .guide-pop-group {
+  /* 第二列起左侧一道极淡的分栏线：目录的"界行"，不是卡片 */
+  border-left: 1px solid var(--hairline);
+  padding-left: 6px;
+}
+
+.guide-pop-group-title {
+  font-size: 10.5px;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  color: var(--text-muted);
+  padding: 6px 8px 3px;
+}
+
+.guide-popover .more-pop-link {
+  padding: 6px 8px;
+  gap: 8px;
+}
+
+.guide-popover .more-link-title {
+  font-size: 12.5px;
+  font-weight: 500;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+@media (max-width: 520px) {
+  .guide-popover {
+    width: calc(100vw - 24px);
+  }
+  .guide-popover .guide-pop-groups {
+    grid-template-columns: 1fr;
+  }
+  .guide-popover .guide-pop-group + .guide-pop-group {
+    border-left: none;
+    padding-left: 0;
+    border-top: 1px solid var(--hairline);
+    margin-top: 3px;
+  }
+}
+
+/* 强制横屏：视口宽高互换，100vw 是内容"高度"，不能拿来限宽。
+   宽度按天头（内容宽 844）算，仍保留两列。 */
+html.is-forced-landscape .guide-popover {
+  right: 8px;
+  width: min(560px, calc(100% - 16px));
+  max-width: none;
+  /* 小屏横屏内容高只有 ~360px：限高后可滚，避免最后一组被壳层裁掉 */
+  max-height: calc(var(--forced-ls-content-h, 390px) - 66px);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
+html.is-forced-landscape .guide-popover .guide-pop-groups {
+  grid-template-columns: 1fr 1fr;
+}
+
+/* 横屏内容高有限：目录只留标题（分组标题已交代语境），一屏放下不滚动 */
+html.is-forced-landscape .guide-popover .more-link-sub {
+  display: none;
+}
+
+html.is-forced-landscape .guide-popover .more-pop-link {
+  padding: 5px 8px;
+}
+
+html.is-forced-landscape .guide-popover .guide-pop-group + .guide-pop-group {
+  border-left: 1px solid var(--hairline);
+  padding-left: 6px;
+  border-top: none;
+  margin-top: 0;
+}
+
+/* 横屏下搜索结果也按 52vh(=439px) 撑高会溢出内容框（只有 ~390px）。
+   压到内容高度减去输入框与留白。 */
+html.is-forced-landscape .search-results-list {
+  max-height: calc(var(--forced-ls-content-h, 390px) - 64px);
 }

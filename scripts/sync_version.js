@@ -41,6 +41,8 @@ const STATIC_TAG_ASSETS = [
   'brand.config.js',
   'js/china_geo_data.js',
   'js/atlas_boot.js',
+  // 强制横屏运行时：app.js 构造期就读它的全局，改方向/坐标必须让缓存失效
+  'js/atlas_orientation.js',
   'js/map_data.js',
   'js/lore_core.js',
   'js/atlas_track.js',

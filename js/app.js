@@ -1369,11 +1369,28 @@
     }
 
     _getViewportAspect() {
+      const forcedLandscape =
+        typeof AtlasOrientation !== 'undefined' && AtlasOrientation.isActive();
       if (this.svg && typeof this.svg.getBoundingClientRect === 'function') {
         const r = this._cameraViewportRect || this._getUnscaledSvgRect();
         if (r && r.width > 40 && r.height > 40) {
           this._cameraViewportRect = r;
-          return Math.max(0.65, Math.min(1.45, r.height / r.width));
+          const aspect = r.height / r.width;
+          // 0.65 下限是给竖屏地图的：竖屏视口比地图本身更"立"，不加下限会让
+          // 屋漏偏逢连阴雨地裁掉南北。强制横屏的视口是真的横（约 0.44），
+          // 再加下限反而把相机撑成竖的，与视口形状不匹配。
+          return forcedLandscape ? aspect : Math.max(0.65, Math.min(1.45, aspect));
+        }
+      }
+      // 构造期 this.svg 还没绑定，量不到真实矩形。强制横屏下 innerWidth/innerHeight
+      // 仍是竖屏值，走下面的竖屏兜底会得到 1.24 这个竖相机比例，与横视口对不上，
+      // 于是改用旋转后的内容尺寸估算：内容高 = 竖屏 innerWidth，地图区再扣掉
+      // 顶部工具栏与底部时间轴（移动端布局里约占 38%）。
+      if (forcedLandscape) {
+        const contentW = window.innerHeight || 0; // 旋转后内容宽
+        const contentH = window.innerWidth || 0; // 旋转后内容高
+        if (contentW > 0 && contentH > 0) {
+          return Math.max(0.2, Math.min(0.75, (contentH * 0.62) / contentW));
         }
       }
       if (typeof window !== 'undefined' && window.innerWidth < window.innerHeight) {
@@ -1384,6 +1401,15 @@
 
     _getDefaultCamera() {
       if (typeof window !== 'undefined') {
+        // 强制横屏时页面已被旋转，innerWidth/innerHeight 仍是竖屏的，
+        // 不能用它们判断朝向，否则会取到竖屏那套相机参数。
+        const forcedLandscape =
+          typeof AtlasOrientation !== 'undefined' && AtlasOrientation.isActive();
+        if (forcedLandscape) {
+          const w = 380;
+          const h = Math.round(w * this._getViewportAspect());
+          return { x: 430, y: 225, w, h, zoom: 1000 / w };
+        }
         if (window.innerWidth <= 900 && window.innerWidth < window.innerHeight) {
           const w = 340;
           const h = Math.round(w * this._getViewportAspect());
@@ -2468,7 +2494,9 @@
       const moreBtn = this._id('act-more-menu');
       if (moreBtn) {
         const moreLbl =
-          this.locale === 'en' ? 'More actions & about' : this._zh('更多操作与关于');
+          this.locale === 'en'
+            ? 'Site guide · how to use, atlas & about'
+            : this._zh('站内导览 · 玩法、图志与关于');
         moreBtn.title = moreLbl;
         if (typeof moreBtn.setAttribute === 'function') {
           moreBtn.setAttribute('aria-label', moreLbl);
@@ -2478,6 +2506,22 @@
         const el = this._id(id);
         if (el) el.textContent = this.locale === 'en' ? enTxt : this._zh(zhTxt);
       };
+      // 站内导览（天头「导览」面板）：把「关于本站」的玩法、图志、声明收进导航
+      setMoreCopy('lbl-more-btn', 'Guide', '导览');
+      setMoreCopy('txt-guide-head', 'Site Guide', '站内导览');
+      setMoreCopy('txt-guide-sub', 'Guide · Atlas · About & notices', '玩法 · 图志 · 关于与声明');
+      setMoreCopy('txt-guide-grp-guide', 'How to Use', '玩法指南');
+      setMoreCopy('lbl-guide-features', 'Feature Tour', '玩法一览');
+      setMoreCopy('lbl-guide-controls', 'Controls & Gestures', '快捷操作');
+      setMoreCopy('txt-guide-grp-atlas', 'Atlas Index', '图志索引');
+      setMoreCopy('lbl-guide-topics', 'Atlas Overview', '图志总览');
+      setMoreCopy('lbl-guide-persons', 'Person Chronicles', '人物志');
+      setMoreCopy('lbl-guide-places', 'Place Chronicles', '地区志');
+      setMoreCopy('txt-guide-grp-about', 'About & Notices', '关于与声明');
+      setMoreCopy('lbl-guide-disclaimer', 'Sources & License', '数据与声明');
+      setMoreCopy('lbl-guide-privacy', 'Privacy Policy', '隐私政策');
+      setMoreCopy('txt-guide-grp-share', 'Share & Embed', '分享与接入');
+      setMoreCopy('lbl-guide-sharing', 'Share & Embed', '分享与嵌入');
       setMoreCopy('lbl-more-copy-link', 'Copy Share Link', '复制当前链接');
       const shareBtn = this._id('act-share-view');
       const shareLabel = this._id('lbl-share-view');
@@ -2550,8 +2594,24 @@
           : this.locale === 'zh-tw'
             ? 'topics/about.html?lang=zh-tw'
             : 'topics/about.html';
-      const guideLink = this._id('lnk-more-guide');
-      if (guideLink) guideLink.href = aboutHrefBase;
+      const setGuideHref = (id, href) => {
+        const el = this._id(id);
+        if (el) el.href = href;
+      };
+      setGuideHref('lnk-more-guide', aboutHrefBase);
+      setGuideHref('lnk-guide-features', aboutHrefBase + '#sec-features');
+      setGuideHref('lnk-guide-controls', aboutHrefBase + '#sec-controls');
+      setGuideHref('lnk-guide-sharing', aboutHrefBase + '#sec-sharing');
+      setGuideHref('lnk-guide-disclaimer', aboutHrefBase + '#sec-disclaimer');
+      setGuideHref('lnk-more-contact', aboutHrefBase + '#sec-contact');
+      setGuideHref(
+        'lnk-guide-privacy',
+        this.locale === 'en'
+          ? 'topics/privacy-en.html'
+          : this.locale === 'zh-tw'
+            ? 'topics/privacy.html?lang=zh-tw'
+            : 'topics/privacy.html'
+      );
       setMoreCopy('lbl-more-contact', 'Feedback', '留言勘误');
       setMoreCopy('sub-more-contact', 'Send corrections & suggestions', '留言勘误 · 纠错与建议');
       if (typeof this._updateFeedbackUi === 'function') this._updateFeedbackUi();
@@ -9021,7 +9081,13 @@
       if (this._stageWrap && this._stageWrap.style && this._stageWrap.style.transform) {
         this._commitStageTransform();
       }
-      return this.svg.getBoundingClientRect();
+      const raw = this.svg.getBoundingClientRect();
+      // 强制横屏时 getBoundingClientRect() 给的是旋转后的屏幕包围盒，
+      // 宽高互换了、left/top 也在屏幕轴上，必须整体反解回内容坐标。
+      // 未旋转时同一函数原样返回，所以这里可以直接无条件调用。
+      return typeof AtlasOrientation !== 'undefined'
+        ? AtlasOrientation.swapRectForRotation(raw)
+        : raw;
     }
 
     _finishCameraMotion() {
@@ -11137,9 +11203,15 @@
       }
       const padX = (rect.width - cam.w * scale) * 0.5;
       const padY = (rect.height - cam.h * scale) * 0.5;
+      // rect 已是内容坐标系；clientX/clientY 必须同样换算过来再相减，
+      // 否则强制横屏下点击会命中错误的地名。
+      const [cx, cy] =
+        typeof AtlasOrientation !== 'undefined'
+          ? AtlasOrientation.screenPointToContent(clientX, clientY)
+          : [clientX, clientY];
       return [
-        cam.x + (clientX - rect.left - padX) / scale,
-        cam.y + (clientY - rect.top - padY) / scale,
+        cam.x + (cx - rect.left - padX) / scale,
+        cam.y + (cy - rect.top - padY) / scale,
       ];
     }
 
@@ -12933,9 +13005,15 @@
         }
 
         if (!this.dragState) return;
-        const dx = e.clientX - this.dragState.startX;
-        const dy = e.clientY - this.dragState.startY;
-        if (Math.hypot(dx, dy) > 4) {
+        const rawDx = e.clientX - this.dragState.startX;
+        const rawDy = e.clientY - this.dragState.startY;
+        // 强制横屏时 clientX/clientY 的差值仍沿屏幕轴，先换回内容轴再平移，
+        // 否则竖拖会让地图左右走。
+        const [dx, dy] =
+          typeof AtlasOrientation !== 'undefined'
+            ? AtlasOrientation.screenDeltaToContent(rawDx, rawDy)
+            : [rawDx, rawDy];
+        if (Math.hypot(rawDx, rawDy) > 4) {
           clearLongPress();
           this.didPan = true;
           this._recordGestureMove();

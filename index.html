@@ -333,15 +333,18 @@
       } catch (e) {}
     })();
   </script>
-  <link rel="stylesheet" href="css/style.css?v=e875e06f" />
+  <link rel="stylesheet" href="css/style.css?v=dc6d07af" />
   <!-- Brand single source of truth: must load before any atlas script that reads window.BRAND. -->
   <script src="brand.config.js?v=ab3d2728"></script>
   <script defer src="js/china_geo_data.js?v=aa50363b"></script>
   <script defer src="js/atlas_boot.js?v=122126cf"></script>
+  <!-- 手机竖屏强制横屏：必须排在 app.js 之前。defer 脚本按出现顺序执行，
+       app.js 构造时要读 AtlasOrientation.isActive() 决定相机与视口换算。 -->
+  <script defer src="js/atlas_orientation.js?v=97cd83a8"></script>
   <script defer src="js/map_data.js?v=4a1ce168"></script>
   <script defer src="js/lore_core.js?v=04e4e758"></script>
   <script defer id="atlas-app-script"
-    src="js/app.js?v=a400f23d"
+    src="js/app.js?v=3071c8b9"
     data-v-hant="340062f4"
     data-v-snapshots="f7aefe29"
     data-v-quiz-poster="3e1de32c"
@@ -891,8 +894,13 @@
             <span class="theme-pop-check" aria-hidden="true">✓</span>
           </button>
         </div>
-        <button id="act-more-menu" class="action-btn subtle more-menu-btn" type="button" aria-expanded="false" aria-controls="more-popover" title="更多操作与关于" aria-label="更多操作与关于">
-          <span class="more-dots-mark" aria-hidden="true">⋯</span>
+        <button id="act-more-menu" class="action-btn subtle more-menu-btn guide-menu-btn" type="button" aria-expanded="false" aria-controls="more-popover" aria-haspopup="menu" title="站内导览 · 玩法、图志与关于" aria-label="站内导览">
+          <svg class="btn-svg" viewBox="0 0 16 16" width="13" height="13" aria-hidden="true">
+            <circle cx="8" cy="8" r="6.2" fill="none" stroke="currentColor" stroke-width="1.3"/>
+            <path d="M10.6 5.4 9 9 5.4 10.6 7 7z" fill="currentColor"/>
+          </svg>
+          <span id="lbl-more-btn">导览</span>
+          <span class="caret-mark" aria-hidden="true">▾</span>
         </button>
       </div>
 
@@ -932,29 +940,78 @@
         </button>
       </div>
 
-      <div id="more-popover" class="more-popover is-hidden" role="menu" aria-label="更多操作与关于">
-        <button id="act-more-copy-link" class="more-pop-link more-mobile-only" type="button" role="menuitem">
-          <svg class="btn-svg" viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M6.3 9.7l3.4-3.4M8.5 4.2l1.2-1.2a2.5 2.5 0 0 1 3.5 3.5L12 7.7M7.5 11.8l-1.2 1.2a2.5 2.5 0 0 1-3.5-3.5L4 8.3" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"/></svg>
-          <span class="more-link-text">
-            <span id="lbl-more-copy-link" class="more-link-title">复制当前链接</span>
-            <span id="sub-more-copy-link" class="more-link-sub">含当前年份、人物或事件定位</span>
-          </span>
-        </button>
-        <div class="more-pop-divider more-mobile-only" role="separator"></div>
-        <a id="lnk-more-guide" class="more-pop-link" role="menuitem" href="topics/about.html" target="_blank" rel="noopener">
-          <svg class="btn-svg" viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><circle cx="8" cy="8" r="6.2" fill="none" stroke="currentColor" stroke-width="1.35"/><line x1="8" y1="7.2" x2="8" y2="11.2" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/><circle cx="8" cy="4.9" r="0.9" fill="currentColor"/></svg>
-          <span class="more-link-text">
-            <span id="lbl-more-guide" class="more-link-title">关于本站</span>
-            <span id="sub-more-guide" class="more-link-sub">玩法指南 · 数据来源与声明</span>
-          </span>
-        </a>
-        <a id="lnk-more-contact" class="more-pop-link" role="menuitem" href="topics/about.html#sec-disclaimer" target="_blank" rel="noopener">
-          <svg class="btn-svg" viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><rect x="1.8" y="3.2" width="12.4" height="9.6" rx="1.4" fill="none" stroke="currentColor" stroke-width="1.35"/><polyline points="2.3,4.1 8,8.6 13.7,4.1" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linejoin="round"/></svg>
-          <span class="more-link-text">
-            <span id="lbl-more-contact" class="more-link-title">留言勘误</span>
-            <span id="sub-more-contact" class="more-link-sub">留言勘误 · 纠错与建议</span>
-          </span>
-        </a>
+      <div id="more-popover" class="more-popover guide-popover is-hidden" role="menu" aria-label="站内导览">
+        <div class="guide-pop-head">
+          <span class="guide-pop-title" id="txt-guide-head">站内导览</span>
+          <span class="guide-pop-sub" id="txt-guide-sub">玩法 · 图志 · 关于与声明</span>
+        </div>
+        <div class="guide-pop-groups">
+          <div class="guide-pop-group" role="group" aria-label="玩法指南">
+            <div class="guide-pop-group-title" id="txt-guide-grp-guide">玩法指南</div>
+            <a id="lnk-guide-features" class="more-pop-link" role="menuitem" href="topics/about.html#sec-features" target="_blank" rel="noopener">
+              <svg class="btn-svg" viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><circle cx="8" cy="8" r="6.2" fill="none" stroke="currentColor" stroke-width="1.3"/><path d="M10.6 5.4 9 9 5.4 10.6 7 7z" fill="currentColor"/></svg>
+              <span class="more-link-text"><span id="lbl-guide-features" class="more-link-title">玩法一览</span></span>
+            </a>
+            <a id="lnk-guide-controls" class="more-pop-link" role="menuitem" href="topics/about.html#sec-controls" target="_blank" rel="noopener">
+              <svg class="btn-svg" viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><rect x="1.6" y="4.4" width="12.8" height="7.2" rx="1.3" fill="none" stroke="currentColor" stroke-width="1.3"/><path d="M4.4 6.7h.1M7 6.7h.1M9.6 6.7h.1M12.2 6.7h.1M4.4 9.2h.1M12.2 9.2h.1M6.6 9.2h3.1" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>
+              <span class="more-link-text"><span id="lbl-guide-controls" class="more-link-title">快捷操作</span></span>
+            </a>
+          </div>
+          <div class="guide-pop-group" role="group" aria-label="图志索引">
+            <div class="guide-pop-group-title" id="txt-guide-grp-atlas">图志索引</div>
+            <a id="lnk-guide-topics" class="more-pop-link" role="menuitem" href="topics/index.html" target="_blank" rel="noopener">
+              <svg class="btn-svg" viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M3 3.1h4.1c1 0 1.7.6 1.9 1.3.2-.7.9-1.3 1.9-1.3H15v9.4h-4.3c-.8 0-1.5.4-1.8 1.1-.3-.7-1-1.1-1.8-1.1H3z" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round"/><path d="M8 4.4v9" fill="none" stroke="currentColor" stroke-width="1.2"/></svg>
+              <span class="more-link-text"><span id="lbl-guide-topics" class="more-link-title">图志总览</span></span>
+            </a>
+            <a id="lnk-guide-persons" class="more-pop-link" role="menuitem" href="topics/persons.html" target="_blank" rel="noopener">
+              <svg class="btn-svg" viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><circle cx="8" cy="5.2" r="2.4" fill="none" stroke="currentColor" stroke-width="1.3"/><path d="M3.4 13.2c.4-2.3 2.2-3.6 4.6-3.6s4.2 1.3 4.6 3.6" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/></svg>
+              <span class="more-link-text"><span id="lbl-guide-persons" class="more-link-title">人物志</span></span>
+            </a>
+            <a id="lnk-guide-places" class="more-pop-link" role="menuitem" href="topics/places.html" target="_blank" rel="noopener">
+              <svg class="btn-svg" viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M8 14s4.6-4.3 4.6-7.6A4.6 4.6 0 0 0 3.4 6.4C3.4 9.7 8 14 8 14z" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round"/><circle cx="8" cy="6.3" r="1.6" fill="none" stroke="currentColor" stroke-width="1.25"/></svg>
+              <span class="more-link-text"><span id="lbl-guide-places" class="more-link-title">地区志</span></span>
+            </a>
+          </div>
+          <div class="guide-pop-group" role="group" aria-label="关于与声明">
+            <div class="guide-pop-group-title" id="txt-guide-grp-about">关于与声明</div>
+            <a id="lnk-more-guide" class="more-pop-link" role="menuitem" href="topics/about.html" target="_blank" rel="noopener">
+              <svg class="btn-svg" viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><circle cx="8" cy="8" r="6.2" fill="none" stroke="currentColor" stroke-width="1.35"/><line x1="8" y1="7.2" x2="8" y2="11.2" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/><circle cx="8" cy="4.9" r="0.9" fill="currentColor"/></svg>
+              <span class="more-link-text">
+                <span id="lbl-more-guide" class="more-link-title">关于本站</span>
+                <span id="sub-more-guide" class="more-link-sub">玩法指南 · 数据来源与声明</span>
+              </span>
+            </a>
+            <a id="lnk-guide-disclaimer" class="more-pop-link" role="menuitem" href="topics/about.html#sec-disclaimer" target="_blank" rel="noopener">
+              <svg class="btn-svg" viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M4 1.9h5.2L12.6 5.3V14H4z" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round"/><path d="M9 2v3.6h3.6M6 8.2h4M6 10.6h4" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              <span class="more-link-text"><span id="lbl-guide-disclaimer" class="more-link-title">数据与声明</span></span>
+            </a>
+            <a id="lnk-guide-privacy" class="more-pop-link" role="menuitem" href="topics/privacy.html" target="_blank" rel="noopener">
+              <svg class="btn-svg" viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M8 1.8 13 3.6v4.2c0 3-2 5.2-5 6.4-3-1.2-5-3.4-5-6.4V3.6z" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round"/><path d="M6 8l1.5 1.5L10.2 6.6" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              <span class="more-link-text"><span id="lbl-guide-privacy" class="more-link-title">隐私政策</span></span>
+            </a>
+            <a id="lnk-more-contact" class="more-pop-link" role="menuitem" href="topics/about.html#sec-contact" target="_blank" rel="noopener">
+              <svg class="btn-svg" viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><rect x="1.8" y="3.2" width="12.4" height="9.6" rx="1.4" fill="none" stroke="currentColor" stroke-width="1.35"/><polyline points="2.3,4.1 8,8.6 13.7,4.1" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linejoin="round"/></svg>
+              <span class="more-link-text">
+                <span id="lbl-more-contact" class="more-link-title">留言勘误</span>
+                <span id="sub-more-contact" class="more-link-sub">留言勘误 · 纠错与建议</span>
+              </span>
+            </a>
+          </div>
+          <div class="guide-pop-group" role="group" aria-label="分享与接入">
+            <div class="guide-pop-group-title" id="txt-guide-grp-share">分享与接入</div>
+            <a id="lnk-guide-sharing" class="more-pop-link" role="menuitem" href="topics/about.html#sec-sharing" target="_blank" rel="noopener">
+              <svg class="btn-svg" viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><circle cx="12" cy="3.4" r="1.9" fill="none" stroke="currentColor" stroke-width="1.3"/><circle cx="4" cy="8" r="1.9" fill="none" stroke="currentColor" stroke-width="1.3"/><circle cx="12" cy="12.6" r="1.9" fill="none" stroke="currentColor" stroke-width="1.3"/><line x1="5.7" y1="7.1" x2="10.3" y2="4.4" stroke="currentColor" stroke-width="1.3"/><line x1="5.7" y1="8.9" x2="10.3" y2="11.6" stroke="currentColor" stroke-width="1.3"/></svg>
+              <span class="more-link-text"><span id="lbl-guide-sharing" class="more-link-title">分享与嵌入</span></span>
+            </a>
+            <button id="act-more-copy-link" class="more-pop-link more-mobile-only" type="button" role="menuitem">
+              <svg class="btn-svg" viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M6.3 9.7l3.4-3.4M8.5 4.2l1.2-1.2a2.5 2.5 0 0 1 3.5 3.5L12 7.7M7.5 11.8l-1.2 1.2a2.5 2.5 0 0 1-3.5-3.5L4 8.3" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              <span class="more-link-text">
+                <span id="lbl-more-copy-link" class="more-link-title">复制当前链接</span>
+                <span id="sub-more-copy-link" class="more-link-sub">含当前年份、人物或事件定位</span>
+              </span>
+            </button>
+          </div>
+        </div>
       </div>
     </header>
 

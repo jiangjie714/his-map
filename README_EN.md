@@ -135,6 +135,12 @@ Append query parameters to share any moment:
 - **Start a quiz**: `?year=-121&quiz=locate`
 - **Switch language**: `?lang=en` (English), `?lang=zh-tw` (Traditional Chinese)
 
+### Why it opens sideways on a phone
+
+A historical atlas needs width to be legible, so on a phone held in **portrait** the page rotates its own content 90° clockwise and lays it out in landscape. Turn the phone counter-clockwise (to the left) and everything reads upright — the map still fills the screen the long way, with the map on one side, the source text on the other, and the timeline running across the bottom.
+
+Phones already in landscape, desktop browsers, and pages embedded with `?embed=1` are left untouched. Pan, pinch and tap all follow the rotated axes — drag your finger in any direction and the map moves with it.
+
 ## Embed in your page
 
 Set up any view, copy the URL, add `&embed=1`, and drop it into an `<iframe>`:
