@@ -30,7 +30,7 @@
 - [x] 最终行为回归：`verify_final.mjs`（首次横屏提示、同意条、浅色主题、复制链接移动端专属）。
 - [x] 复核工作区差异，确认无调试代码、无重复 id、无失效引用。
 - [x] 提交：`13aa19f feat(mobile): 手机竖屏强制横屏，天头「导览」收纳关于本站内容`。
-- [ ] 部署：等待确认后按 `docs/CLOUDFLARE_PAGES_DEPLOY.md` 发布。
+- [x] 部署：已推送 `1a5d870` 至 origin/main，CI 双工作流通过；Cloudflare Pages 手动部署 `d4d63508.shanhe-atlas-3xy.pages.dev`，生产域 `map.c2b3.cc.cd` 已生效。
 
 ### 2026-12-13 收尾记录
 
