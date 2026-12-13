@@ -29,7 +29,8 @@
 - [x] 最终国际化回归：`verify_i18n.mjs`（简/繁/英与勘误弹层）。
 - [x] 最终行为回归：`verify_final.mjs`（首次横屏提示、同意条、浅色主题、复制链接移动端专属）。
 - [x] 复核工作区差异，确认无调试代码、无重复 id、无失效引用。
-- [ ] 提交与部署：等待确认后执行 `git commit`，再按 `docs/CLOUDFLARE_PAGES_DEPLOY.md` 发布。
+- [x] 提交：`13aa19f feat(mobile): 手机竖屏强制横屏，天头「导览」收纳关于本站内容`。
+- [ ] 部署：等待确认后按 `docs/CLOUDFLARE_PAGES_DEPLOY.md` 发布。
 
 ### 2026-12-13 收尾记录
 
