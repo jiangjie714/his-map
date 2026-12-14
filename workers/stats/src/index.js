@@ -11,6 +11,11 @@ const ALLOWED_ORIGINS = new Set([
   'http://deanchen.me',
   'https://www.deanchen.me',
   'http://www.deanchen.me',
+  // 当前投放域名（brand.config.js → displayHost）。埋点 beacon 从这里发出。
+  'https://map.c2b3.cc.cd',
+  'http://map.c2b3.cc.cd',
+  'https://www.map.c2b3.cc.cd',
+  'http://www.map.c2b3.cc.cd',
 ]);
 const KINDS = new Set(['btn', 'feat', 'entry']);
 const NAME_RE = /^[a-z0-9_.:-]{1,48}$/i;

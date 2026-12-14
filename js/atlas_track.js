@@ -206,20 +206,25 @@
     return 'other';
   }
 
+  // Tallies live at module scope so both the click/feature hooks below and the ad-funnel
+  // bridge (window.atlasTrack) feed the same flush. Previously ad_slot.js/consent.js called
+  // window.atlasTrack(...) but no such function existed, so every ad fill/view was silently
+  // dropped. Reusing `bump` keeps the worker's existing kind set (btn/feat/entry) unchanged.
+  const counts = new Map();
+  const bump = (kind, name) => {
+    if (!name || !NAME_RE.test(name)) return;
+    const key = kind + '\u0000' + name;
+    counts.set(key, (counts.get(key) || 0) + 1);
+  };
+
   function main() {
     if (!ENABLED_HOST) return;
     if (HOSTS.indexOf(location.hostname) < 0) return;
     if (navigator.doNotTrack === '1' || navigator.globalPrivacyControl === true) return;
     if (typeof navigator.sendBeacon !== 'function') return;
 
-    const counts = new Map();
     const source = trafficSource(location.search);
     const landing = entryKind(location.search);
-    const bump = (kind, name) => {
-      if (!name || !NAME_RE.test(name)) return;
-      const key = kind + '\u0000' + name;
-      counts.set(key, (counts.get(key) || 0) + 1);
-    };
 
     const flush = () => {
       if (!counts.size) return;
@@ -370,7 +375,23 @@
     else window.addEventListener('load', loadExternalBeacons, { once: true });
   }
 
+  /* ---------------- 广告漏斗埋点桥 ----------------
+   * ad_slot.js / consent.js 会调用 window.atlasTrack(event, payload) 计数广告刊位事件。
+   * 以前没有任何地方定义它，导致填充/曝光/关闭这些事件全部静默丢失。
+   * 这里把它们收敛到 worker 已经支持的 `feat` 类型，无需改 worker/表结构即可上报。
+   * 命名规则：ad.<event>[.<slot>]，其中 slot 仅允许 a-z0-9_.:-，符合 NAME_RE。
+   * 注意：只有 main() 真正启用时（自家域名 + 未 DNT）counts 才会被 flush。
+   */
+  function atlasTrack(event, payload) {
+    if (!event || typeof event !== 'string') return;
+    const p = payload && typeof payload === 'object' ? payload : {};
+    const slot = typeof p.slot === 'string' ? slug(p.slot) : '';
+    const name = 'ad.' + slug(event) + (slot ? '.' + slot : '');
+    bump('feat', name);
+  }
+
   if (typeof window !== 'undefined') {
+    window.atlasTrack = atlasTrack;
     window.__ATLAS_TRACK_HOOKS = FEATURE_HOOKS.map((h) => h.method);
     if (typeof document !== 'undefined' && typeof location !== 'undefined') main();
   }

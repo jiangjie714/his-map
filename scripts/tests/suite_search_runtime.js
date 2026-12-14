@@ -5256,6 +5256,29 @@ async function runSearchRuntimeSuite(ctx) {
       'atlas_track.js must preserve real site classes, ids, data-track, and host fallbacks when extension classes are present'
     );
 
+    // Ad funnel: ad_slot.js/consent.js call window.atlasTrack(); those events must be counted
+    // (they were silently dropped before the bridge existed). Names map to the worker's `feat`
+    // kind so no schema change is needed; slot ids are slugified to stay within NAME_RE.
+    assert.strictEqual(typeof t.win.atlasTrack, 'function', 'atlas_track.js must expose window.atlasTrack');
+    {
+      const ad = bootTracker({ search: '' });
+      assert.strictEqual(typeof ad.win.atlasTrack, 'function');
+      ad.win.atlasTrack('ad_slot_fill', { slot: 'headline', source: 'config' });
+      ad.win.atlasTrack('ad_slot_view', { slot: 'headline', state: 'filled' });
+      ad.win.atlasTrack('ad_slot_view', { slot: 'headline', state: 'filled' });
+      ad.win.atlasTrack('ad_slot_dismiss', { slot: 'rail' });
+      ad.win.atlasTrack('ad_script_load', { slot: 'social' });
+      ad.win.atlasTrack('ad_slot_view', { slot: 'bad slot' }); // slugified, still valid
+      ad.win.atlasTrack('', { slot: 'headline' }); // empty event ignored
+      const adFlush = ad.flush();
+      assert.strictEqual(adFlush['feat/ad.ad_slot_fill.headline'], 1);
+      assert.strictEqual(adFlush['feat/ad.ad_slot_view.headline'], 2, 'repeated ad views accumulate');
+      assert.strictEqual(adFlush['feat/ad.ad_slot_dismiss.rail'], 1);
+      assert.strictEqual(adFlush['feat/ad.ad_script_load.social'], 1);
+      assert.strictEqual(adFlush['feat/ad.ad_slot_view.bad_slot'], 1, 'slot ids are slugified');
+      assert.strictEqual(Object.keys(adFlush).some((k) => /^feat\/ad\.$/.test(k)), false);
+    }
+
     for (const opts of [{ hostname: 'localhost' }, { hostname: '' }, { doNotTrack: '1' }]) {
       const off = bootTracker(opts);
       off.click({ id: 'act-music' });

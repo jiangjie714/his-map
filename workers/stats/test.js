@@ -45,6 +45,10 @@ assert.strictEqual((await post({ headers: { Referer: 'http://deanchen.me/jiangsh
 assert.strictEqual(points.length, 3, 'a missing Origin falls back to the Referer origin');
 
 points.length = 0;
+assert.strictEqual((await post({ headers: { Origin: 'https://map.c2b3.cc.cd' } })).status, 204, 'the live deployment origin is allowed');
+assert.strictEqual(points.length, 3);
+
+points.length = 0;
 assert.strictEqual((await post({ headers: { Origin: 'https://evil.example' } })).status, 403);
 assert.strictEqual((await post({ headers: { Origin: 'https://evil.example', Referer: 'https://deanchen.me/' } })).status, 403);
 assert.strictEqual((await post({ headers: {} })).status, 403);
