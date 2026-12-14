@@ -107,20 +107,111 @@ docker compose up -d --build
 | `packages/mcp/` | 发布到 npm 的 MCP 服务 |
 | `skills/` | 可直接安装的 Agent Skill 与 CLI 渲染器 |
 | `topics/` | 由脚本生成的静态专题页 |
-| `brand.config.js` | 站名、域名、印章、法务声明的唯一配置源 |
+| `brand.config.js` | 站名、域名、印章、法务声明与广告刊位的唯一配置源 |
+| `workers/` | 埋点统计与反馈收集的 Cloudflare Worker |
+| `dist/commercial/` | 商用版构建产物（`build_commercial.js` 生成，不入库） |
 
 细节见 [CONTRIBUTING_ZH.md](CONTRIBUTING_ZH.md)（[English Contributing Guide](CONTRIBUTING.md)）。
+
+### 构建、校验与部署
+
+改完 `css/`、`js/`、`data/` 下的文件后，有三件事必做，否则线上会拿到旧资源或 CI 直接红：
+
+```bash
+# 1. 改了 data/atlas/*.geojson 才需要：重建疆域包
+node scripts/build_atlas.js
+
+# 2. 改了任何 css/js 必做：重算 index.html 里的 ?v= 缓存哈希
+node scripts/sync_version.js
+
+# 3. 重建 /topics/ 静态专题页
+node scripts/build_seo_topics.js --html-only
+```
+
+`scripts/sync_version.js` 会把每个资源的**内容哈希**写进 `index.html` 的 `?v=` 查询串。这既是缓存失效手段，也是排查线上是否真的更新了的**唯一可靠依据** —— 因为 `/css/*`、`/js/*` 都配了 `immutable` 长缓存，直接 `curl` 裸路径可能拿到旧文件。
+
+上线前建议跑一遍与 CI 等价的本地自检：
+
+```bash
+node scripts/sync_version.js --check        # 哈希是否同步
+node scripts/build_atlas.js --check         # 疆域包是否最新
+node scripts/build_seo_topics.js --check    # 专题页是否最新
+node scripts/audit_topics.js --check        # 专题页链接、资源、历史不变量
+node scripts/audit_layout.js --check        # 桌面 / 平板 / 手机三档布局不重叠
+node scripts/perf_budget.js --check         # 首屏同步脚本体积预算
+node scripts/audit_topology.js --check      # 政权边界拓扑基线
+node scripts/audit_prefectures.js --check   # 政区图层基线
+node scripts/audit_sources.js --check       # 史料出处基线
+node scripts/sync_brand.js --check          # 品牌文案与品牌配置一致
+```
 
 ### 商用部署版（不含 CHGIS 受限图层）
 
 本项目默认构建物为科普用途，含 `prefectures`（郡/州/府）图层，源自 CHGIS V6 + Hartwell，**仅限非商业用途、不得再分发**。若要以商用方式部署（如挂载广告），请构建不含该图层、但保留政体轮廓、手绘一级政区、地名沿革、行迹与答题等全部合规能力的版本：
 
 ```bash
-node scripts/build_commercial.js        # 生成 dist/commercial/（自包含静态站点，可直接部署）
-node scripts/build_commercial.js --check # 校验产物：快照解码正常、prefecture 层为空、CHGIS grep=0
+node scripts/build_commercial.js         # 生成 dist/commercial/（自包含静态站点，可直接部署）
+node scripts/build_commercial.js --check # 校验：快照可解码、政区层为空、无受限数据标记
 ```
 
-构建脚本在构建期**物理剔除**受限几何字节并改写缓存哈希，不做运行时开关；默认版与源数据 `data/atlas/` 均不受影响。设计与合规依据见 [商用版剔除设计说明](docs/superpowers/specs/2026-12-14-commercial-prefecture-build-design.md)。
+**具体剔除了什么。** 只删除「仅被 `prefectures` 引用、且不被 `polities` / `regions` 引用」的要素，并把每份快照的要素索引整体重映射到压缩后的要素表。因此政体疆域轮廓与手绘一级政区层全部原样保留 —— 其中包括**被 `regions`（手绘政区）层复用的 82 个要素**。构建产物**不输出任何 `data/*.geojson`** —— 那些源文件里即便是"保留"的要素，也和受限要素混在同一文件中，发布文件就等于发布了受限几何字节。
+
+**保留了哪些能力。** 18 时期疆域变迁、手绘一级政区、古今地名沿革、点城读史、点人溯事、诗词路线、重大战役、帝王年号、舆图小试答题、分享卡、时间轴自动播放 —— 与默认版一致，唯一差异是郡/州/府细层为空。
+
+构建脚本在构建期**物理剔除**受限几何字节、重写缓存哈希、并扫描产物文本确认没有 CHGIS 标记残留，不做运行时开关；默认版与源数据 `data/atlas/` 均不受影响。设计与合规依据见 [商用版剔除设计说明](docs/superpowers/specs/2026-12-14-commercial-prefecture-build-design.md)。
+
+---
+
+## 外观与无障碍
+
+### 三套主题
+
+天头右侧的**主题**按钮可随时切换，选择记在 `localStorage` 的 `jiangshan-theme` 键上，刷新与再次访问都保持：
+
+| 主题 | 适用 |
+| :-- | :-- |
+| **明亮宣纸**（默认） | 白光下阅读、投影演示，纸白底 + 朱砂重墨 |
+| **竹影水墨** | 稍暗的青绿纸色，长时间盯图时眼睛更松 |
+| **暗黑夜墨** | 夜间阅读，纸色转为深墨，地图填充与标注同步反相 |
+
+三套主题共用同一组 CSS 自定义属性（`html.theme-*` 覆写令牌），因此**所有**面板、浮签、气泡都跟着变，不存在"某一块没换皮"的例外。首访时由 `index.html` 内联脚本在首帧前预置主题类，避免闪白。
+
+### 无障碍与键盘操作
+
+界面按 WCAG 2.2 AA 打磨，改动集中在三类：
+
+- **对比度**：正文辅助文字色压深至 **5.67:1 以上**（原 `#8a7d6c` 在纸底上只有 3.91:1，未达 AA 的 4.5:1）。刊记关闭按钮、都城标签、时间轴朝代栏等「小字淡色」元素单独提权，暗色主题下年份气泡采用反相配色（亮纸底 + 深墨字）而非沿用深底。
+- **焦点可见**：所有可交互元素统一朱砂双环 `:focus-visible` 轮廓；鼠标点击不留环（`:focus:not(:focus-visible)`），键盘操作才出现。**事件列表、图层选项、导览条目均可 Tab 到达并用 `Enter` / `Space` 激活**，选中态同时以左侧朱砂内阴影标示，不只靠颜色区分。
+- **触控热区**：指针为 `pointer: coarse`（触屏）时按钮放大到易点尺寸（如地脚 Cookie 设置按钮 36×32px），窄屏下图标按钮也不小于 30px 宽，勾选框类控件用内描边避免与外层焦点环叠成双框。
+
+另外，`prefers-reduced-motion: reduce` 下所有过渡动画自动关闭。
+
+### 广告与隐私同意
+
+站内刊记位由第三方广告联盟填充，因此首访会有一条**刊记广告说明**。它只在真有广告库存时出现：
+
+- 「同意加载广告」后才会注入联盟脚本；选择**「仅必要」**则完全不加载，地图全部功能照常可用。
+- 任何时候都能反悔：地脚常驻的 **Cookie 设置** 按钮（或导览菜单里的「Cookie 与广告」）会重新唤出该条，撤回同意的便利性与给予同意相同。
+- 具体披露的联盟、启用的广告格式与 Cookie 用途写在[隐私政策](topics/privacy.html)。
+
+### 匿名使用计数
+
+站内有一套极轻量的匿名埋点（`js/atlas_track.js`），只用来看清「哪个按钮真的被用、哪个刊位真的被点」，不做用户画像：
+
+- **不采集**：Cookie、`localStorage`、搜索词、坐标、完整 referrer URL、任何设备指纹。
+- **采集**：具名控件（按钮 id、图层名、事件 id）的**点击次数**，以及来源粗略归类（`baidu` / `google` / `wechat` 等固定枚举，或 `utm_source` 清洗后的 slug）。
+- **上报方式**：内存累计，页面隐藏时聚合成一条 `sendBeacon`，最多每 10 分钟一次、每条 60 个计数。
+- **可退出**：浏览器开启 **Do Not Track** 或 **Global Privacy Control** 时整个脚本不启动；在自有域名之外（如本地 `file://`、他人镜像）也不启动。
+
+广告刊位的填充、曝光、关闭同样经 `window.atlasTrack(event, { slot })` 汇入这套计数，事件名形如 `ad.ad_slot_view.headline`，落在既有的 `feat` 类型里，不额外建表。接收端是 `workers/stats/`（Cloudflare Worker + Analytics Engine），按 `Origin`/`Referer` 白名单校验，只放行本站域名。
+
+### 手机上为什么一打开就是横的
+
+舆图要铺开才看得清，所以手机**竖屏**打开时，页面会自动把整块内容顺时针转 90° 按横屏排版 —— 把手机向左（逆时针）横过来，内容就是正的；平面图仍是横向铺满的那一张。横过来之后地图在左、史料在右、时间轴横贯底部。
+
+手机本来就是横屏、桌面浏览器、以及以 `?embed=1` 嵌入的 iframe 都不会旋转。触屏上的拖动、缩放和点选都会跟着旋转后的方向走：手指往哪推，图就往哪走。
+
+旋转后内容区只有约 390px 高，因此地脚的控件行与时间轴轨道行会重新排布、刊记位在横屏下不显示 —— 这是刻意的取舍：地图优先。同意条此时改为右下角的竖排「书耳」卡片，不压时间轴。
 
 ---
 
@@ -145,12 +236,6 @@ node scripts/build_commercial.js --check # 校验产物：快照解码正常、p
 - **对照与事件**：`?person=libai,dufu`、`?person=caocao,liubei,sunquan`、`?event=qintongyi`、`?event=chuhan`、`?event=anshi`
 - **直接开一局**：`?year=-121&quiz=locate`
 - **切换界面语言**：`?lang=en`（英文）、`?lang=zh-tw`（繁体中文）
-
-### 手机上为什么一打开就是横的
-
-舆图要铺开才看得清，所以手机**竖屏**打开时，页面会自动把整块内容顺时针转 90° 按横屏排版 —— 把手机向左（逆时针）横过来，内容就是正的；平面图仍是横向铺满的那一张。横过来之后地图在左、史料在右、时间轴横贯底部。
-
-手机本来就是横屏、桌面浏览器、以及以 `?embed=1` 嵌入的 iframe 都不会旋转。触屏上的拖动、缩放和点选都会跟着旋转后的方向走：手指往哪推，图就往哪走。
 
 ## 嵌入到你的网页
 
@@ -233,6 +318,23 @@ node scripts/export_geojson.js --with-prefectures    # 附带源自 CHGIS 的郡
 导出范围为公元前 403 年至 1948 年。郡 / 州 / 府图层源自 CHGIS，其条款禁止再分发，故默认不导出。产物含 `snapshots/<id>.geojson`、`index.json`、`corridors.geojson`（长城、运河、道路、海路）、`settlements.geojson`、`milestones.geojson`、`neighbors.geojson` 与 `modern/`（河流、湖泊与注记起止年）。
 
 按坐标查询无需加载全部阶段：[`geojson/jiangshan-locate.js`](geojson/jiangshan-locate.js) 只载入 `index.json` 与覆盖该年的快照，再做包围盒预筛加点在多边形内判断。导出后启动本地服务，打开 `/geojson/demo.html` 可看 Leaflet 示例。
+
+---
+
+## 发布与推广
+
+`scripts/x_poster.mjs` 是站点的 X（Twitter）双语发帖器，零依赖 Node 脚本（OAuth 1.0a 自行实现 HMAC-SHA1 签名），配合 `scripts/x_content_plan.json` 的 8 主题 × 中英 × 多变体共 38 条文案按日轮播：
+
+```bash
+node scripts/x_poster.mjs --plan daily --dry-run   # 只打印今天该发的两条文案，不发
+node scripts/x_poster.mjs --plan daily             # 发今日中英两条（间隔 2 分钟）
+node scripts/x_poster.mjs --plan daily --only zh   # 只发中文条
+node scripts/x_poster.mjs --verify                 # 校验凭证是否有效
+```
+
+凭证读环境变量或 `~/.x-credentials.json`，两者都已排除在版本库之外（连同运行日志 `.x-post-log.jsonl`）。配置与排错见 [docs/X_AUTOPOST.md](docs/X_AUTOPOST.md)。
+
+需要注意两个坑：X 把**所有 URL 一律折算为 23 字符**计长，按真实长度校验会误判超长；hashtag 必须拼在链接**之后**，否则会被链接预取吞掉。
 
 ---
 
