@@ -15,3 +15,13 @@ _shot_*.html
 
 # Generated static SEO topic pages (built by scripts/build_seo_topics.js)
 /topics/*.html
+
+# X (Twitter) posting: local credentials and run log — never commit
+.x-credentials.json
+.x-post-log.jsonl
+
+# Commercial (CHGIS-free) build output — assembled by scripts/build_commercial.js
+/dist/
+
+# Local agent workspace state
+/.workbuddy/

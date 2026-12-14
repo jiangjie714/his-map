@@ -111,6 +111,17 @@ docker compose up -d --build
 
 细节见 [CONTRIBUTING_ZH.md](CONTRIBUTING_ZH.md)（[English Contributing Guide](CONTRIBUTING.md)）。
 
+### 商用部署版（不含 CHGIS 受限图层）
+
+本项目默认构建物为科普用途，含 `prefectures`（郡/州/府）图层，源自 CHGIS V6 + Hartwell，**仅限非商业用途、不得再分发**。若要以商用方式部署（如挂载广告），请构建不含该图层、但保留政体轮廓、手绘一级政区、地名沿革、行迹与答题等全部合规能力的版本：
+
+```bash
+node scripts/build_commercial.js        # 生成 dist/commercial/（自包含静态站点，可直接部署）
+node scripts/build_commercial.js --check # 校验产物：快照解码正常、prefecture 层为空、CHGIS grep=0
+```
+
+构建脚本在构建期**物理剔除**受限几何字节并改写缓存哈希，不做运行时开关；默认版与源数据 `data/atlas/` 均不受影响。设计与合规依据见 [商用版剔除设计说明](docs/superpowers/specs/2026-12-14-commercial-prefecture-build-design.md)。
+
 ---
 
 ## 快捷键与直达链接

@@ -20,8 +20,9 @@
  * snapshots in index order, and identical rings are stored once.
  *
  * Usage:
- *   node scripts/build_atlas.js          # Normalize source formatting, rebuild both bundles, refresh index.html hashes
- *   node scripts/build_atlas.js --check  # Verify formatting and that both bundles are up to date (no writes)
+ *   node scripts/build_atlas.js            # Normalize source formatting, rebuild both bundles, refresh index.html hashes
+ *   node scripts/build_atlas.js --check    # Verify formatting and that both bundles are up to date (no writes)
+ *   node scripts/build_atlas.js --commercial  # Assemble a CHGIS-free deployable site in dist/commercial/
  */
 'use strict';
 
@@ -43,6 +44,12 @@ const LICENSE_NOTICE =
   'data/atlas/README.md. Prefecture-level ' +
   '(郡/州/府) boundaries derive from CHGIS V6 and the Hartwell China Historical GIS: academic, non-commercial use ' +
   'only; do not redistribute; not licensed under GPL-3.0.';
+// Commercial build carries no CHGIS-derived geometry. The remaining polity / hand-drawn region
+// layers are GPL-3.0 Jiangshan Atlas material, so attribution stays but the CHGIS clause goes.
+const LICENSE_NOTICE_COMMERCIAL =
+  'Approximate historical boundaries for illustration, not surveyed borders. Derived from ' +
+  'Jiangshan Atlas (https://github.com/DeanChensj/jiangshan-map) under GPL-3.0. The commercial ' +
+  'build omits the prefecture-level (郡/州/府) layer entirely.';
 const SCALE = 100;
 const ALPHABET = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+-';
 
@@ -237,6 +244,53 @@ function encodeBundle(doc, { keys = Object.keys(doc.snapshots), isBoot = false }
   return bundlePrefix(title) + JSON.stringify({ r: rings, f: feats, d }) + bundleSuffix(isBoot);
 }
 
+/**
+ * Returns a copy of a { features, snapshots } document with every prefecture-only feature
+ * removed. A feature is removed only when it is referenced by some snapshot's `prefectures`
+ * list and by no `polities` or `regions` list, so the polity outlines and the hand-drawn region
+ * layer (including the 82 features shared with prefectures) survive intact. Feature indices in
+ * every snapshot list are remapped to the compacted feature table. Pure: the input is untouched.
+ */
+function stripPrefectures(doc) {
+  const prefRefs = new Set();
+  const keptRefs = new Set();
+  for (const snap of Object.values(doc.snapshots)) {
+    if (!snap || Array.isArray(snap)) continue;
+    for (const idx of snap.prefectures || []) prefRefs.add(idx);
+    for (const idx of snap.polities || []) keptRefs.add(idx);
+    for (const idx of snap.regions || []) keptRefs.add(idx);
+  }
+  const drop = new Set([...prefRefs].filter((idx) => !keptRefs.has(idx)));
+
+  // Two-pass remap: old feature index -> new index after dropping prefecture-only features.
+  const remap = new Map();
+  const features = [];
+  for (let i = 0; i < doc.features.length; i++) {
+    if (drop.has(i)) continue;
+    remap.set(i, features.length);
+    features.push(doc.features[i]);
+  }
+
+  const snapshots = {};
+  for (const [key, snap] of Object.entries(doc.snapshots)) {
+    if (Array.isArray(snap)) {
+      // Only neighbors.geojson uses a bare list, and it carries no prefectures.
+      snapshots[key] = snap.map((idx) => remap.get(idx));
+    } else if (snap && typeof snap === 'object') {
+      const out = {};
+      for (const [sk, sv] of Object.entries(snap)) {
+        // Drop the prefecture list and the cross-snapshot prefecture reference entirely.
+        if (sk === 'prefectures' || sk === 'prefRef') continue;
+        out[sk] = FEATURE_LISTS.has(sk) && Array.isArray(sv) ? sv.map((idx) => remap.get(idx)) : sv;
+      }
+      snapshots[key] = out;
+    } else {
+      snapshots[key] = snap;
+    }
+  }
+  return { features, snapshots };
+}
+
 /** Canonical source formatting: two-space JSON with each [lng, lat] pair on its own line. */
 function formatSource(value) {
   return JSON.stringify(value, null, 2).replace(/\[\s+(-?[\d.e+-]+),\s+(-?[\d.e+-]+)\s+\]/g, '[$1, $2]') + '\n';
@@ -381,14 +435,18 @@ function loadSources(rootDir = ROOT) {
   return { index: { order, boot }, files, doc: { features, snapshots }, featureFiles };
 }
 
-/** Returns the expected contents of every generated or normalized file, keyed by repo-relative path. */
-function buildOutputs(rootDir = ROOT) {
+/**
+ * Returns the expected contents of every generated or normalized file, keyed by repo-relative path.
+ * With `commercial: true`, geometry bundles are built from a CHGIS-free document and no source
+ * .geojson files are emitted (they would otherwise be published with restricted geometry).
+ */
+function buildOutputs(rootDir = ROOT, { commercial = false } = {}) {
   const { index, files, doc } = loadSources(rootDir);
   const outputs = {};
   const dynastyKeys = new Map();
   for (const { rel, json } of files) {
-    const normalized = rel === INDEX_PATH ? json : (({ type, license, ...rest }) => ({ type, license: LICENSE_NOTICE, ...rest }))(json);
-    outputs[rel] = formatSource(normalized);
+    // Collect dynasty grouping from every source file before deciding what to emit. Commercial
+    // builds still need the per-dynasty chunk keys even though they publish no source geojson.
     if (rel !== INDEX_PATH && rel.endsWith('.geojson')) {
       const parts = rel.slice(DATA_DIR.length + 1).split('/');
       if (parts.length === 2) {
@@ -398,22 +456,30 @@ function buildOutputs(rootDir = ROOT) {
         dynastyKeys.get(dyn).push(snapKey);
       }
     }
+    // Commercial builds publish no source geojson at all: even the "kept" polity/region features
+    // sit in files that also contain prefecture-only features, so shipping the files would leak
+    // CHGIS geometry bytes regardless of which features are referenced at runtime.
+    if (commercial && rel.startsWith(`${DATA_DIR}/`)) continue;
+    const licenseNotice = commercial ? LICENSE_NOTICE_COMMERCIAL : LICENSE_NOTICE;
+    const normalized = rel === INDEX_PATH ? json : (({ type, license, ...rest }) => ({ type, license: licenseNotice, ...rest }))(json);
+    outputs[rel] = formatSource(normalized);
   }
-  outputs[FULL_PATH] = encodeBundle(doc, { keys: index.order });
-  outputs[BOOT_PATH] = encodeBundle(doc, { keys: index.boot, isBoot: true });
+  const bundleDoc = commercial ? stripPrefectures(doc) : doc;
+  outputs[FULL_PATH] = encodeBundle(bundleDoc, { keys: index.order });
+  outputs[BOOT_PATH] = encodeBundle(bundleDoc, { keys: index.boot, isBoot: true });
   for (const [dyn, keys] of [...dynastyKeys.entries()].sort((a, b) => a[0].localeCompare(b[0]))) {
     if (dyn === 'prc') continue; // s_prc is empty (provinces hydrate it) and acts as full-bundle sentinel.
     const chunkKeySet = new Set(keys);
     // Pull in any cross-dynasty prefRef/regionRef targets (e.g. wudai -> s_beisong_a) so each chunk is self-contained.
     for (const k of [...chunkKeySet]) {
-      const snap = doc.snapshots[k];
+      const snap = bundleDoc.snapshots[k];
       if (!snap || Array.isArray(snap)) continue;
-      if (snap.prefRef && doc.snapshots[snap.prefRef]) chunkKeySet.add(snap.prefRef);
-      if (snap.regionRef && doc.snapshots[snap.regionRef]) chunkKeySet.add(snap.regionRef);
+      if (snap.prefRef && bundleDoc.snapshots[snap.prefRef]) chunkKeySet.add(snap.prefRef);
+      if (snap.regionRef && bundleDoc.snapshots[snap.regionRef]) chunkKeySet.add(snap.regionRef);
     }
     const orderedKeys = index.order.filter((k) => chunkKeySet.has(k));
     if (orderedKeys.length) {
-      outputs[`${CHUNKS_DIR}/${dyn}.js`] = encodeBundle(doc, { keys: orderedKeys, isBoot: true });
+      outputs[`${CHUNKS_DIR}/${dyn}.js`] = encodeBundle(bundleDoc, { keys: orderedKeys, isBoot: true });
     }
   }
   return outputs;
@@ -431,13 +497,35 @@ function checkOutputs(rootDir = ROOT) {
   return problems;
 }
 
+const COMMERCIAL_DIR = 'dist/commercial';
+
+/**
+ * Writes the CHGIS-free bundle set into dist/commercial/js/ (never touching the source bundles
+ * or the default output). The caller can then copy these over a deployed site's js/ directory.
+ */
+function writeCommercialBundles(rootDir = ROOT, log = console.log) {
+  const outputs = buildOutputs(rootDir, { commercial: true });
+  let written = 0;
+  for (const [rel, text] of Object.entries(outputs)) {
+    const full = path.join(rootDir, COMMERCIAL_DIR, rel);
+    if (!fs.existsSync(full) || fs.readFileSync(full, 'utf8') !== text) {
+      fs.mkdirSync(path.dirname(full), { recursive: true });
+      fs.writeFileSync(full, text);
+      log(`✓ Wrote ${COMMERCIAL_DIR}/${rel}`);
+      written++;
+    }
+  }
+  return written;
+}
+
 function main(argv) {
   const args = argv.slice(2);
   if (args.includes('--help') || args.includes('-h')) {
     console.log(
-      'Usage: node scripts/build_atlas.js [--check]\n' +
-        `  (default)  Normalize ${DATA_DIR}/ formatting, rebuild ${FULL_PATH} and ${BOOT_PATH}, refresh index.html hashes\n` +
-        '  --check    Verify formatting and bundles without writing'
+      'Usage: node scripts/build_atlas.js [--check | --commercial]\n' +
+        `  (default)    Normalize ${DATA_DIR}/ formatting, rebuild ${FULL_PATH} and ${BOOT_PATH}, refresh index.html hashes\n` +
+        '  --check      Verify formatting and bundles without writing\n' +
+        `  --commercial Write a CHGIS-free bundle set into ${COMMERCIAL_DIR}/ (full site assembled by scripts/build_commercial.js)`
     );
     return 0;
   }
@@ -449,6 +537,11 @@ function main(argv) {
       return 1;
     }
     console.log(`✓ ${DATA_DIR}/ is formatted and ${FULL_PATH} / ${BOOT_PATH} are up to date`);
+    return 0;
+  }
+  if (args.includes('--commercial')) {
+    const written = writeCommercialBundles();
+    console.log(`✓ Commercial bundles: ${written ? `${written} file(s) written` : 'already up to date'} in ${COMMERCIAL_DIR}/`);
     return 0;
   }
   const { written, hashesChanged } = writeOutputs();
@@ -486,7 +579,11 @@ module.exports = {
   formatSource,
   loadSources,
   encodeBundle,
+  stripPrefectures,
   buildOutputs,
   checkOutputs,
   writeOutputs,
+  writeCommercialBundles,
+  COMMERCIAL_DIR,
+  LICENSE_NOTICE_COMMERCIAL,
 };
