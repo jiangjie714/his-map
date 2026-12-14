@@ -154,8 +154,15 @@
       }
       emit('reset', null);
     },
-    /** 重新弹出选择条（隐私页"修改广告偏好"用） */
+    /** 重新弹出选择条（隐私页「修改广告偏好」/ 首页「Cookie 设置」用） */
     reopen: function () {
+      // 读者可能是在「已拒绝」之后想改主意：先摘掉拒绝态的样式类，
+      // 否则同意条会继承 consent-denied 下的收敛样式而看不清。
+      try {
+        document.documentElement.classList.remove('consent-denied');
+      } catch (e) {
+        /* noop */
+      }
       buildBar(true);
     },
     onChange: function (fn) {

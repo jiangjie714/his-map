@@ -2519,6 +2519,10 @@
       setMoreCopy('lbl-guide-places', 'Place Chronicles', '地区志');
       setMoreCopy('txt-guide-grp-about', 'About & Notices', '关于与声明');
       setMoreCopy('lbl-guide-disclaimer', 'Sources & License', '数据与声明');
+      // 合规显性入口：广告同意写在 localStorage，用户需要一条随时可见的路径回去改主意
+      setMoreCopy('lbl-guide-cookie', 'Cookies & Ads', 'Cookie 与广告');
+      setMoreCopy('lbl-consent-settings', 'Cookies', 'Cookie 设置');
+      if (typeof this._syncConsentLabel === 'function') this._syncConsentLabel();
       setMoreCopy('lbl-guide-privacy', 'Privacy Policy', '隐私政策');
       setMoreCopy('txt-guide-grp-share', 'Share & Embed', '分享与接入');
       setMoreCopy('lbl-guide-sharing', 'Share & Embed', '分享与嵌入');
@@ -6577,12 +6581,23 @@
               ? ev.landmark.en || ev.landmark.zh
               : this._zh(ev.landmark.zh);
           li.innerHTML = `<span class="ev-yr">${yrLabel}</span><span>${text}</span>`;
-          li.addEventListener('click', () => {
+          // 政权档案态的事件条目同样是可点跳转，补键盘可达（与编年列表一致）
+          li.tabIndex = 0;
+          li.setAttribute('role', 'button');
+          li.setAttribute('aria-label', `${yrLabel} ${text}`);
+          const activate = () => {
             this.stopAutoplay();
             if (window.innerWidth <= 900 && this.mobileChronicleOpen) this.toggleMobileChronicle(false);
             this.jumpToYear(ev.year);
             if (ev.milestone && ev.dynasty) this.openMilestoneBalloon(ev.dynasty, ev.milestone);
             if (ev.coord) this._panToward(ev.coord[0], ev.coord[1]);
+          };
+          li.addEventListener('click', activate);
+          li.addEventListener('keydown', (e) => {
+            if (e.target !== li) return;
+            if (e.key !== 'Enter' && e.key !== ' ' && e.key !== 'Spacebar') return;
+            e.preventDefault();
+            activate();
           });
           ul.appendChild(li);
         }
@@ -7172,6 +7187,37 @@
           ? `<button type="button" class="ev-seal-tag ev-story-tag" title="${this.locale === 'en' ? 'Event Storyline — click to trace the full multi-act campaign' : `大事件全脉络 · 点击展开「${storyHit.titleZh || '大事件'}」时空推演`}">${this.locale === 'en' ? 'Story' : '始末'}</button>`
           : '';
         li.innerHTML = `<span class="ev-yr">${yrLabel}</span><span>${this.milestoneHeadline(dynasty, m)}${badge}${sealBadge}${storyBadge}</span>`;
+        // 键盘可达：li 本身不可聚焦，整条事件此前只有鼠标能跳转。
+        // 补 tabindex + role=button + Enter/Space，让 Tab 走到时与 hover 同款朱栏反馈。
+        li.tabIndex = 0;
+        li.setAttribute('role', 'button');
+        li.setAttribute(
+          'aria-label',
+          `${yrLabel} ${this.milestoneHeadline(dynasty, m)}`
+        );
+        const activateMilestone = () => {
+          this.stopAutoplay();
+          if (window.innerWidth <= 900 && this.mobileChronicleOpen) {
+            this.toggleMobileChronicle(false);
+          }
+          this._suppressChronicleAutoScroll = true;
+          try {
+            this.jumpToYear(targetY);
+            this.openMilestoneBalloon(dynasty, m);
+          } finally {
+            this._suppressChronicleAutoScroll = false;
+          }
+          this._frameMilestoneAnchors(dynasty, m, {
+            isMapChange: Boolean(snapShift || m.year === dynasty.toYear),
+          });
+        };
+        li.addEventListener('keydown', (e) => {
+          if (e.key !== 'Enter' && e.key !== ' ' && e.key !== 'Spacebar') return;
+          // 玺/始末等子按钮自己处理键盘，不要重复触发整条跳转
+          if (e.target !== li) return;
+          e.preventDefault();
+          activateMilestone();
+        });
         const sealBtn = li.querySelector('.ev-seal-tag:not(.ev-story-tag)');
         if (sealBtn && relicStopIdx !== null) {
           sealBtn.addEventListener('click', (e) => {
@@ -7218,8 +7264,7 @@
           this._frameMilestoneAnchors(dynasty, m, {
             isMapChange: Boolean(snapShift || m.year === dynasty.toYear),
           });
-        });
-        ul.appendChild(li);
+        });        ul.appendChild(li);
       }
       this._updateMobileChronicleBtn(dynasty);
       this._renderDynastyMonarchs(dynasty);
@@ -12318,6 +12363,45 @@
         morePopover.addEventListener('click', () => {
           this._closeMorePopover();
         });
+        // 地脚「Cookie 设置」：撤回/改授广告同意的常驻入口。
+        // 同意条本身只在首次进入或 6 个月后出现，读者此前没有随时可行的撤回路径。
+        const consentBtn = this._id('act-consent-settings');
+        if (consentBtn) {
+          const consentLbl = this._id('lbl-consent-settings');
+          const syncConsentLabel = () => {
+            if (!consentLbl) return;
+            consentLbl.textContent =
+              this.locale === 'en' ? 'Cookies' : this._zh('Cookie 设置');
+            // 当前是否已授予广告同意 → 用颜色区分，省得读者点进去才知道
+            let granted = false;
+            try {
+              const raw = window.localStorage.getItem('atlas.consent.v1');
+              granted = Boolean(raw && JSON.parse(raw).ads === 'granted');
+            } catch (_) {
+              granted = false;
+            }
+            consentBtn.classList.toggle('is-active', granted);
+            consentBtn.title = granted
+              ? this.locale === 'en'
+                ? 'Ad cookies are on — click to review'
+                : '已允许广告 Cookie · 点击修改'
+              : this.locale === 'en'
+                ? 'Cookie & ad preferences'
+                : 'Cookie 与广告偏好 · 随时修改';
+          };
+          syncConsentLabel();
+          this._syncConsentLabel = syncConsentLabel;
+          consentBtn.addEventListener('click', () => {
+            const api = window.ATLAS_CONSENT;
+            if (api && typeof api.reopen === 'function') {
+              api.reopen();
+              syncConsentLabel();
+              return;
+            }
+            // 无广告配置 / 同意模块未装载时，退回到隐私政策页，避免点了没反应
+            window.open('topics/privacy.html', '_blank', 'noopener');
+          });
+        }
         const copyLinkBtn = this._id('act-more-copy-link');
         if (copyLinkBtn) {
           copyLinkBtn.addEventListener('click', (e) => {

@@ -333,7 +333,7 @@
       } catch (e) {}
     })();
   </script>
-  <link rel="stylesheet" href="css/style.css?v=dc6d07af" />
+  <link rel="stylesheet" href="css/style.css?v=16b95804" />
   <!-- Brand single source of truth: must load before any atlas script that reads window.BRAND. -->
   <script src="brand.config.js?v=f7aa90f9"></script>
   <script defer src="js/china_geo_data.js?v=aa50363b"></script>
@@ -344,7 +344,7 @@
   <script defer src="js/map_data.js?v=4a1ce168"></script>
   <script defer src="js/lore_core.js?v=04e4e758"></script>
   <script defer id="atlas-app-script"
-    src="js/app.js?v=1731afa7"
+    src="js/app.js?v=a30b5f5c"
     data-v-hant="340062f4"
     data-v-snapshots="f7aefe29"
     data-v-quiz-poster="3e1de32c"
@@ -364,7 +364,7 @@
   ></script>
   <script defer src="js/atlas_search.js?v=5d42ea3b"></script>
   <!-- 同意管理：必须先于 ad_slot.js。未取得同意前，任何联盟脚本都不会落地。 -->
-  <script defer src="js/consent.js?v=74651902"></script>
+  <script defer src="js/consent.js?v=1d62c0c8"></script>
   <!-- 刊记（广告位）运行时：必须在 DOM 之后执行，defer 足够 -->
   <script defer src="js/ad_slot.js?v=b6d5b50a"></script>
   <meta name="description" id="meta-description" content="交互式中国历史地图时间轴（约公元前2070年夏代至现代）：浏览22个朝代200+多阶段历史疆域、州郡道省政区、黄河改道水系、历代古城古今地名对照（点地溯源）、天下名关与青史人物行迹，支持现代省界对照、古地名挑战与简繁中英三语。" />
@@ -785,7 +785,7 @@
   <link data-font-href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;600;700&family=Noto+Sans+SC:wght@400;500&display=swap" rel="stylesheet" media="print" onload="this.media='all'" />
   <link data-font-href="https://fonts.googleapis.com/css2?family=Ma+Shan+Zheng&text=%20%26%27ACDEFHJKLMNPQRSTWXYZabcdefghilmnoprstuvxy%E4%B8%89%E4%B8%9C%E4%B8%AD%E4%BA%94%E4%BA%BA%E4%BB%A3%E5%85%83%E5%85%AD%E5%85%B1%E5%8C%97%E5%8D%81%E5%8D%8E%E5%8D%97%E5%91%A8%E5%92%8C%E5%94%90%E5%95%86%E5%9B%BD%E5%A4%8F%E5%AE%8B%E5%B1%B1%E5%BF%97%E6%88%98%E6%98%8E%E6%98%A5%E6%99%8B%E6%9C%9D%E6%B0%91%E6%B1%89%E6%B2%B3%E6%B8%85%E7%A7%8B%E7%A7%A6%E8%A5%BF%E9%9A%8B&display=swap" rel="stylesheet" media="print" onload="this.media='all'" />
   <!-- Analytics: anonymous click counter (workers/stats); external beacons load post-paint so unreachable hosts never stall DOMContentLoaded -->
-  <script defer src="js/atlas_track.js?v=5e810593"></script>
+  <script defer src="js/atlas_track.js?v=486f6f69"></script>
 </head>
 <body>
   <div id="atlas-shell">
@@ -984,6 +984,10 @@
             <a id="lnk-guide-disclaimer" class="more-pop-link" role="menuitem" href="topics/about.html#sec-disclaimer" target="_blank" rel="noopener">
               <svg class="btn-svg" viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M4 1.9h5.2L12.6 5.3V14H4z" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round"/><path d="M9 2v3.6h3.6M6 8.2h4M6 10.6h4" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/></svg>
               <span class="more-link-text"><span id="lbl-guide-disclaimer" class="more-link-title">数据与声明</span></span>
+            </a>
+            <a id="lnk-guide-cookie" class="more-pop-link" role="menuitem" href="topics/about.html#sec-cookie" target="_blank" rel="noopener">
+              <svg class="btn-svg" viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><circle cx="8" cy="8" r="6.2" fill="none" stroke="currentColor" stroke-width="1.3"/><circle cx="6.1" cy="6.3" r="0.85" fill="currentColor"/><circle cx="9.9" cy="6.5" r="0.85" fill="currentColor"/><circle cx="7.4" cy="10" r="0.85" fill="currentColor"/><path d="M11.9 8.6c.9 0 1.6.7 1.6 1.6 0 .5-.2.9-.6 1.2" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/></svg>
+              <span class="more-link-text"><span id="lbl-guide-cookie" class="more-link-title">Cookie 与广告</span></span>
             </a>
             <a id="lnk-guide-privacy" class="more-pop-link" role="menuitem" href="topics/privacy.html" target="_blank" rel="noopener">
               <svg class="btn-svg" viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M8 1.8 13 3.6v4.2c0 3-2 5.2-5 6.4-3-1.2-5-3.4-5-6.4V3.6z" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round"/><path d="M6 8l1.5 1.5L10.2 6.6" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"/></svg>
@@ -1259,6 +1263,16 @@
     </main>
 
     <footer id="scrubber-dock" aria-label="历史年份时间轴">
+      <!-- 刊记 · 地脚书耳（ad-slot: ear）
+           古籍书耳在书页左缘，窄竖条，竖排字。这里定位为站内推广 / 品牌位，
+           不放第三方大广告，避免在 76px 里塞不下的物料把时间轴撑坏。
+           2026-12 UI 优化：从 footer 末尾前移到「播放控件」之前，独占网格第二列
+           （见 css 中 #scrubber-dock 的 grid-template-columns），时间轴轨道不再被
+           它抢占宽度而被推出右缘；右端空出的位置留给「Cookie 设置」。 -->
+      <aside class="ad-slot ad-slot--ear" data-ad-slot="ear" data-ad-format="ear" aria-label="刊记推广位">
+        <div class="ad-slot-body"></div>
+      </aside>
+
       <div class="playback-controls-group">
         <button id="act-autoplay" class="round-btn" type="button" title="自动播放 / 暂停（空格）" aria-label="播放" aria-pressed="false">
           <svg class="ico-svg" viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><polygon points="4.5,2.8 13.2,8 4.5,13.2" fill="currentColor"/></svg>
@@ -1303,12 +1317,13 @@
         <button id="act-mobile-year-close" class="mye-close" type="button" aria-label="关闭">×</button>
       </form>
 
-      <!-- 刊记 · 地脚书耳（ad-slot: ear）
-           古籍书耳在地脚右缘，窄竖条，竖排字。这里定位为站内推广 / 品牌位，
-           不放第三方大广告，避免在 76px 里塞不下的物料把时间轴撑坏。 -->
-      <aside class="ad-slot ad-slot--ear" data-ad-slot="ear" data-ad-format="ear" aria-label="刊记推广位">
-        <div class="ad-slot-body"></div>
-      </aside>
+      <!-- Cookie 与广告偏好：常驻入口。
+           同意条只在首次进入（或 6 个月后）出现，此按钮让读者在任何时候都能
+           撤回或重新授予广告同意 —— GDPR ePrivacy 对"撤回与给予同等便利"的要求。 -->
+      <button id="act-consent-settings" class="dock-consent-btn" type="button" title="Cookie 与广告偏好 · 随时修改" aria-label="Cookie 与广告偏好">
+        <svg class="ico-svg" viewBox="0 0 16 16" width="12" height="12" aria-hidden="true"><circle cx="8" cy="8" r="6.1" fill="none" stroke="currentColor" stroke-width="1.3"/><circle cx="6.1" cy="6.4" r="0.8" fill="currentColor"/><circle cx="9.9" cy="6.6" r="0.8" fill="currentColor"/><circle cx="7.4" cy="10" r="0.8" fill="currentColor"/></svg>
+        <span id="lbl-consent-settings">Cookie 设置</span>
+      </button>
     </footer>
   </div>
     <nav id="seo-atlas-directory" class="sr-only-seo" aria-hidden="true" aria-label="中国历代疆域、点人溯事与天下名关索引">
