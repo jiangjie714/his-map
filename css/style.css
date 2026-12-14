@@ -10885,6 +10885,20 @@ html.is-forced-landscape .search-results-list {
   }
   .dock-consent-btn {
     padding: 6px 7px;
+    /* 只剩图标时宽度塌到 ~28px，低于 WCAG 2.2 · 2.5.8 的 24px 底线余量太小。
+       用 min-width 把热区撑到 30px，同时保持视觉仍是"小印章"。
+       高度交给行高，避免撑高地脚首行（曾因此把年份气泡顶掉）。 */
+    min-width: 30px;
+    justify-content: center;
+    /* 触控设备上放大到易点尺寸；鼠标端保持紧凑，不挤占年份步进 */
+  }
+}
+
+@media (pointer: coarse) {
+  .dock-consent-btn {
+    min-width: 36px;
+    min-height: 32px;
+    padding: 6px 8px;
   }
 }
 
@@ -10931,16 +10945,27 @@ html.is-forced-landscape .search-results-list {
   }
 }
 
-/* --- 8. 窄屏同意条：上移到时间轴之上 -----------------------------------
- * 同意条固定在 bottom:0，375×812 下正好盖住地脚的时间轴（读者第一次进来就被
- * 挡住最核心的操作）。窄屏抬高到地脚之上，并在两者之间留 6px 呼吸。
- * 地脚高度 91px（28px 控件行 + 45px 轨道行 + 内边距），取 var 兜底。
+/* --- 8. 同意条：贴在地脚上缘，任何宽度都不压时间轴 ----------------------
+ * 原做法两条腿都在猜高度：
+ *   · 基线 `bottom: 0` + 内边距，条直接坐在视口底部，正压地脚；
+ *   · 小屏补丁 `bottom: var(--dock-h-mobile, 118px)` —— 这个变量**从未定义**，
+ *     118px 是硬编码旧值。
+ * 而地脚实高随内容浮动：实测 1440 宽 97px、768 宽 129px、390/375 宽 113px。
+ * 固定像素永远对不齐，三种尺寸下都能复现遮挡（768 竖屏整块盖住播放控件）。
+ *
+ * 修法：不再猜。app.js 用 ResizeObserver 把 `#scrubber-dock` 的实测高度写进
+ * 根节点变量 `--dock-h`，条以它为停靠偏移；没有 JS 时退回 118px。
+ * 全宽度生效 —— 只有手机需要避让是错误假设，平板与桌面同样会盖住地脚。
+ * 强制横屏（#atlas-shell 旋转 90°）时 bottom 走的是旋转前的竖屏坐标系，
+ * 地脚在旋转后占据的是"左侧竖条"，故横屏下改用 left 偏移，见下方规则。
  */
+.consent-bar {
+  /* 6px 呼吸：紧贴会让条的描边与地脚上缘的阴刻线糊在一起 */
+  bottom: calc(var(--dock-h, 118px) + 6px);
+}
+
 @media (max-width: 640px) {
   .consent-bar {
-    /* 地脚在 375 宽下实测 113px 高（28 控件行 + 67 轨道行 + 内边距 + 安全区）。
-       112px 起会让同意条压住地脚上缘的年份气泡；取 118px 兜住换行余量。 */
-    bottom: var(--dock-h-mobile, 118px);
     padding-left: 10px;
     padding-right: 10px;
   }

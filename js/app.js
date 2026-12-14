@@ -8222,6 +8222,23 @@
         this._refreshBandLabels();
       }
       let lastResizeWidth = typeof window !== 'undefined' ? window.innerWidth : 0;
+      // 同意条锚在地脚上缘：把地脚实测高度写进文档级 `--dock-h`（CSS 裸兜底 118px）。
+      // 地脚高度随年份气泡换行、安全区、字号浮动（量到过 97 / 113 / 129px），
+      // 硬编码像素必然对不齐，所以用 ResizeObserver 而非只在 resize 时算一次。
+      // 写在 documentElement 上：同意条是 consent.js 直接挂 body 的，
+      // 与地脚没有祖先关系，只有根节点上的变量两边都读得到。
+      const writeDockHeight = () => {
+        const d = this._id('scrubber-dock');
+        if (!d) return;
+        const h = Math.round(d.getBoundingClientRect().height);
+        if (h > 0) document.documentElement.style.setProperty('--dock-h', h + 'px');
+      };
+      this._writeDockHeight = writeDockHeight;
+      writeDockHeight();
+      if (typeof ResizeObserver !== 'undefined') {
+        this._dockResizeObserver = new ResizeObserver(writeDockHeight);
+        this._dockResizeObserver.observe(dock.parentNode || dock);
+      }
       window.addEventListener('resize', () => {
         const vw = typeof window !== 'undefined' ? window.innerWidth : 0;
         if (Math.abs(vw - lastResizeWidth) <= 2) return;
@@ -8231,6 +8248,7 @@
         this._fitBandLabels();
         this._updateScaleBar();
         this._syncScrubberUi();
+        writeDockHeight();
       });
     }
 
