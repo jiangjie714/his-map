@@ -1,0 +1,237 @@
+{
+  "epoch": "2026-12-14",
+  "themes": [
+    {
+      "id": "timeline",
+      "label": "时间轴疆域",
+      "tagsZh": "#历史 #古地图 #中国历史 #数据可视化",
+      "tagsEn": "#ChinaHistory #HistoricMaps #DataViz #GIS",
+      "zh": [
+        {
+          "deep": "year=-403",
+          "text": "公元前403年，三家分晋。\n从这一刻起拖动时间轴，两千年疆域在你指尖分合：战国七雄并立、汉末群雄割据、南北朝对峙、宋辽夏金同屏。\n18个历史时期，200余幅多阶段快照。\n\n{URL}"
+        },
+        {
+          "deep": "year=1881",
+          "text": "1881年，曾纪泽从沙俄手中收回伊犁。\n1946年，版图由「秋海棠」变为「雄鸡」。\n\n山河志把每一次开疆与失地都做成可单独切换的节点，切换时浮现上一阶段的朱砂虚线残影——盈亏得失，一目了然。\n\n{URL}"
+        },
+        {
+          "deep": "year=648",
+          "text": "公元648年，唐置安西四镇。\n1288年，元设宣政院辖西藏。\n\n一张宣纸设色的古舆图，把两千四百年的疆域变迁收进一条可拖动的时间轴。悬停图例高亮政权，点击展开它的存续年代与都城变迁。\n\n{URL}"
+        }
+      ],
+      "en": [
+        {
+          "deep": "year=-403",
+          "text": "403 BCE: the Partition of Jin.\nDrag the timeline from there and 2,000 years of Chinese borders rise and fall — Seven Warring States, Han warlords, the North–South split, Song beside Liao, Xia and Jin.\n18 periods, 200+ snapshots.\n\n{URL}"
+        },
+        {
+          "deep": "year=1881",
+          "text": "1881: Zeng Jize recovers Ili from Russia.\n1946: the map shifts from \"Begonia Leaf\" to \"Rooster\".\n\nEvery gain and loss is a switchable node — switching shows a dashed vermilion ghost of the previous border. At a glance.\n\n{URL}"
+        },
+        {
+          "deep": "year=648",
+          "text": "648 CE: Tang sets up the Four Garrisons of Anxi.\n1288: Yuan creates the Xuanzhengyuan over Tibet.\n\nA parchment atlas folding 2,400 years of shifting borders into one scrubbable timeline. Hover a legend swatch to highlight a polity.\n\n{URL}"
+        }
+      ]
+    },
+    {
+      "id": "trace_place",
+      "label": "点城读史",
+      "tagsZh": "#历史 #古都 #地名沿革 #中国历史",
+      "tagsEn": "#ChinaHistory #HistoricalGeography #ChangAn #Maps",
+      "zh": [
+        {
+          "deep": "year=741&place=长安",
+          "text": "长安，两千年里换过多少名字？\n\n点开它，读到18个时期的名称与辖境变迁：战国郡县、汉代刺史部、唐代道、宋代路，到元明清行省与今市。\n下接「此地发生的事」——玄武门之变就发生在这张图上。\n\n{URL}"
+        },
+        {
+          "deep": "year=1415&place=应天府",
+          "text": "永乐十三年（1415年）的应天府，郑和船队正从龙江关启航。\n\n点击地图上任意古城或名关，打开「点地溯源」：地名沿革长卷、都城标记、治所说明，再加上每个朝代在此地发生的关键事件。\n\n{URL}"
+        },
+        {
+          "deep": "year=819&place=蓝关",
+          "text": "「云横秦岭家何在，雪拥蓝关马不前。」\n\n韩愈勒马的那个蓝关，就在这张图上，以汉阙形制绘制，附形势说明。\n函谷关、潼关、剑门关、雁门关、玉门关、阳关、山海关，同理。\n\n{URL}"
+        }
+      ],
+      "en": [
+        {
+          "deep": "year=741&place=长安",
+          "text": "How many names did Chang'an carry in two millennia?\n\nClick it for its name and jurisdiction across all 18 periods — Warring States commanderies to today's city. Then the events that happened there.\n\n{URL}"
+        },
+        {
+          "deep": "year=1415&place=应天府",
+          "text": "Yingtian Prefecture, 1415. Zheng He's fleet is leaving the Longjiang shipyards.\n\nClick any ancient city or strategic pass for a Trace Place card: a genealogy of names, capital badges, seat notes, and the key events that unfolded on that exact ground.\n\n{URL}"
+        },
+        {
+          "deep": "year=819&place=蓝关",
+          "text": "\"Clouds hang across the Qinling — where is home? Snow blocks Languan, my horse will not go on.\"\n\nHan Yu's Languan is on this map, drawn as a Hanque gatehouse with terrain notes. So are Hangu, Tongguan, Jianmen, Yanmen and Shanhai.\n\n{URL}"
+        }
+      ]
+    },
+    {
+      "id": "person",
+      "label": "人物纪事",
+      "tagsZh": "#历史 #苏轼 #诸葛亮 #玄奘 #历史人物",
+      "tagsEn": "#ChinaHistory #SuShi #ZhugeLiang #Xuanzang #History",
+      "zh": [
+        {
+          "deep": "person=sushi",
+          "text": "苏轼一生（1056—1101）：眉山、汴京、密州望月、黄州赤壁、惠州、渡海至儋州。\n\n输入一个名字，把他一生的关键节点按年份钉在不断变动的疆域上。每走一步，时间轴、在位帝王、年号都随之同步。\n\n{URL}"
+        },
+        {
+          "deep": "person=zhangqian",
+          "text": "张骞凿空西域（前138—前126）：出长安，陷匈奴十余年不失汉节，通大宛、康居、大月氏。\n\n在舆图上一步步走完这条路，每一站都给出史料摘录与当时的疆域版图。\n\n{URL}"
+        },
+        {
+          "deep": "person=libai,dufu",
+          "text": "输入「李白, 杜甫」，两条不同颜色的行程合并到同一条时间轴。\n\n共存的年份有标尺，同年相遇的地点连线，「共 N 站」可筛出交集。\n杜甫梦李白的那几年，他们在哪？\n\n{URL}"
+        }
+      ],
+      "en": [
+        {
+          "deep": "person=sushi",
+          "text": "Su Shi's life (1056–1101): Meishan, Kaifeng, the moon at Mizhou, the Red Cliffs at Huangzhou, Huizhou, then across the sea to Danzhou.\n\nType a name and every milestone pins onto borders that shift beneath his feet.\n\n{URL}"
+        },
+        {
+          "deep": "person=zhangqian",
+          "text": "Zhang Qian's mission west (138–126 BCE): out of Chang'an, a decade in Xiongnu captivity without surrendering the Han staff, on to Dayuan, Kangju and the Greater Yuezhi.\n\nWalk the route stop by stop, with primary-source excerpts at each one.\n\n{URL}"
+        },
+        {
+          "deep": "person=libai,dufu",
+          "text": "Type \"Li Bai, Du Fu\" and two journeys merge onto one timeline in different colours — a co-lifespan ruler, linked encounters in shared years, and a filter for their intersections.\n\nThe years Du Fu dreamed of Li Bai: where was each of them?\n\n{URL}"
+        }
+      ]
+    },
+    {
+      "id": "quiz",
+      "label": "答题小试",
+      "tagsZh": "#历史 #古地名 #历史知识 #问答",
+      "tagsEn": "#ChinaHistory #GeographyQuiz #HistoryQuiz #Maps",
+      "zh": [
+        {
+          "deep": "year=-121&quiz=locate",
+          "text": "地名标签隐去，只给一段不点破今名的朝代线索。\n把准星按到图上，按大圆距离评分。\n\n十轮由易到难，走完按总分授予古代舆图职衔——「太史令·舆图大家」「职方郎中」「州郡从事」。\n你能拿几品？\n\n{URL}"
+        },
+        {
+          "deep": "year=208&quiz=locate",
+          "text": "「建安十三年，此地东风起，火烧连营。」\n\n不给地名，只给线索，你来把针扎到图上。十轮古地名小试，按大圆距离算分，最后授你一个古代官衔。\n\n{URL}"
+        }
+      ],
+      "en": [
+        {
+          "deep": "year=-121&quiz=locate",
+          "text": "Labels hidden. One dynastic clue that avoids the modern name. Drop the pin, confirm, get scored by great-circle distance.\n\nTen rounds, easy to hard. Finish and you earn an old cartographic title: Grand Historian, or Prefectural Retainer.\n\n{URL}"
+        },
+        {
+          "deep": "year=208&quiz=locate",
+          "text": "\"13th year of Jian'an: the east wind rose here, and the fleet burned.\"\n\nNo place name — just the clue. Ten rounds, scored by great-circle distance, and an imperial title if you survive them all. Can you read a map the way a Han official could?\n\n{URL}"
+        }
+      ]
+    },
+    {
+      "id": "mcp",
+      "label": "MCP 与 Agent 接入",
+      "tagsZh": "#MCP #AIAgent #LLM #历史地理 #开源",
+      "tagsEn": "#MCP #AIAgent #LLM #DevTools #OpenSource",
+      "zh": [
+        {
+          "deep": "",
+          "text": "LLM 画历史地图最大的问题是：它得猜经纬度。\n\n山河志换了协议——只取两个语义参数：year 和 place。\n`?year=819&place=蓝关`\n\n地名解析、镜头聚焦、疆域渲染、沿革卡片，全由地图完成。模型不碰一个坐标。\n\n{URL}"
+        },
+        {
+          "deep": "person=xuanzang",
+          "text": "给 Agent 用，两个语义参数就够了。\n\n零依赖 MCP 服务，stdio，单次查询 <5ms，已发布为 npm 包 shanhe-atlas-mcp。三个工具：inspect_place / inspect_person / search_atlas。\n\nnpx -y shanhe-atlas-mcp\n\n{URL}"
+        }
+      ],
+      "en": [
+        {
+          "deep": "",
+          "text": "Letting an LLM draw a historical map is hard: it must guess coordinates.\n\nThis atlas uses another protocol — two semantic parameters, year and place.\n`?year=819&place=蓝关`\n\nNames, camera, borders, cards: the map does it. No coordinates.\n\n{URL}"
+        },
+        {
+          "deep": "person=xuanzang",
+          "text": "Two semantic parameters is all an agent needs.\n\nZero-dependency MCP server. stdio transport, <5ms per query, on npm as shanhe-atlas-mcp. Three tools: inspect_place, inspect_person, search_atlas.\n\nnpx -y shanhe-atlas-mcp\n\n{URL}"
+        }
+      ]
+    },
+    {
+      "id": "tech",
+      "label": "技术实现",
+      "tagsZh": "#开源 #数据可视化 #前端 #GIS #历史地图",
+      "tagsEn": "#OpenSource #DataViz #Frontend #GIS #WebDev",
+      "zh": [
+        {
+          "deep": "",
+          "text": "纯静态网页，无依赖，无构建步骤。\n\n几何数据以拓扑去重的 VLQ 紧凑编码内置，按年份只载入覆盖该年的快照，再做包围盒预筛加点在多边形内判断。\n\n想拿到矢量图层？一条命令导出标准 RFC 7946 GeoJSON。\n\n{URL}"
+        },
+        {
+          "deep": "",
+          "text": "手机竖屏打开会自动旋转90°按横屏排版——因为舆图要铺开才看得清。\n\n还支持 iframe 嵌入、深链分享、浏览器语音朗读纪年与大事。\n\n整站是纯静态的：python3 -m http.server 8000 就能跑。\n\n{URL}"
+        }
+      ],
+      "en": [
+        {
+          "deep": "",
+          "text": "A fully static site. No dependencies, no build step.\n\nGeometry ships as topology-deduplicated VLQ bundles. A point lookup loads only that year's snapshot, then bbox pre-filter before point-in-polygon.\n\nWant the layers? One command exports GeoJSON.\n\n{URL}"
+        },
+        {
+          "deep": "",
+          "text": "Open it on a phone in portrait and the page rotates itself 90° into landscape — an atlas needs width to be legible.\n\nAlso: iframe embedding, deep links to any moment, narration of years and events.\n\nAll static. `python3 -m http.server 8000` is the setup.\n\n{URL}"
+        }
+      ]
+    },
+    {
+      "id": "embed",
+      "label": "嵌入与复用",
+      "tagsZh": "#开源 #教学工具 #历史教学 #嵌入",
+      "tagsEn": "#OpenSource #EdTech #HistoryTeaching #Embed",
+      "zh": [
+        {
+          "deep": "",
+          "text": "想把某一年的疆域图放进你的博客、Notion 或课程站点？\n\n调好视图，复制网址，加个 &embed=1，塞进 iframe 就行。嵌入模式只保留地图、精简时间轴和标题牌。\n\n公众号、知乎、小红书不支持 iframe，直接分享链接。\n\n{URL}"
+        },
+        {
+          "deep": "",
+          "text": "代码 GPL-3.0，欢迎 Fork 自建部署。\n\n唯一例外是源自 CHGIS 的郡/州/府级边界——那层仅限学术非商业用途，不得再分发，所以默认不导出。\n\n数据来源与授权在 README 里逐层列清。\n\n{URL}"
+        }
+      ],
+      "en": [
+        {
+          "deep": "",
+          "text": "Want a year's borders inside your blog, Notion or course site?\n\nSet up the view, copy the URL, add &embed=1, drop it in an iframe. Embed mode keeps just the map, a compact timeline and a title chip.\n\nWeChat, Zhihu and Xiaohongshu don't allow iframes.\n\n{URL}"
+        },
+        {
+          "deep": "",
+          "text": "GPL-3.0, and forking is welcome.\n\nOne exception: the CHGIS-derived prefecture boundaries are academic, non-commercial use only and cannot be redistributed — so they're excluded by default.\n\nEvery layer's source and licence is listed in the README.\n\n{URL}"
+        }
+      ]
+    },
+    {
+      "id": "topics",
+      "label": "专题图志",
+      "tagsZh": "#历史 #深度阅读 #历史专题 #中国历史",
+      "tagsEn": "#ChinaHistory #LongRead #History #Reading",
+      "zh": [
+        {
+          "deep": "",
+          "text": "想安静地读，而不是拖地图？\n\n历史专题图志把舆图内容整理成可直接阅读、检索、分享的静态页面：重大事件始末、诗词路线与著名战役、十八时期的疆域变迁、人物生平与名城关隘沿革。\n\n页内年份、地点、人物都能一键跳回舆图对应画面。\n\n{URL}"
+        },
+        {
+          "deep": "event=anshi",
+          "text": "安史之乱，一站一站地推进。\n\n事件线也可以按站点播放：秦灭六国、楚汉之争、靖康之变、长征，双方以不同颜色分绘。\n\n每走一步，年份、在位帝王、年号与疆域全部同步。\n\n{URL}"
+        }
+      ],
+      "en": [
+        {
+          "deep": "",
+          "text": "Prefer reading to dragging?\n\nThe topic guides turn the atlas into pages you can read, search and share: event storylines, poetic routes and battles, border change across 18 periods, chronicles of people and cities.\n\nEvery entry links back to the map.\n\n{URL}"
+        },
+        {
+          "deep": "event=anshi",
+          "text": "The An Lushan Rebellion, stop by stop.\n\nEvent storylines play like journeys: Qin's conquest of the six states, the Chu–Han Contention, the Jingkang Catastrophe, the Long March — both sides in colour.\n\nEach step moves year, monarch and borders.\n\n{URL}"
+        }
+      ]
+    }
+  ]
+}
