@@ -4,7 +4,18 @@ compatibility_date = "2026-01-01"
 workers_dev = false
 
 routes = [
-  { pattern = "stats.deanchen.me", custom_domain = true }
+  # 2026-12-17 两次修正记录：
+  #   1. 原为 stats.deanchen.me —— 其 zone（deanchen.me）不在本账号下，
+  #      wrangler deploy 报 code 10082「Can't infer zone from route」。
+  #   2. 曾改为 stats.map.c2b3.cc.cd —— DNS 能解析到 Cloudflare，但 TLS 握手失败
+  #      （SSL alert 40）。原因是免费 Universal SSL 只覆盖 `c2b3.cc.cd` 与
+  #      `*.c2b3.cc.cd`（一级子域），**不覆盖 `*.*.c2b3.cc.cd` 两级子域**。
+  #      要覆盖两级子域需 Advanced Certificate Manager（付费）。
+  #   3. 最终用 stats.c2b3.cc.cd —— 一级子域，落在 Universal SSL 覆盖范围内。
+  #      代价是它与 js/atlas_track.js 的自动派生规则（`stats.${displayHost}`
+  #      = stats.map.c2b3.cc.cd）不一致，因此 brand.config.js 的 statsEndpoint
+  #      必须显式写出，不能留空。
+  { pattern = "stats.c2b3.cc.cd", custom_domain = true }
 ]
 
 [[analytics_engine_datasets]]

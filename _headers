@@ -32,21 +32,32 @@ https://:version.:project.pages.dev/*
   X-Robots-Tag: noindex, nofollow
 
 # ---------------------------------------------------------------------------
-# 3. HTML & documents: always revalidate so a new deploy shows up immediately.
-#    These are small; the win is freshness, not byte savings.
+# 3. HTML & documents: browser always revalidates, edge caches for 10 minutes.
+#
+#    2026-12-17 改：原配置为 `public, max-age=0, must-revalidate`，浏览器与 CDN
+#    两侧都完全不缓存，实测 cf-cache-status: DYNAMIC、TTFB 1.0–2.1s —— 每次访问
+#    都穿透到源站。这是当前首屏体感慢的主要原因，而首屏 JS 本身只有 1.37MB。
+#
+#    改为三段式：
+#      max-age=0              浏览器每次回源校验，保证读到新版本
+#      s-maxage=600           边缘缓存 10 分钟，绝大多数访问直接命中
+#      stale-while-revalidate 过期后先返回旧版、后台异步更新，消除等待
+#
+#    部署时 Cloudflare Pages 会自动 purge 该次部署涉及的路径，因此"改了看不到"
+#    的风险不存在；10 分钟窗口只影响非部署类的边缘过期刷新。
 # ---------------------------------------------------------------------------
 /index.html
-  Cache-Control: public, max-age=0, must-revalidate
+  Cache-Control: public, max-age=0, s-maxage=600, stale-while-revalidate=86400
   Link: <https://map.c2b3.cc.cd/>; rel=canonical
 
 /topics/*
-  Cache-Control: public, max-age=0, must-revalidate
+  Cache-Control: public, max-age=0, s-maxage=600, stale-while-revalidate=86400
 
 /sitemap.xml
-  Cache-Control: public, max-age=0, must-revalidate
+  Cache-Control: public, max-age=3600, s-maxage=3600
 
 /robots.txt
-  Cache-Control: public, max-age=0, must-revalidate
+  Cache-Control: public, max-age=3600, s-maxage=3600
 
 # ---------------------------------------------------------------------------
 # 4. Versioned JS/CSS — filename or ?v=<content hash>. A content change always

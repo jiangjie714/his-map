@@ -10192,9 +10192,14 @@ html.theme-bamboo.is-embed body::after {
   transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
 }
 
+/* 2026-12-17：同意与「仅必要」视觉等权。
+ * 原实现只给 --allow 加了朱色边框与朱色文字，等于把视觉重量偏向同意一侧，
+ * 这本身就是暗黑模式的镜像形态（拒绝侧被弱化）。GDPR 与《个人信息保护法》
+ * 要求拒绝与同意同样容易表达，所以两者共用同一套基础样式，只靠文字区分。
+ * 悬停态保留各自的轻微底色差异，不影响可辨识度。 */
 .consent-bar .consent-btn--allow {
-  border-color: var(--cinnabar, #b8432c);
-  color: var(--cinnabar, #b8432c);
+  border-color: var(--hairline-strong, rgba(36, 29, 23, 0.28));
+  color: var(--text-main, #2b2622);
 }
 
 .consent-bar .consent-btn:hover {

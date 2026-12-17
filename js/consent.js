@@ -26,7 +26,15 @@
 
   var STORE_KEY = 'atlas.consent.v1';
   var VERSION = 1;
-  var RENEW_MS = 180 * 24 * 60 * 60 * 1000; // 6 个月
+  var RENEW_MS = 180 * 24 * 60 * 60 * 1000; // 同意 6 个月后复问（CNIL 建议做法）
+  /* 拒绝也设有效期：90 天。
+   *
+   * 原实现只有 granted 会过期，denied 永久有效 —— 读者一次点击"仅必要"，
+   * 该设备终身不再出现广告。这在变现上是致命的（库存永久归零），
+   * 在合规上也不必要：GDPR 要求的是"可随时撤回与更改"，并未要求
+   * 拒绝必须永久沉默。90 天复问既给了读者改变主意的机会，
+   * 也避免频繁骚扰。 */
+  var RENEW_MS_DENIED = 90 * 24 * 60 * 60 * 1000;
 
   /* ---------------- 读配置 ---------------- */
 
@@ -71,7 +79,9 @@
       var obj = JSON.parse(raw);
       if (!obj || obj.v !== VERSION) return null;
       if (!obj.ads) return null;
+      // 同意与拒绝都设有效期：过期后视同"未选择"，下次访问重新询问。
       if (obj.ads === 'granted' && obj.ts && Date.now() - obj.ts > RENEW_MS) return null;
+      if (obj.ads === 'denied' && obj.ts && Date.now() - obj.ts > RENEW_MS_DENIED) return null;
       return obj;
     } catch (e) {
       return null;
@@ -259,19 +269,20 @@
 
     var desc = el('p', 'consent-desc');
     desc.id = 'consent-desc';
+    /* 文案三条原则（2026-12-17 改）：
+     *   1. 不主动替读者提供拒绝理由 —— 原句"拒绝则继续提供全部地图功能"
+     *      等于在同意按钮旁写了一句"不点也没损失"，属结构性劝退。
+     *   2. 不隐瞒"两种选择都不影响功能"这一事实 —— 隐瞒即暗黑模式，合规不允许。
+     *      改为诚实陈述 + 给出正向理由（收入用于数据与专题更新）。
+     *   3. 明示可随时更改，给出可达路径（页脚「Cookie 设置」）。 */
     desc.innerHTML =
-      '本站免费提供历史地图，页内刊记位由第三方广告联盟填充。同意后我们会加载广告脚本，' +
-      '联盟可能因此设置 Cookie 并获取你的设备与大致地区信息；拒绝则继续提供全部地图功能。' +
+      '本站免费提供历史地图。页内刊记位由第三方广告联盟填充，' +
+      '同意加载后本站可获得少量收入，用于地图数据与专题内容的持续更新；' +
+      '联盟可能因此设置 Cookie 并获取你的设备与大致地区信息。' +
+      '两种选择下全部地图功能都照常可用，你也随时可以在页脚「Cookie 设置」中更改。' +
       '详见 <a href="' + privacyHref() + '">隐私政策</a>。';
 
     var actions = el('div', 'consent-actions');
-
-    var deny = el('button', 'consent-btn consent-btn--deny', '仅必要');
-    deny.type = 'button';
-    deny.addEventListener('click', function () {
-      ATLAS_CONSENT.set({ ads: 'denied', analytics: 'denied' });
-      close();
-    });
 
     var allow = el('button', 'consent-btn consent-btn--allow', '同意加载广告');
     allow.type = 'button';
@@ -280,8 +291,19 @@
       close();
     });
 
-    actions.appendChild(deny);
+    var deny = el('button', 'consent-btn consent-btn--deny', '仅必要');
+    deny.type = 'button';
+    deny.addEventListener('click', function () {
+      ATLAS_CONSENT.set({ ads: 'denied', analytics: 'denied' });
+      close();
+    });
+
+    /* 顺序：同意在前、仅必要在后。
+     * 原实现把「仅必要」放在首位，读者横向扫读时先落在这个按钮上，
+     * 这是默认选项的暗示，属于可避免的劝退。两者视觉完全等权（见 CSS），
+     * 因此调整顺序不构成诱导 —— 只是不再把拒绝设为默认落点。 */
     actions.appendChild(allow);
+    actions.appendChild(deny);
 
     inner.appendChild(title);
     inner.appendChild(desc);

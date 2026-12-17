@@ -61,9 +61,18 @@
     repoUrl: 'https://github.com/jiangjie714/his-map',
 
     // 埋点与反馈 Worker 的地址。留空则自动派生为 stats.<域名> / feedback.<域名>。
-    // 若你还没部署自己的 Worker，可先设为空字符串以外的值以复用现有服务，
-    // 或直接设为 '' 让埋点在域名不匹配时自动静默。
-    statsEndpoint: '',
+    //
+    // ⚠️ 2026-12-17：statsEndpoint 曾留空，派生出的 stats.map.c2b3.cc.cd 实测 NXDOMAIN
+    //    （该子域未配置 DNS），导致所有 beacon 静默失败、广告漏斗数据恒为 0。
+    //
+    //    现显式指向 stats.c2b3.cc.cd（workers/stats/wrangler.toml 已绑定该 custom domain）。
+    //    为什么不直接用派生的 stats.map.c2b3.cc.cd：那是两级子域，
+    //    Cloudflare 免费 Universal SSL 只覆盖 *.c2b3.cc.cd（一级子域），
+    //    两级子域会 TLS 握手失败（实测 SSL alert 40），需付费 ACM 才能签出证书。
+    //
+    //    注意：该端点不随 displayHost 自动跟随。若将来更换域名，这里要手动同步，
+    //    并同步 workers/stats/wrangler.toml 的 routes 与 src/index.js 的 ALLOWED_ORIGINS。
+    statsEndpoint: 'https://stats.c2b3.cc.cd/e',
     feedbackEndpoint: '',
 
     // 联系邮箱（单点配置）。用于：
@@ -182,8 +191,57 @@
         },
         // 地脚书耳：时间轴右端窄竖条，76px 宽，联盟无对应尺寸，建议只放站内推广
         ear: { enabled: false, format: 'ear', html: '' },
-        // 浮层刊记：地图详情卡打开时出现（360x104，用原生横幅自适应）
-        sheet: { enabled: true, format: 'sheet', html: '' },
+
+        /* 专题页 · 文内刊记（topics/*.html 正文段落之间，96px 高）。
+         *
+         * ⚠️ 2026-12-17：此位此前在 slots 里**完全缺失**。ad_slot.js 的
+         *    slotConfig() 取不到配置就返回 null，刊位一路走到"优先级 D 空态"。
+         *    实测产物中 topic-colophon 有 351 个、topic-inline 有 323 个
+         *    （28 个单 section 页按 layout.js 设计跳过文内位），
+         *    合计 674 个刊位全部空转。
+         *
+         *    为什么这次先关闭而不是填广告：当前没有可用物料。
+         *      · Adsterra 后台每种格式只允许建一个广告位，Native Banner、
+         *        Display Banner 300×250、Social Bar 三个格式都已被首页占用；
+         *      · 96px 高的横条与 300×250 固定尺寸不匹配，硬塞会留白 154px；
+         *      · 填站内推广（相关专题）需要新增视觉样式，留到阶段 2-2
+         *        内链体系一起做，避免两次改同一个位。
+         *    显式关闭后布局自然收紧，正文中间不再露出一块「待刊」空白。 */
+        'topic-inline': { enabled: false, format: 'inline', html: '' },
+
+        /* 专题页 · 卷末牌记（topics/*.html 页脚之前，240px 高）。
+         *
+         * 2026-12-17 补上：此位此前同样缺失，是 702 个空转刊位里最大的一个。
+         * 卷末牌记是全站最大的展示位（240px），必须用上。
+         *
+         * 物料来源：复用 rail 的 Display Banner 300×250（广告位 300x250_1 /
+         * ID 32827716）。三点依据：
+         *   1. Adsterra 的「一个页面只能出现一次」约束作用于同一 HTML 文档。
+         *      专题页没有 headline / rail 位（首页以 ?embed=1 嵌在 iframe 里，
+         *      且 embed 模式下广告整体关停），所以本页是该 key 的唯一使用者。
+         *   2. 300×250 与 240px 预留高度只差 10px，CLS 影响可忽略；两侧留白
+         *      由 .ad-slot-body 的居中布局吃掉，视觉上读作"牌记居中"。
+         *   3. 不需要向 Adsterra 申请额外代码，即时生效。
+         *
+         * ⚠️ 代码顺序不能调：atOptions 必须先于外链脚本执行，否则 bauval.org
+         *    的脚本读不到 key 就什么都不渲染。 */
+        'topic-colophon': {
+          enabled: true,
+          format: 'colophon',
+          html:
+            '<script>' +
+            "atOptions={'key':'800ba8dfab401587b455f407a8d73ad2','format':'iframe','height':250,'width':300,'params':{}};" +
+            '<\/script>' +
+            '<script data-cfasync="false" src="https://bauval.org/22/800ba8dfab401587b455f407a8d73ad2"><\/script>',
+        },
+        /* 浮层刊记：地图详情卡打开时出现（360x104，用原生横幅自适应）。
+         *
+         * ⚠️ 2026-12-17 关闭：此位 enabled 曾为 true 但 html 为空。ad_slot.js 在
+         *    「已启用但无物料」时不会静默隐藏，而是渲染「待刊」空态占位 ——
+         *    等于在详情卡下方固定露出一块写着"待刊"的空白框，属于坏库存展示。
+         *    拿到第二个原生横幅代码后再改回 true 并填入 html。
+         *    （Adsterra 单站每种格式仅一个代码，需客服开通追加，见文件上方注释。） */
+        sheet: { enabled: false, format: 'sheet', html: '' },
 
         /* 社交条：Social Bar（广告位 SocialBar_1 / ID 32827715）。
          *

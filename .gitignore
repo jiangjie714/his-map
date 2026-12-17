@@ -25,3 +25,9 @@ _shot_*.html
 
 # Local agent workspace state
 /.workbuddy/
+
+# Wrangler 部署缓存（workers/stats 部署时生成，含本机临时状态）
+/.wrangler/
+
+# Pages 部署组装目录（scripts/deploy_pages.js 每次重建）
+/.deploy-tmp/
