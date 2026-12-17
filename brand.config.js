@@ -262,6 +262,38 @@
           html: '<script data-cfasync="false" src="https://bauval.org/14/1f5d7827333ae4301f0a457c4a2d9cb9"><\/script>',
         },
       },
+
+      /* ---------- 填充失败兜底：站内推广 ----------
+       * 广告脚本返回 200 **不等于**填充成功。联盟可能：
+       *   · 无库存 → 返回空响应（实测：curl 默认 UA 拿到 200 + 0 字节）
+       *   · 反无效流量 → 403（实测：机房 IP 142.249.39.128 被拒，
+       *     家宽 IP 111.201.197.201 正常返回 55 KB 脚本）
+       *   · 被读者的拦截插件挡掉
+       *
+       * 这几种情况下 .ad-slot-body 里只剩一个空容器，而刊位已经挂上
+       * has-content，读者看到的是一条空白横带加一个 × 按钮 —— 比不放广告更糟，
+       * 因为它既占了版面又什么也没给。
+       *
+       * 所以 js/ad_slot.js 注入后轮询最多 4 秒；确认里面没长出东西时改用下面
+       * 这段本站推广（不涉及第三方、不需同意、不计曝光），把空出来的版心换成
+       * 站内内链入口。没配这段就整槽移除，版面还给地图。
+       *
+       * 换内容只改这里。行内样式是刻意的：这段要能独立渲染，不依赖
+       * css/style.css 的类名，否则专题页（topics/assets/）少样式时会塌。 */
+      houseAd: {
+        enabled: true,
+        html:
+          '<div style="display:flex;align-items:center;justify-content:center;padding:8px 12px;box-sizing:border-box;line-height:1.4">' +
+          '<div style="text-align:center">' +
+          '<div style="font-size:10px;letter-spacing:0.2em;color:#8a7f74">本站专题</div>' +
+          '<div style="margin-top:5px;font-size:12.5px;white-space:nowrap">' +
+          '<a href="/topics/persons" style="color:#2b2622;text-decoration:none;border-bottom:1px solid rgba(36,29,23,0.28);padding-bottom:1px">历代人物</a>' +
+          '<span style="color:rgba(36,29,23,0.28);margin:0 7px">·</span>' +
+          '<a href="/topics/places" style="color:#2b2622;text-decoration:none;border-bottom:1px solid rgba(36,29,23,0.28);padding-bottom:1px">地名索引</a>' +
+          '<span style="color:rgba(36,29,23,0.28);margin:0 7px">·</span>' +
+          '<a href="/topics/about" style="color:#2b2622;text-decoration:none;border-bottom:1px solid rgba(36,29,23,0.28);padding-bottom:1px">关于本站</a>' +
+          '</div></div></div>',
+      },
     },
 
     /* ---------- 法务（GPL-3.0 必需项，勿删） ---------- */

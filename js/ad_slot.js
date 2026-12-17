@@ -168,6 +168,65 @@
     body.appendChild(hint);
   }
 
+  /* ---------------- 填充失败兜底 ----------------
+   * 广告脚本返回 200 **不等于**填充成功。联盟可能无库存（空响应）、
+   * 反无效流量（机房 IP 直接 403）、或被读者的拦截插件挡掉。
+   * 这三种情况下 .ad-slot-body 里只剩一个空容器，而刊位已经挂上了
+   * has-content —— 读者看到的是一条空白横带加一个 × 按钮，比不放广告更糟。
+   *
+   * 2026-12-17 加：注入后轮询最多 4 秒，确认里面真的长出了东西
+   * （iframe，或任何有实际尺寸的非 script 子节点）。没长出来就换成
+   * brand.config.js 的 ads.houseAd 站内推广；连推广也没配就整槽移除。
+   */
+  var FILL_POLL_MS = 250;
+  var FILL_WAIT_MS = 4000;
+
+  function hasRenderedContent(body) {
+    if (!body) return false;
+    if (body.querySelector('iframe')) return true;
+    var kids = body.children;
+    for (var i = 0; i < kids.length; i++) {
+      var el = kids[i];
+      if (el.tagName === 'SCRIPT') continue;
+      if (el.offsetHeight > 16 && el.offsetWidth > 16) return true;
+    }
+    return false;
+  }
+
+  function houseAdHtml() {
+    var ads = adsConfig();
+    var h = ads && ads.houseAd;
+    if (!h || h.enabled === false) return '';
+    return typeof h.html === 'string' ? h.html : '';
+  }
+
+  function scheduleFillCheck(slot, body, slotId) {
+    var waited = 0;
+    var timer = window.setInterval(function () {
+      if (hasRenderedContent(body)) {
+        window.clearInterval(timer);
+        return;
+      }
+      waited += FILL_POLL_MS;
+      if (waited < FILL_WAIT_MS) return;
+      window.clearInterval(timer);
+
+      var house = houseAdHtml();
+      if (house) {
+        /* ⚠️ 必须保留 has-content：`.ad-slot--native.has-content` 是尺寸规则的挂点
+         * （css/style.css 约 8998 行起），摘掉它刊位会从 360×90 塌成 1440×360，
+         * 直接压到地图上。2026-12-17 实测踩过。 */
+        body.innerHTML = house;
+        slot.classList.add('ad-slot--house');
+        track('ad_slot_view', slotId, { state: 'house' });
+        return;
+      }
+      slot.classList.remove('has-content');
+      slot.classList.add('is-dismissed');
+      track('ad_slot_view', slotId, { state: 'unfilled' });
+    }, FILL_POLL_MS);
+  }
+
   function dismiss(slot, slotId) {
     slot.classList.add('is-dismissed');
     dismissed[slotId] = Date.now();
@@ -261,6 +320,8 @@
       if (injectAdHtml(slot, body, conf.html)) {
         slot.classList.add('has-content');
         track('ad_slot_fill', slotId, { source: 'config' });
+        // 注入成功不代表联盟真填充了，挂个 4 秒兜底
+        scheduleFillCheck(slot, body, slotId);
         return;
       }
     }
