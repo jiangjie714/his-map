@@ -4,7 +4,8 @@
  * 设计原则：广告位在"没有广告"时也必须是一个完成态，而不是一个坏掉的占位框。
  *
  * 三条硬性行为：
- *   1. **不塌陷** —— 未填充时保留预留高度，显示"待刊"空态；关闭后整槽移除。
+ *   1. **不塌陷** —— 读者尚未选择同意时保留预留高度、显示版心空态；
+ *      刊位关闭或读者已拒绝时整槽移除，不留空框。
  *   2. **可关闭且被记住** —— 写入 localStorage，同一 slotId 不再渲染。
  *   3. **可接管** —— 页面上任意位置挂 window.ATLAS_AD_FILL[slotId] = fn，
  *      或直接在 HTML 里预置内容；本脚本只负责编排，不假设任何广告网络。
@@ -13,7 +14,7 @@
  *   A. window.ATLAS_AD_FILL['headline'] = (slotEl, bodyEl) => { ... }
  *   B. 在 <div class="ad-slot-body"> 里预写 HTML（服务端渲染直出）
  *   C. 在 brand.config.js 的 ads.slots[slotId].html 里配置一段 HTML
- *   D. 什么都不做 → 显示"待刊"空态
+ *   D. 什么都不做 → 显示版心空态（仅在读者尚未作出同意选择时）
  *
  * 用法见 docs/design/ad-slots.md。
  */
@@ -144,25 +145,25 @@
     slot.appendChild(close);
   }
 
+  /* 空态只服务一种情形：**读者尚未作出同意选择**（同意条还挂在页面上）。
+   *
+   * 文案刻意不用"待刊"。2026-12-17 改：原标题写作「待刊 · 预留刊位」，
+   * 语义是"这个位置还在等广告投放"，读起来像站方没接到广告、或干脆是坏了。
+   * 而实际上它只出现在同意条可见的那几十秒里，读者一旦选择就会消失。
+   * 改成「刊记」+ 形制名，读作"此处是书页上预留的一块版心"，与全站版式语言一致。
+   *
+   * 已拒绝的读者不再走这里 —— 见 fillSlot() 里的 denied 分支，整槽移除。 */
   function buildEmpty(body, format) {
     var hint = document.createElement('div');
     hint.className = 'ad-slot-hint';
-    var title = '待刊';
-    var sub = '刊位预留';
-    if (format === 'banner') sub = '天内通栏 · 预留刊位';
-    else if (format === 'native') sub = '天内通栏 · 预留刊位';
-    else if (format === 'rail') sub = '侧栏方牌 · 预留刊位';
-    else if (format === 'ear') sub = '书耳 · 预留';
-    else if (format === 'sheet') sub = '页内刊记 · 预留';
-    else if (format === 'colophon') sub = '卷末牌记 · 预留刊位';
-
-    // 未同意广告时，空态要说明原因，否则读者会以为广告位坏了
-    var c = window.ATLAS_CONSENT;
-    var denied = c && typeof c.decided === 'function' && c.decided() && !(c.allowsAds && c.allowsAds());
-    if (denied) {
-      title = '未开启广告';
-      sub = '尊重你的选择 · 可在隐私政策中更改';
-    }
+    var title = '刊记';
+    var sub = '版心预留';
+    if (format === 'banner') sub = '天内通栏';
+    else if (format === 'native') sub = '天内通栏';
+    else if (format === 'rail') sub = '侧栏方牌';
+    else if (format === 'ear') sub = '书耳';
+    else if (format === 'sheet') sub = '页内刊记';
+    else if (format === 'colophon') sub = '卷末牌记';
     hint.innerHTML = '<strong>' + title + '</strong>' + sub;
     body.appendChild(hint);
   }
@@ -208,6 +209,23 @@
     buildChrome(slot, slotId, format);
 
     var allowed = adsAllowed();
+
+    /* 读者已明确拒绝 → 整槽移除，不留任何空框。
+     *
+     * 2026-12-17 改：原实现是"拒绝后每页都渲染一个写着「未开启广告 · 尊重你的选择」
+     * 的空框"。这在变现上是纯负收益：占版面、每次访问重复显示一遍拒绝结果、
+     * 而且这个框本身比广告更碍眼。GDPR 要求的是"可随时撤回与更改"，
+     * 并未要求拒绝后必须持续展示提示 —— 撤回入口在页脚「Cookie 设置」，
+     * 拒绝有效期内也不会再弹同意条，所以提示本身没有存在必要。
+     *
+     * 尚未选择（decided() === false）则走下面的空态，因为同意条正在页面上，
+     * 读者马上就会作出选择，此时预留版心是为了避免同意后广告落下时抖版。 */
+    var cm = window.ATLAS_CONSENT;
+    if (!allowed && cm && typeof cm.decided === 'function' && cm.decided()) {
+      slot.classList.add('is-dismissed');
+      track('ad_slot_view', slotId, { state: 'denied' });
+      return;
+    }
 
     // 优先级 A：运行时填充函数
     var filler = allowed && window.ATLAS_AD_FILL && window.ATLAS_AD_FILL[slotId];

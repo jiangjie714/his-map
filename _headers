@@ -32,26 +32,41 @@ https://:version.:project.pages.dev/*
   X-Robots-Tag: noindex, nofollow
 
 # ---------------------------------------------------------------------------
-# 3. HTML & documents: browser always revalidates, edge caches for 10 minutes.
+# 3. HTML & documents.
 #
-#    2026-12-17 改：原配置为 `public, max-age=0, must-revalidate`，浏览器与 CDN
-#    两侧都完全不缓存，实测 cf-cache-status: DYNAMIC、TTFB 1.0–2.1s —— 每次访问
-#    都穿透到源站。这是当前首屏体感慢的主要原因，而首屏 JS 本身只有 1.37MB。
+#    2026-12-17 记录一次判断修正，避免以后又走回头路：
 #
-#    改为三段式：
-#      max-age=0              浏览器每次回源校验，保证读到新版本
-#      s-maxage=600           边缘缓存 10 分钟，绝大多数访问直接命中
-#      stale-while-revalidate 过期后先返回旧版、后台异步更新，消除等待
+#    一度以为"首屏慢"的根因是 HTML 完全不缓存（实测 cf-cache-status: DYNAMIC、
+#    TTFB 1.0–2.1s），并据此把 Cache-Control 从 must-revalidate 改成三段式。
+#    后来核对发现 TTFB 是测量假象：本机 curl 走 HTTPS_PROXY，同一时刻测
+#    www.cloudflare.com 的 TTFB 也是 0.87s，与本站 0.89s 无差别。
 #
-#    部署时 Cloudflare Pages 会自动 purge 该次部署涉及的路径，因此"改了看不到"
-#    的风险不存在；10 分钟窗口只影响非部署类的边缘过期刷新。
+#    而且 **cf-cache-status: DYNAMIC 在 Cloudflare Pages 上是正常状态** ——
+#    Pages 的静态资源由边缘资源层直出（Workers KV 支撑），不走传统 CDN 缓存，
+#    因此永远不会报 HIT。它不代表"穿透源站"。
+#
+#    所以三段式不是为了修 Pages 自身的速度（那本来就没坏），而是给**下游**
+#    留窗口：运营商缓存、企业代理、以后的二级 CDN 都能直接命中，不必回源校验。
+#    max-age=0 保证浏览器每次回源校验，改了立刻可见。
+#
+#    部署时 Pages 会自动 purge 本次部署涉及的路径，因此"改了看不到"的风险不存在。
+#    stale-while-revalidate 取 1 小时而非 24 小时：下游缓存最多落后一小时，
+#    对以内容更新为主的历史地图站足够，也不至于让旧版页面挂太久。
 # ---------------------------------------------------------------------------
+
+# 根路径必须单独写一条。Pages 会把 /index.html 以 308 重定向到 /，
+# 而 _headers 的路径匹配用的是**请求路径字面量** —— 访问 / 时匹配不到
+# /index.html 规则（实测：/ 拿到的是 Pages 默认的 must-revalidate）。
+/
+  Cache-Control: public, max-age=0, s-maxage=600, stale-while-revalidate=3600
+  Link: <https://map.c2b3.cc.cd/>; rel=canonical
+
 /index.html
-  Cache-Control: public, max-age=0, s-maxage=600, stale-while-revalidate=86400
+  Cache-Control: public, max-age=0, s-maxage=600, stale-while-revalidate=3600
   Link: <https://map.c2b3.cc.cd/>; rel=canonical
 
 /topics/*
-  Cache-Control: public, max-age=0, s-maxage=600, stale-while-revalidate=86400
+  Cache-Control: public, max-age=0, s-maxage=600, stale-while-revalidate=3600
 
 /sitemap.xml
   Cache-Control: public, max-age=3600, s-maxage=3600
