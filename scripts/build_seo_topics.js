@@ -195,14 +195,113 @@ function generateAllOutputs() {
     }
   }
 
+  /* ---------------- 内链兜底信号图（2026-12-18，阶段 2-2） ----------------
+   *
+   * 现状：351 个专题页里 315 个的「关联图志」不足 3 条
+   * （0 条 63 页、1 条 160 页、2 条 92 页）。内链稀疏直接限制抓取深度与
+   * 站内停留，是「访问量偏少」的可控原因之一。
+   *
+   * 原则：兜底链接**只能由已有数据推导**，不编造关系。四级信号按相关性降序：
+   *   L1 同朝代人物页 / 同区域地点页（兄弟页，双向相关）
+   *   L2 该页所属朝代页（主题归属）
+   *   L3 时间上前后相邻的朝代页（朝代页专用，阅读序列）
+   * 索引与工具页（index/persons/places/about/privacy/embed）不参与 ——
+   * 它们本身的站内链接已远超 3 条，加关联区只会变成冗余导航。
+   */
+
+  // 同朝代人物页：供 person 页互链，也是 dynasty 页人物区的数据源
+  const personsByDynasty = new Map();
+  for (const p of standalonePersons) {
+    if (!p.dynastyKey) continue;
+    if (!personsByDynasty.has(p.dynastyKey)) personsByDynasty.set(p.dynastyKey, []);
+    personsByDynasty.get(p.dynastyKey).push(p);
+  }
+
+  // 同区域地点页：places.json 的 regionGroup（如「关中与西北」）天然分组
+  const placesByRegion = new Map();
+  for (const pl of placesCatalog || []) {
+    const rg = pl.regionGroup;
+    if (!rg) continue;
+    if (!placesByRegion.has(rg)) placesByRegion.set(rg, []);
+    placesByRegion.get(rg).push(pl);
+  }
+
+  // 年份 → 朝代 key：地点页没有 dynastyKey，但 focusYear 落在哪个朝代区间是确定的
+  const dynastyKeyByYear = (y) => {
+    if (typeof y !== 'number') return null;
+    const hit = dynasties.find((d) => y >= d.fromYear && y <= d.toYear);
+    return hit ? hit.key : null;
+  };
+
+  const MIN_RELATED = 3;
+
+  // 人物 key → profile（actors 里只有 personKey，要回查才能判断有无独立页）
+  const allProfileByKey = new Map(allProfiles.map((p) => [p.key, p]));
+
+  // 同朝代沙盘：story 页与 dynasty 页共用
+  const storiesByDynasty = new Map();
+  for (const s of stories) {
+    const keys = new Set(
+      [s.dynastyKey, ...(s.stops || []).map((st) => st.dynastyKey)].filter(Boolean)
+    );
+    for (const k of keys) {
+      if (!storiesByDynasty.has(k)) storiesByDynasty.set(k, []);
+      storiesByDynasty.get(k).push(s);
+    }
+  }
+
+  // 只有独立成页的人物才能作为内链目标；其余人物只有地图深链
+  const standaloneKeys = new Set(standalonePersons.map((p) => p.key));
+  const personRelLink = (p) =>
+    p && standaloneKeys.has(p.key)
+      ? {
+          href: `person-${p.key}.html`,
+          label: p.isRelic ? `国器：${p.zh}` : p.zh,
+        }
+      : null;
+
+  /* 按阶梯补足到 MIN_RELATED 条。add 负责去重，已有条目不重复计入。 */
+  const fillRelated = (list, add, ladders) => {
+    for (const ladder of ladders) {
+      if (list.length >= MIN_RELATED) break;
+      for (const lnk of ladder) {
+        if (list.length >= MIN_RELATED) break;
+        if (lnk && lnk.href) add(lnk.href, lnk.label);
+      }
+    }
+  };
+
   for (const t of featuredTopics) {
     for (const dk of t.dynastyKeys || []) {
       addDynRel(dk, { href: `${t.slug}.html`, label: `专题：${t.shortZh.split('（')[0]}` });
     }
   }
 
-  const dynPages = dynasties.map((d, idx) =>
-    buildDynastyPage({
+  const dynPages = dynasties.map((d, idx) => {
+    const relatedLinks = [];
+    const seen = new Set();
+    const add = (href, label) => {
+      if (href && !seen.has(href)) {
+        seen.add(href);
+        relatedLinks.push({ href, label });
+      }
+    };
+    for (const l of linksByDynasty.get(d.key) || []) add(l.href, l.label);
+    const at = (i) => dynasties[i];
+    fillRelated(relatedLinks, add, [
+      /* L1 前后朝代：朝代页是序列化阅读，前一朝/后一朝是最自然的下一步 */
+      [at(idx - 1), at(idx + 1)].map(
+        (x) => x && { href: `${x.key}.html`, label: dynTitleByKey.get(x.key) }
+      ),
+      /* L2 隔一朝：无故事无专题的朝代（夏/商/西周/隋/五代/西晋）只靠 L1 只有 2 条 */
+      [at(idx - 2), at(idx + 2)].map(
+        (x) => x && { href: `${x.key}.html`, label: dynTitleByKey.get(x.key) }
+      ),
+      /* L3 该朝代表人物：人物区已单列，只在前两级不够时兜底 */
+      (personsByDynasty.get(d.key) || []).map(personRelLink),
+    ]);
+
+    return buildDynastyPage({
       d,
       idx,
       allDynasties: dynasties,
@@ -212,24 +311,62 @@ function generateAllOutputs() {
       provinces,
       sourcesBundle,
       dynastyNotes,
-      relatedLinks: linksByDynasty.get(d.key) || [],
+      relatedLinks,
       personLinks: personLinksByDynasty.get(d.key) || [],
       assetHashes,
-    })
-  );
+    });
+  });
 
   const storyPages = stories.map((s, idx) => {
     const relDynKeys = Array.from(
       new Set([s.dynastyKey, ...(s.stops || []).map((st) => st.dynastyKey)].filter(Boolean))
     );
-    const relatedLinks = relDynKeys
-      .filter((k) => dynTitleByKey.has(k))
-      .map((k) => ({ href: `${k}.html`, label: dynTitleByKey.get(k) }));
+    const relatedLinks = [];
+    const seen = new Set();
+    const add = (href, label) => {
+      if (href && !seen.has(href)) {
+        seen.add(href);
+        relatedLinks.push({ href, label });
+      }
+    };
+    for (const k of relDynKeys.filter((x) => dynTitleByKey.has(x))) {
+      add(`${k}.html`, dynTitleByKey.get(k));
+    }
     for (const ft of featuredTopics) {
       if ((ft.relatedSlugs || []).includes(`story-${s.key}`)) {
-        relatedLinks.push({ href: `${ft.slug}.html`, label: `专题：${ft.shortZh.split('（')[0]}` });
+        add(`${ft.slug}.html`, `专题：${ft.shortZh.split('（')[0]}`);
       }
     }
+
+    /* 沙盘页自带演员表，演员里凡有独立页的就是最相关的内链目标 */
+    const actorLinks = [];
+    for (const st of s.stops || []) {
+      for (const ac of st.actors || []) {
+        const p = ac.personKey ? allProfileByKey.get(ac.personKey) : null;
+        const lnk = personRelLink(p);
+        if (lnk) actorLinks.push(lnk);
+      }
+    }
+    const siblingStories = [];
+    for (const k of relDynKeys) {
+      for (const o of storiesByDynasty.get(k) || []) {
+        if (o.key !== s.key) {
+          siblingStories.push({ href: `story-${o.key}.html`, label: `沙盘：${o.zh}` });
+        }
+      }
+    }
+    /* L3 相关朝代的前后朝代：该朝代只有这一场沙盘时（安史/赤壁/长征等名局
+     * 常独占一朝），前两级都给不满 3 条，用时间相邻的朝代收口 */
+    const storyNeighDyn = [];
+    for (const k of relDynKeys) {
+      const di = dynasties.findIndex((d) => d.key === k);
+      if (di < 0) continue;
+      for (const x of [dynasties[di - 1], dynasties[di + 1]]) {
+        if (x) storyNeighDyn.push({ href: `${x.key}.html`, label: dynTitleByKey.get(x.key) });
+      }
+    }
+    fillRelated(relatedLinks, add, [actorLinks, siblingStories, storyNeighDyn]);
+
     return buildStorylinePage({
       s,
       idx,
@@ -244,14 +381,39 @@ function generateAllOutputs() {
   const profileByKey = new Map(allProfiles.map((p) => [p.key, p]));
   const journeyPages = journeys.map((j, idx) => {
     const years = (j.stops || []).map((s) => s.year).filter((y) => typeof y === 'number');
-    const relatedLinks = dynasties
-      .filter((d) => years.some((y) => y >= d.fromYear && y <= d.toYear))
-      .map((d) => ({ href: `${d.key}.html`, label: dynTitleByKey.get(d.key) }));
-    for (const ft of featuredTopics) {
-      if ((ft.relatedSlugs || []).includes(`journey-${j.key}`)) {
-        relatedLinks.push({ href: `${ft.slug}.html`, label: `专题：${ft.shortZh.split('（')[0]}` });
+    const relatedLinks = [];
+    const seen = new Set();
+    const add = (href, label) => {
+      if (href && !seen.has(href)) {
+        seen.add(href);
+        relatedLinks.push({ href, label });
+      }
+    };
+    for (const d of dynasties) {
+      if (years.some((y) => y >= d.fromYear && y <= d.toYear)) {
+        add(`${d.key}.html`, dynTitleByKey.get(d.key));
       }
     }
+    for (const ft of featuredTopics) {
+      if ((ft.relatedSlugs || []).includes(`journey-${j.key}`)) {
+        add(`${ft.slug}.html`, `专题：${ft.shortZh.split('（')[0]}`);
+      }
+    }
+
+    /* 行迹页就是某个人的行程，主人公的人物页是最强相关内链 */
+    const owner = personRelLink(profileByKey.get(j.key));
+    const yMin = years.length ? Math.min(...years) : null;
+    const yMax = years.length ? Math.max(...years) : null;
+    const beforeDyn =
+      yMin === null ? null : [...dynasties].reverse().find((d) => d.toYear < yMin);
+    const afterDyn = yMax === null ? null : dynasties.find((d) => d.fromYear > yMax);
+    fillRelated(relatedLinks, add, [
+      owner ? [owner] : [],
+      [beforeDyn, afterDyn].map(
+        (x) => x && { href: `${x.key}.html`, label: dynTitleByKey.get(x.key) }
+      ),
+    ]);
+
     return buildJourneyPage({
       j,
       profile: profileByKey.get(j.key) || null,
@@ -266,17 +428,39 @@ function generateAllOutputs() {
 
   const featuredPages = featuredTopics.map((topic) => {
     const relatedLinks = [];
-    for (const dk of topic.dynastyKeys || []) {
-      if (dynTitleByKey.has(dk)) {
-        relatedLinks.push({ href: `${dk}.html`, label: dynTitleByKey.get(dk) });
+    const seen = new Set();
+    const add = (href, label) => {
+      if (href && !seen.has(href)) {
+        seen.add(href);
+        relatedLinks.push({ href, label });
       }
+    };
+    for (const dk of topic.dynastyKeys || []) {
+      if (dynTitleByKey.has(dk)) add(`${dk}.html`, dynTitleByKey.get(dk));
     }
     for (const rs of topic.relatedSlugs || []) {
       const sHit = stories.find((x) => `story-${x.key}` === rs);
-      if (sHit) relatedLinks.push({ href: `${rs}.html`, label: `沙盘：${sHit.zh}` });
+      if (sHit) add(`${rs}.html`, `沙盘：${sHit.zh}`);
       const jHit = journeys.find((x) => `journey-${x.key}` === rs);
-      if (jHit) relatedLinks.push({ href: `${rs}.html`, label: `行迹：${jHit.titleZh}` });
+      if (jHit) add(`${rs}.html`, `行迹：${jHit.titleZh}`);
     }
+
+    /* 同朝代的其他专题：同一时期的横向对照，是专题页最自然的延伸 */
+    const siblingTopics = [];
+    for (const o of featuredTopics) {
+      if (o.slug === topic.slug) continue;
+      const share = (o.dynastyKeys || []).some((k) => (topic.dynastyKeys || []).includes(k));
+      if (share) siblingTopics.push({ href: `${o.slug}.html`, label: `专题：${o.shortZh.split('（')[0]}` });
+    }
+    const anchorIdx = dynasties.findIndex((d) => (topic.dynastyKeys || []).includes(d.key));
+    const neighDyn =
+      anchorIdx < 0
+        ? []
+        : [dynasties[anchorIdx - 1], dynasties[anchorIdx + 1]]
+            .filter(Boolean)
+            .map((x) => ({ href: `${x.key}.html`, label: dynTitleByKey.get(x.key) }));
+    fillRelated(relatedLinks, add, [siblingTopics, neighDyn]);
+
     return buildFeaturedTopicPage({
       topic,
       allDynasties: dynasties,
@@ -332,6 +516,36 @@ function generateAllOutputs() {
         addLink(`${ft.slug}.html`, `专题：${ft.shortZh.split('（')[0]}`);
       }
     }
+
+    /* 兜底阶梯（2026-12-18）：
+     * L1 该朝沙盘 —— 与人物同期的战事，相关性高且不与 #sec-peers 重复；
+     * L2 同朝代其他人物页 —— 与 #sec-peers（按共现关系选）不同源，重叠有限；
+     * L3 前后朝代 —— 保证任何人物页都收得住 3 条。 */
+    const dynStories = [];
+    for (const dk of dynKeys.slice(0, 3)) {
+      for (const o of storiesByDynasty.get(dk) || []) {
+        dynStories.push({ href: `story-${o.key}.html`, label: `沙盘：${o.zh}` });
+      }
+    }
+    const sameDynPersons = [];
+    if (profile.dynastyKey) {
+      for (const o of personsByDynasty.get(profile.dynastyKey) || []) {
+        if (o.key !== profile.key) {
+          const lnk = personRelLink(o);
+          if (lnk) sameDynPersons.push(lnk);
+        }
+      }
+    }
+    const anchorIdx = profile.dynastyKey
+      ? dynasties.findIndex((d) => d.key === profile.dynastyKey)
+      : -1;
+    const neighDyn =
+      anchorIdx < 0
+        ? []
+        : [dynasties[anchorIdx - 1], dynasties[anchorIdx + 1]]
+            .filter(Boolean)
+            .map((x) => ({ href: `${x.key}.html`, label: dynTitleByKey.get(x.key) }));
+    fillRelated(relLinks, addLink, [dynStories, sameDynPersons, neighDyn]);
 
     const built = buildPersonPage({
       profile,
@@ -456,6 +670,32 @@ function generateAllOutputs() {
         addPlaceRel(`${ft.slug}.html`, `专题：${ft.shortZh.split('（')[0]}`);
       }
     }
+
+    /* 兜底（2026-12-18）：地点页没有 dynastyKey，但 focusYear 落在哪个朝代区间
+     * 是确定的；再不行就用同 regionGroup 的邻近城市。两级都不涉及 journey，
+     * 不会与 #sec-persons 的行程链接重复。 */
+    const placeDynKey = dynastyKeyByYear(place.focusYear);
+    const regionSiblings = [];
+    for (const o of placesByRegion.get(place.regionGroup) || []) {
+      if (o.slug !== place.slug) {
+        regionSiblings.push({ href: `place-${o.slug}.html`, label: o.displayTitleZh });
+      }
+    }
+    const placeDynIdx = placeDynKey ? dynasties.findIndex((d) => d.key === placeDynKey) : -1;
+    const placeNeighDyn =
+      placeDynIdx < 0
+        ? []
+        : [dynasties[placeDynIdx - 1], dynasties[placeDynIdx + 1]]
+            .filter(Boolean)
+            .map((x) => ({ href: `${x.key}.html`, label: dynTitleByKey.get(x.key) }));
+    fillRelated(placeRelLinks, addPlaceRel, [
+      placeDynKey
+        ? [{ href: `${placeDynKey}.html`, label: dynTitleByKey.get(placeDynKey) }]
+        : [],
+      regionSiblings,
+      /* 青藏高原等单城市分组（拉萨）凑不满时，用所属朝代的前后朝代收口 */
+      placeNeighDyn,
+    ]);
 
     const built = buildPlacePage({
       place,
