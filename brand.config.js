@@ -200,14 +200,38 @@
          *    （28 个单 section 页按 layout.js 设计跳过文内位），
          *    合计 674 个刊位全部空转。
          *
-         *    为什么这次先关闭而不是填广告：当前没有可用物料。
-         *      · Adsterra 后台每种格式只允许建一个广告位，Native Banner、
-         *        Display Banner 300×250、Social Bar 三个格式都已被首页占用；
-         *      · 96px 高的横条与 300×250 固定尺寸不匹配，硬塞会留白 154px；
-         *      · 填站内推广（相关专题）需要新增视觉样式，留到阶段 2-2
-         *        内链体系一起做，避免两次改同一个位。
-         *    显式关闭后布局自然收紧，正文中间不再露出一块「待刊」空白。 */
-        'topic-inline': { enabled: false, format: 'inline', html: '' },
+         * ✅ 2026-12-20 启用，用 Adsterra Native Banner。
+         *    原判断作废 —— 当时写的是「三个格式都已被首页占用，无物料可用」，
+         *    这个结论把「每页一次」误读成了「每站一次」：
+         *      · Adsterra 的冲突约束作用于**同一个 HTML 文档**。专题页是独立
+         *        文档，上面只有 topic-colophon 一个 Display Banner，Native
+         *        Banner（首页 headline 用的那个 key）从未在专题页出现过，
+         *        因此本页放它不构成冲突，也不需要向客服申请第二个代码。
+         *      · 原判断还说「96px 横条与 300×250 不匹配，硬塞留白 154px」——
+         *        那也是拿 Display Banner 去套。Native Banner 是 Adsterra 唯一
+         *        响应式的格式（4:1），宽度跟着容器走，96px 只是一个下限，
+         *        容器会被撑到自然高度，不存在留白 154px。
+         *
+         *    ⚠️ 高度：正文列在 1440 视口约 660px 宽，4:1 → 约 165px，
+         *       比 96px 预留高约 70px，会带来一次文内 CLS。目前无法在家宽
+         *       环境实测真实高度（机房 IP 被 403），先按 96px 预留上线，
+         *       拿到真实填充高度后再定 min-height，避免空态先占一大片。
+         *
+         *    ⚠️ 未填充时由 ad_slot.js 的 4 秒兜底换成 ads.houseAd 站内推广，
+         *       不会留下空白横带（同 headline 的处理）。
+         *
+         * ⚠️ data-cfasync="false" 必须保留，且 div 的 id 要与 key 完全一致。 */
+        'topic-inline': {
+          enabled: true,
+          format: 'inline',
+          /* 未填充时由本页「关联图志」的链接生成「相关专题」横带，
+           * 而不是全局 houseAd —— 此位宽 912px，通用三链接铺不满（见 ad_slot.js
+           * 的 contextualHtml 注释）。 */
+          contextual: true,
+          html:
+            '<script async fetchpriority="high" data-cfasync="false" src="https://bauval.org/21/7a35aeb6d5a8f88ddc18716ec3076950"><\/script>' +
+            '<div id="container-7a35aeb6d5a8f88ddc18716ec3076950"></div>',
+        },
 
         /* 专题页 · 卷末牌记（topics/*.html 页脚之前，240px 高）。
          *

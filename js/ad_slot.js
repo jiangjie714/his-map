@@ -200,6 +200,49 @@
     return typeof h.html === 'string' ? h.html : '';
   }
 
+  /* 上下文兜底：读取本页「关联图志」里已经渲染好的链接，生成「相关专题」横带。
+   *
+   * 为什么需要它：topic-inline 在 1440 视口下宽 912px，而全局 houseAd 只是
+   * 一行三个小链接，铺在 912px 里像一条空横带（2026-12-20 截图实测）。
+   * 上一轮刚把每个内容页的关联内链做到 ≥3 条，正好拿来做兜底内容 ——
+   * 既填满版面，又是真相关内容，不是凑数的通用推广。
+   *
+   * 只在 slot 配置了 contextual: true 时生效；取不到关联链接就返回空串，
+   * 回落到全局 houseAd（headline 这类窄位仍走原路径）。 */
+  var CTX_MAX = 3;
+
+  function escapeHtml(s) {
+    return String(s).replace(/[&<>"]/g, function (c) {
+      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c];
+    });
+  }
+
+  function contextualHtml(slotId) {
+    var ads = adsConfig();
+    var conf = ads && ads.slots && ads.slots[slotId];
+    if (!conf || conf.contextual !== true) return '';
+    var chips = document.querySelectorAll('.related-strip a.related-chip');
+    if (!chips.length) return '';
+
+    var items = '';
+    var n = 0;
+    for (var i = 0; i < chips.length && n < CTX_MAX; i++) {
+      var href = chips[i].getAttribute('href');
+      var label = (chips[i].textContent || '').replace(/\s+/g, ' ').trim();
+      if (!href || !label) continue;
+      items += '<a href="' + escapeHtml(href) + '">' + escapeHtml(label) + '</a>';
+      n++;
+    }
+    if (!items) return '';
+    return (
+      '<div class="ad-ctx">' +
+      '<span class="ad-ctx-hd">相关专题</span>' +
+      '<div class="ad-ctx-row">' +
+      items +
+      '</div></div>'
+    );
+  }
+
   function scheduleFillCheck(slot, body, slotId) {
     var waited = 0;
     var timer = window.setInterval(function () {
@@ -210,6 +253,15 @@
       waited += FILL_POLL_MS;
       if (waited < FILL_WAIT_MS) return;
       window.clearInterval(timer);
+
+      /* 上下文兜底优先于通用 houseAd */
+      var ctx = contextualHtml(slotId);
+      if (ctx) {
+        body.innerHTML = ctx;
+        slot.classList.add('ad-slot--house', 'ad-slot--contextual');
+        track('ad_slot_view', slotId, { state: 'contextual' });
+        return;
+      }
 
       var house = houseAdHtml();
       if (house) {
