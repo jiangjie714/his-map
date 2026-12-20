@@ -269,7 +269,14 @@
         }
       }
     }
-    document.title = enableHant ? conv.toHant(origTitle) : origTitle;
+    /* 繁简切换是本站的合法改标题，必须先向标题守卫登记，
+     * 否则 js/title_guard.js 会把它当成第三方劫持还原回去。 */
+    var nextTitle = enableHant ? conv.toHant(origTitle) : origTitle;
+    if (window.AtlasTitle && typeof window.AtlasTitle.allow === 'function') {
+      window.AtlasTitle.allow(nextTitle);
+    } else {
+      document.title = nextTitle;
+    }
     document.documentElement.lang = enableHant ? 'zh-Hant' : 'zh-CN';
     isHantActive = enableHant;
 

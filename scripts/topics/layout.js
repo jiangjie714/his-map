@@ -193,6 +193,9 @@ ${JSON.stringify(jsonLdObj, null, 2)}
   <script defer src="assets/topics.js?v=${escHtml(assetHashes.jsHash)}" data-v-hant="${escHtml(assetHashes.hantHash)}"></script>
   <!-- 品牌配置（window.BRAND）：ad_slot.js 依赖其 ads.enabled / ads.slots 全局与按槽开关，须先于 ad_slot.js 加载 -->
   <script defer src="../brand.config.js?v=${escHtml(assetHashes.brandHash || '1')}"></script>
+  <!-- 标题守卫：必须先于 consent.js / ad_slot.js，把 document.title 钉在页面自身标题上，
+       只放行经 AtlasTitle.allow() 登记的本站改写（繁简切换在 topics.js 里登记）。 -->
+  <script defer src="assets/title_guard.js?v=${escHtml(assetHashes.titleGuardHash || '1')}"></script>
   <script defer src="assets/consent.js?v=${escHtml(assetHashes.consentHash || '1')}"></script>
   <script defer src="assets/ad_slot.js?v=${escHtml(assetHashes.adHash || '1')}"></script>
   <script async src="https://events.vercount.one/js"></script>

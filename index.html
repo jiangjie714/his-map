@@ -344,7 +344,7 @@
   <script defer src="js/map_data.js?v=4a1ce168"></script>
   <script defer src="js/lore_core.js?v=04e4e758"></script>
   <script defer id="atlas-app-script"
-    src="js/app.js?v=4a7928ff"
+    src="js/app.js?v=e91a1472"
     data-v-hant="340062f4"
     data-v-snapshots="f7aefe29"
     data-v-quiz-poster="3e1de32c"
@@ -363,6 +363,10 @@
     data-v-qrcode="18ae399f"
   ></script>
   <script defer src="js/atlas_search.js?v=5d42ea3b"></script>
+  <!-- 标题守卫：必须先于 consent.js / ad_slot.js。
+       第三方广告创意会伪造「(1) New Message!」改写标签页标题（2026-12-20 实测），
+       本文件把标题钉在页面自身标题上，只放行经 AtlasTitle.allow() 登记的本站改写。 -->
+  <script defer src="js/title_guard.js?v=3bf41124"></script>
   <!-- 同意管理：必须先于 ad_slot.js。未取得同意前，任何联盟脚本都不会落地。 -->
   <script defer src="js/consent.js?v=21b87328"></script>
   <!-- 刊记（广告位）运行时：必须在 DOM 之后执行，defer 足够 -->

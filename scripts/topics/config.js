@@ -40,6 +40,7 @@ function computeTopicAssetHashes() {
   const hantPath = path.join(JS_DIR, 'zh_hant.js');
   const adPath = path.join(TOPICS_ASSETS_DIR, 'ad_slot.js');
   const consentPath = path.join(TOPICS_ASSETS_DIR, 'consent.js');
+  const titleGuardPath = path.join(TOPICS_ASSETS_DIR, 'title_guard.js');
   const brandPath = path.join(ROOT, 'brand.config.js');
   const has = (p) => (fs.existsSync(p) ? shortSha256(p) : '1');
   return {
@@ -49,6 +50,8 @@ function computeTopicAssetHashes() {
     adHash: has(adPath),
     // 同意管理运行时：与 ad_slot.js 同目录同步，未同步时回落到 '1' 而非构建失败
     consentHash: has(consentPath),
+    // 标题守卫：防第三方创意改写 document.title，须先于 consent/ad_slot 执行
+    titleGuardHash: has(titleGuardPath),
     // 与主站 index.html 的 brand.config.js?v= 保持一致（两者都按内容 sha256 前 8 位）
     brandHash: has(brandPath),
   };

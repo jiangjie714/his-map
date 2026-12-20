@@ -7036,7 +7036,13 @@
         }
       }
 
-      document.title = pageTitle;
+      /* 主应用切朝代/切视图会改标题，属本站合法变更，须先向守卫登记，
+       * 否则 js/title_guard.js 会判为第三方劫持并还原。 */
+      if (window.AtlasTitle && typeof window.AtlasTitle.allow === 'function') {
+        window.AtlasTitle.allow(pageTitle);
+      } else {
+        document.title = pageTitle;
+      }
       const setMeta = (id, attr, val) => {
         const el = this._id(id);
         if (el && val) el.setAttribute(attr, val);
