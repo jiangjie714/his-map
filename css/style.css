@@ -11133,3 +11133,510 @@ html.theme-dark #scrubber-Bubble {
 html.theme-dark #scrubber-Bubble::after {
   border-top-color: #ece2cd;
 }
+
+/* =========================================================================
+   2026-12 · 静墨润色（unslop 轻量打磨）
+   方向：产品 = 给中文史地读者翻阅的中国历史地图册；性格 = 沉静、考据、有分量；
+   世界 = 线装书页 + 水墨；时刻 = 地图本身；签名 = 只有"纸"和"墨"两个声音。
+
+   本次改动只做"减法与对位"，不换色不改结构：
+   · 纸面纹理退到几乎不可见（帘纹/飞白/受光各降一档），不再像格纹布料
+   · 控件统一到 4px 网格：按钮高度 32、间距 8
+   · 去掉按钮/卡片上所有"偏位硬边投影"（2px 2px 0 / 3px 3px 0），只留发丝线与阴刻线
+   · hover 从"径向墨晕 + 左朱条"收敛为平面底色 + 细线，不再蹭蹭位移感
+   · 朱只留给：卷首印、播放键/播放头、当前选中与少数关键链接
+   · 纸与墨的对比拉一档，地图读作"画"，壳层退为"装裱"
+   ========================================================================= */
+
+/* ---------- 1. 纸面：千层纸→一张纸 ---------- */
+:root {
+  /* 受光更轻：原来 0.8 的白晕在顶栏成了一条斜带，收掉 */
+  --paper-light: radial-gradient(
+    120% 90% at 18% -14%,
+    rgba(255, 253, 246, 0.32),
+    rgba(255, 253, 246, 0) 56%
+  );
+  /* 纸纤维：44px 的横帘纹会读出"方格纸"，降到几乎不可见，只留极细长纤维 */
+  --paper-grain:
+    repeating-linear-gradient(0deg, rgba(36, 29, 23, 0.014) 0 1px, transparent 1px 44px),
+    repeating-linear-gradient(96deg, rgba(120, 96, 68, 0.012) 0 1px, transparent 1px 137px);
+  /* 墨晕：三处径向斑在浅底上像脏印，降到 1/3 */
+  --ink-wash-bloom:
+    radial-gradient(38% 26% at 12% 78%, rgba(36, 29, 23, 0.018), transparent 70%),
+    radial-gradient(30% 22% at 84% 14%, rgba(36, 29, 23, 0.014), transparent 72%),
+    radial-gradient(46% 18% at 52% 96%, rgba(36, 29, 23, 0.012), transparent 74%);
+  /* 飞白：102° 斜纹在 7px 间距下读作布纹，整层去掉（只留真正的容器收口飞白） */
+  --feibai-wash: none;
+  /* 飞白收口：淡一档，边界不再像"断线" */
+  --feibai-h: repeating-linear-gradient(
+      90deg,
+      rgba(36, 29, 23, 0.42) 0 14px,
+      rgba(36, 29, 23, 0.14) 14px 19px,
+      rgba(36, 29, 23, 0.34) 19px 33px,
+      transparent 33px 41px,
+      rgba(36, 29, 23, 0.26) 41px 52px,
+      transparent 52px 63px,
+      rgba(36, 29, 23, 0.18) 63px 70px,
+      transparent 70px 88px
+    );
+  --feibai-v: repeating-linear-gradient(
+      180deg,
+      rgba(36, 29, 23, 0.42) 0 14px,
+      rgba(36, 29, 23, 0.14) 14px 19px,
+      rgba(36, 29, 23, 0.34) 19px 33px,
+      transparent 33px 41px,
+      rgba(36, 29, 23, 0.26) 41px 52px,
+      transparent 52px 63px,
+      rgba(36, 29, 23, 0.18) 63px 70px,
+      transparent 70px 88px
+    );
+  /* 底与纸拉一档对比：底略沉、纸略亮，壳层才读作"纸"，地图才读作"画" */
+  --paper: #f3eee2;
+  --paper-raise: #fcf9f2;
+  --paper-deep: #e7dfcd;
+  --paper-edge: #ddd5c2;
+  /* 发丝线：三档统一（8% 细线 / 16% 强线） */
+  --hairline: rgba(36, 29, 23, 0.085);
+  --hairline-strong: rgba(36, 29, 23, 0.18);
+}
+
+/* 地图视口：去掉四向径向"远山"与 102° 斜纹，地图自己就是画 */
+#viewport-frame {
+  background-image: none;
+}
+
+/* ---------- 2. 天头 ---------- */
+#nav-bar {
+  gap: 16px;
+  padding: 12px 20px 11px;
+  /* 深一档的底边阴刻线：与地脚对称 */
+  box-shadow:
+    inset 0 1px 0 rgba(255, 253, 247, 0.7),
+    inset 0 -1px 0 rgba(36, 29, 23, 0.16);
+}
+
+/* 内框线不再悬在底部 8px 处（那条线与飞白底边挤成两条近邻线，读作噪点） */
+#nav-bar::after {
+  display: none;
+}
+
+/* 天头外框底边：去掉飞白，改一条干净的 1px 墨线 */
+#nav-bar::before {
+  height: 1px;
+  background-image: none;
+  background: rgba(36, 29, 23, 0.14);
+  opacity: 1;
+}
+
+/* 卷首印：收掉内发光/内描边，只留一枚平面朱印 + 极浅的外压线 */
+.brand-group .seal-mark {
+  width: 28px;
+  min-height: 42px;
+  max-height: 46px;
+  border-radius: 2px;
+  font-size: 12.5px;
+  line-height: 1.05;
+  letter-spacing: 0.02em;
+  margin-top: 0;
+  box-shadow: inset 0 0 0 1px rgba(150, 46, 30, 0.35);
+}
+
+.brand-group h1 {
+  gap: 12px;
+  letter-spacing: 0.02em;
+}
+
+.brand-group .subtitle-mark {
+  font-size: 12px;
+  letter-spacing: 0.08em;
+  padding-left: 12px;
+  border-left-color: var(--hairline-strong);
+}
+
+/* 控制条：间距 8，按钮统一 32 高，去掉逐按钮描边（由 hover 给底） */
+.control-strip {
+  gap: 8px;
+}
+
+.action-btn {
+  gap: 6px;
+  min-height: 32px;
+  padding: 0 12px;
+  border-radius: 3px;
+  font-size: 12.5px;
+  letter-spacing: 0.02em;
+}
+
+.action-btn.subtle {
+  background: transparent;
+  color: var(--text-secondary);
+  border-color: transparent;
+}
+
+/* hover：平面底色 + 发丝线；只保留"墨渗"一个动作，去掉径向渐变与左朱条 */
+.action-btn.subtle:hover {
+  background-color: var(--ink-ghost);
+  background-image: none;
+  border-color: var(--hairline);
+  color: var(--text-main);
+  box-shadow: none;
+}
+
+.action-btn.subtle.is-active {
+  background: var(--text-main);
+  color: #f9f6ee;
+  border-color: var(--text-main);
+  box-shadow: none;
+}
+
+.action-btn.subtle.is-active:hover {
+  background: #17110c;
+}
+
+.action-btn.subtle:focus-visible,
+.theme-pop-item:focus-visible,
+.locale-pop-item:focus-visible {
+  outline: 2px solid rgba(184, 67, 44, 0.55);
+  outline-offset: 2px;
+}
+
+/* 控件图标：线宽与字号对齐，统一 muted 色，不再跟随文字变黑 */
+.action-btn .btn-svg {
+  width: 14px;
+  height: 14px;
+  opacity: 0.82;
+}
+
+.action-btn.subtle:hover .btn-svg {
+  opacity: 1;
+}
+
+.toolbar-divider {
+  height: 20px;
+  margin: 0 4px;
+  background: var(--hairline);
+}
+
+/* 顶部激活态按钮（图层面板展开等）统一：朱只落在左沿细线与字色上 */
+.layers-trigger-btn.is-active,
+.challenge-trigger-btn.is-active,
+.annotate-trigger-btn.is-active {
+  background: var(--cinnabar-wash) !important;
+  color: var(--cinnabar) !important;
+  border-color: rgba(184, 67, 44, 0.28) !important;
+  font-weight: 600;
+  box-shadow: inset 2px 0 0 var(--cinnabar);
+}
+
+.locale-menu-btn {
+  padding: 0 10px;
+}
+
+/* 弹层：去偏位投影，改发丝线 + 极浅下缘沉线 */
+.layers-popover,
+.theme-popover,
+.locale-popover,
+.more-popover,
+.share-popover {
+  border-radius: 4px;
+  border-color: var(--hairline);
+  box-shadow:
+    0 1px 0 rgba(36, 29, 23, 0.06),
+    0 8px 20px -12px rgba(36, 29, 23, 0.18);
+}
+
+.layers-pop-heading,
+.guide-pop-group-title,
+.theme-pop-head {
+  letter-spacing: 0.08em;
+}
+
+.layer-chip {
+  min-height: 28px;
+  padding: 4px 10px;
+  border-color: var(--hairline);
+  color: var(--text-secondary);
+}
+
+/* ---------- 3. 编年侧栏 ---------- */
+#chronicle-pane {
+  padding: 20px 24px 24px 24px;
+  gap: 16px;
+  border-left-color: var(--hairline);
+  /* 左缘朱线：3px 太粗，压成 2px 并贴近边 */
+  box-shadow: inset 2px 0 0 -0.5px var(--cinnabar);
+}
+
+#chronicle-pane::after {
+  right: 16px;
+  opacity: 0.55;
+}
+
+.dynasty-title-row {
+  padding-bottom: 10px;
+  box-shadow: none;
+}
+
+#dynasty-title {
+  font-size: 40px;
+}
+
+.dynasty-desc {
+  font-size: 14px;
+  line-height: 1.75;
+}
+
+/* ---------- 4. 地图上的浮层：搜索 / 气泡 / 图例 ---------- */
+.search-input-wrap,
+#map-key,
+#milestone-balloon {
+  border-radius: 4px;
+  border-color: var(--hairline);
+  box-shadow: none;
+}
+
+#map-search-box {
+  left: 16px;
+  top: 16px;
+}
+
+.search-input-wrap {
+  padding: 6px 12px;
+}
+
+#map-search-box:focus-within .search-input-wrap {
+  background-color: var(--paper-raise);
+  border-color: rgba(184, 67, 44, 0.45);
+  box-shadow: inset 2px 0 0 var(--cinnabar);
+}
+
+#map-key {
+  left: 16px;
+  bottom: 16px;
+  padding: 8px 12px 8px 12px;
+  border-left: 2px solid var(--cinnabar);
+}
+
+#milestone-balloon {
+  padding: 8px 12px 10px;
+}
+
+/* ---------- 5. 地脚与时间轴 ---------- */
+#scrubber-dock {
+  gap: 20px;
+  padding: 12px 20px 14px;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 253, 247, 0.7),
+    inset 0 -1px 0 rgba(36, 29, 23, 0.12);
+}
+
+#scrubber-dock::before {
+  height: 1px;
+  background-image: none;
+  background: rgba(36, 29, 23, 0.14);
+  opacity: 1;
+}
+
+#scrubber-dock::after {
+  display: none;
+}
+
+#scrubber-dock.is-autoplaying::before {
+  height: 1px;
+  background-image: none;
+  background: rgba(36, 29, 23, 0.14);
+  opacity: 1;
+}
+
+/* 圆形播放键：保留"印"的形制，但去掉内高光，让朱色干净 */
+.round-btn {
+  width: 32px;
+  height: 32px;
+  border-color: var(--hairline-strong);
+  box-shadow: none;
+}
+
+.round-btn:hover {
+  border-color: var(--cinnabar);
+  background: var(--cinnabar-wash);
+}
+
+.round-btn.is-playing {
+  box-shadow: none;
+}
+
+.play-speed-btn {
+  min-width: 32px;
+  height: 28px;
+  padding: 0 8px;
+  border-radius: 3px;
+  font-weight: 500;
+  font-size: 12px;
+}
+
+.play-speed-btn:hover:not(:disabled) {
+  background: var(--ink-ghost);
+  border-color: var(--hairline-strong);
+  color: var(--text-main);
+}
+
+/* 轨道：底更沉一档，时代色带才有对比；去掉上下内高光 */
+#scrubber-track {
+  height: 34px;
+  background: #e2dac8;
+  box-shadow: inset 0 1px 0 rgba(36, 29, 23, 0.16);
+}
+
+#scrubber-ticks {
+  font-size: 10px;
+  letter-spacing: 0.02em;
+}
+
+.year-stepper {
+  gap: 4px;
+  border-color: var(--hairline-strong);
+  border-radius: 3px;
+  padding: 3px 6px;
+}
+
+.step-nav-btn:hover {
+  background: var(--ink-ghost);
+  border-color: var(--hairline-strong);
+  color: var(--text-main);
+}
+
+.dock-consent-btn {
+  padding: 6px 10px;
+  border-color: var(--hairline);
+  color: var(--text-muted);
+}
+
+.dock-consent-btn:hover {
+  border-color: var(--hairline-strong);
+  color: var(--text-main);
+}
+
+/* 播放头：墨线两端各一个 6px 的朱色菱形"鱼尾"，它是时间轴唯一的重音 */
+#scrubber-handle {
+  width: 2px;
+  background: var(--text-main);
+  box-shadow: none;
+}
+
+#scrubber-handle::before,
+#scrubber-handle::after {
+  content: '';
+  position: absolute;
+  left: 50%;
+  width: 6px;
+  height: 6px;
+  background: var(--cinnabar);
+  transform: translateX(-50%) rotate(45deg);
+}
+
+#scrubber-handle::before {
+  top: -4px;
+}
+
+#scrubber-handle::after {
+  bottom: -4px;
+}
+
+/* 年代气泡：从"实心黑底"改成"纸底 + 墨字 + 上缘朱线"，与地图浮签同一套语法 */
+#scrubber-Bubble {
+  background: var(--paper-raise);
+  color: var(--text-main);
+  border: 1px solid var(--hairline-strong);
+  border-top: 2px solid var(--cinnabar);
+  border-radius: 3px;
+  padding: 3px 10px;
+  font-weight: 600;
+  box-shadow: 0 1px 0 rgba(36, 29, 23, 0.06);
+}
+
+#scrubber-Bubble::after {
+  border-top-color: var(--cinnabar);
+}
+
+/* ---------- 6. 暗黑与竹影跟随 ---------- */
+html.theme-dark {
+  --paper: #14110e;
+  --paper-raise: #1c1814;
+  --paper-grain: none;
+  --ink-wash-bloom: none;
+  --feibai-wash: none;
+  --paper-light: none;
+}
+
+html.theme-dark #scrubber-track {
+  background: #2a241c;
+  box-shadow: inset 0 1px 0 rgba(0, 0, 0, 0.4);
+}
+
+html.theme-dark #scrubber-handle::before,
+html.theme-dark #scrubber-handle::after {
+  background: var(--cinnabar);
+}
+
+html.theme-dark #scrubber-Bubble {
+  background: var(--paper-raise);
+  color: var(--text-main);
+  border-color: var(--hairline-strong);
+  border-top-color: var(--cinnabar);
+}
+
+html.theme-dark #scrubber-Bubble::after {
+  border-top-color: var(--cinnabar);
+}
+
+html.theme-bamboo {
+  --paper-grain: none;
+  --ink-wash-bloom: none;
+  --feibai-wash: none;
+  --paper-light: none;
+  --paper: #eef3ec;
+  --paper-raise: #f8faf5;
+}
+
+/* ---------- 7. 统一"去偏位投影"：全站旧卡片的一次性收敛 ---------- */
+#challenge-card,
+.canvas-reset-btn,
+.more-popover,
+.theme-popover,
+.locale-popover,
+.share-popover {
+  box-shadow: none;
+  border-radius: 4px;
+}
+
+/* ---------- 8. 窄屏跟随（与上面同一套语言，仅收敛尺寸） ---------- */
+@media (max-width: 900px) {
+  #nav-bar {
+    gap: 12px;
+    padding: 10px 16px 9px;
+  }
+  .control-strip {
+    gap: 6px;
+  }
+  .action-btn {
+    min-height: 30px;
+    padding: 0 10px;
+    font-size: 12px;
+  }
+  #chronicle-pane {
+    padding: 16px 16px 20px 20px;
+  }
+  #scrubber-dock {
+    gap: 12px;
+    padding: 10px 16px 12px;
+  }
+  #map-key {
+    left: 12px;
+    bottom: 12px;
+    padding: 6px 10px;
+  }
+  #map-search-box {
+    left: 12px;
+    top: 12px;
+  }
+}
